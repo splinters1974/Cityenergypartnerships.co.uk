@@ -1,7 +1,7 @@
 """
 Prepare the tab page header photos.
 
-    python3 tools/make_heroes.py how-it-works=path/to/photo.png guides=... sectors=... faq=... contact=...
+    python3 tools/make_heroes.py how-it-works=path/to/photo.png guides=... building-types=... faq=... contact=...
 
 Writes site/images/heroes/<name>.jpg (1600 px wide) and <name>-900.jpg for
 phones, each also as WebP, then rebuild the pages with tools/build_pages.py. Needs Pillow.
@@ -12,14 +12,15 @@ import sys
 from PIL import Image
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'site', 'images', 'heroes')
-NAMES = {'how-it-works', 'guides', 'sectors', 'solar', 'faq', 'contact',
+NAMES = {'how-it-works', 'guides', 'building-types', 'solar', 'faq', 'contact',
          # guide pages: the name is the page's file name without .html
-         'get-your-data', 'example-hospital-analysis', 'reading-a-heatmap',
+         'get-your-data', 'example-leisure-centre-analysis', 'reading-a-heatmap',
          'out-of-hours-electricity', 'base-load', 'supply-capacity', 'proving-savings', 'half-hourly-settlement',
          'mpan-profile-class', 'electricity-benchmarks', 'business-electricity-price', 'non-energy-charges',
          'electricity-prices-ten-years', 'non-energy-costs-outlook', 'glossary',
-         'healthcare-estates-decarbonisation', 'heat-decarbonisation', 'moving-away-from-chp', 'hospital-electrical-capacity',
-         'solar-on-healthcare-estates', 'hospital-energy-efficiency', 'decarbonisation-funding', 'nhs-net-zero-targets'}
+         'council-estate-decarbonisation', 'council-net-zero-targets', 'decarbonisation-funding', 'energy-partnerships',
+         'delivery-models', 'heat-networks', 'solar-on-council-buildings', 'schools', 'leisure-centres', 'civic-offices',
+         'libraries-and-community-buildings', 'depots-and-fleet', 'street-lighting', 'council-housing'}
 
 
 def save(src, name):

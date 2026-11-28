@@ -13,16 +13,14 @@ const err = (m) => errors.push(m);
 
 if (!origin) err('SITE_URL is empty in tools/kit.py: canonical links and the sitemap are disabled');
 
-// Approved images that must exist and be used: guide, settings and page cards,
-// the hospital estate illustration, the contact photo and the default share image.
-const cards = ['guides', 'get-your-data', 'example-hospital-analysis', 'reading-a-heatmap',
+// Approved images that must exist and be used: guide and page cards, the
+// contact photo and the default share image.
+const cards = ['guides', 'get-your-data', 'reading-a-heatmap',
   'out-of-hours-electricity', 'base-load', 'supply-capacity', 'proving-savings', 'half-hourly-settlement', 'glossary',
-  'how-it-works', 'sectors', 'faq', 'contact', 'healthcare-estates-decarbonisation', 'nhs-net-zero-targets',
-  'decarbonisation-funding', 'heat-decarbonisation', 'moving-away-from-chp', 'hospital-electrical-capacity',
-  'solar-on-healthcare-estates', 'hospital-energy-efficiency', 'estates-returns-and-benchmarking', 'private-hospitals',
-  'acute-hospitals', 'community-and-mental-health', 'health-centres-and-clinics', 'ambulance-stations-and-fleet'];
+  'how-it-works', 'faq', 'contact', 'decarbonisation-funding', 'council-estate-decarbonisation', 'energy-partnerships',
+  'delivery-models', 'heat-networks', 'solar-on-council-buildings', 'depots-and-fleet', 'building-types'];
 const approved = [...cards.map((n) => `images/guides/${n}.jpg`),
-  'images/photos/estate-hospital.jpg', 'images/photos/contact-photo.jpg', 'images/og-image.png'];
+  'images/photos/contact-photo.jpg', 'images/og-image.png'];
 
 // Sister sites whose originals some pages point to with their canonical link.
 const SISTER = /^https:\/\/(hhinsights\.co\.uk|uksolarcalculator\.co\.uk)\//;

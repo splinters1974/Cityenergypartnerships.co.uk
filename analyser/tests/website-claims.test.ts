@@ -18,7 +18,7 @@ import { analyse } from './helpers';
 const csvText = fs.readFileSync(new URL('../../site/samples/example-office.csv', import.meta.url), 'utf8');
 const enc = (s: string) => new TextEncoder().encode(s);
 const wide = parseHHFile(enc(csvText), 'example-office.csv').frame;
-// The example is an office (admin building): give it office hours, since a new site now starts on the 24/7 hospital preset.
+// The example is an office (admin building): give it office hours, since a new site now starts on the civic office preset.
 const officeSettings = () => ({ ...defaultSettings('Office'), type: 'office' as const, calendar: presetCalendar('office') });
 const office = (f = wide) => analyse(f, officeSettings(), 25);
 const sum = (rows: number[][]) => rows.flat().filter(Number.isFinite).reduce((a, b) => a + b, 0);

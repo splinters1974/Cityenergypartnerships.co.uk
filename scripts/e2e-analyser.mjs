@@ -27,9 +27,9 @@ const errors = [];
 const passed = [];
 const check = (ok, msg) => (ok ? passed.push(msg) : errors.push(msg));
 
-// Test files: the published office and hospital examples, an Excel copy of the office file and a junk file.
+// Test files: the published office and leisure centre examples, an Excel copy of the office file and a junk file.
 const officeCsv = 'site/samples/example-office.csv';
-const hospitalCsv = 'site/samples/example-hospital.csv';
+const leisureCsv = 'site/samples/example-leisure-centre.csv';
 const officeXlsx = path.join(tmp, 'example-office-copy.xlsx');
 {
   const rows = fs.readFileSync(officeCsv, 'utf8').trim().split(/\r?\n/).map((l) => l.split(','));
@@ -62,12 +62,11 @@ async function newPage(browser, opts = {}) {
 }
 const upload = (page, files) => page.locator('input[type=file][multiple]').setInputFiles(files);
 const text = (page) => page.locator('body').innerText();
-// Every site starts as a 24-hour hospital site with no closed hours, so the
-// office sample shows its closed-hours figures (the £2,776 the sample report
-// quotes) only once it is set to the office preset, as a user would.
+// Every site starts on the civic office preset with unconfirmed hours; the
+// helper still sets the office preset explicitly, as a user would.
 async function setAllToOffice(page) {
   await page.getByRole('button', { name: 'Set building type and hours for all sites' }).click();
-  await page.locator('select', { has: page.locator('option', { hasText: 'Admin, offices and HQ' }) }).selectOption('office');
+  await page.locator('select', { has: page.locator('option', { hasText: 'Civic offices, town hall and HQ' }) }).selectOption('office');
   await page.getByRole('button', { name: /^Apply to all \d+ sites?$/ }).click();
   await page.getByRole('button', { name: 'Close', exact: true }).click();
 }
@@ -90,14 +89,14 @@ function checkPdf(d, label) {
   const head = d.bytes.subarray(0, 5).toString();
   const pages = (d.bytes.toString('latin1').match(/\/Type\s*\/Page[^s]/g) || []).length;
   check(head === '%PDF-' && d.bytes.length > 20000 && pages >= 1, `${label}: valid PDF (${d.name}, ${Math.round(d.bytes.length / 1024)} KB, ${pages} pages)`);
-  check(/hospitalenergy\.co\.uk\/terms/.test(d.bytes.toString('latin1')), `${label}: carries the Hospital Energy Insights attribution and licence note`);
+  check(/cityenergypartnerships\.co\.uk\/terms/.test(d.bytes.toString('latin1')), `${label}: carries the City Energy Partnerships attribution and licence note`);
 }
 function checkXlsx(d, label, mustContain) {
   let wb;
   try { wb = XLSX.read(d.bytes, { type: 'buffer' }); } catch (e) { check(false, `${label}: Excel file opens (${e.message})`); return; }
   const all = wb.SheetNames.map((n) => XLSX.utils.sheet_to_csv(wb.Sheets[n])).join('\n');
   check(wb.SheetNames.length > 0, `${label}: Excel file opens (${d.name}; sheets: ${wb.SheetNames.join(', ')})`);
-  check(wb.SheetNames.every((n) => /^Made with Hospital Energy Insights/.test(String(wb.Sheets[n].A1?.v ?? ''))), `${label}: every sheet starts with the Hospital Energy Insights attribution`);
+  check(wb.SheetNames.every((n) => /^Made with City Energy Partnerships/.test(String(wb.Sheets[n].A1?.v ?? ''))), `${label}: every sheet starts with the City Energy Partnerships attribution`);
   for (const [what, re] of mustContain) check(re.test(all), `${label}: Excel contains ${what}`);
 }
 
@@ -182,7 +181,7 @@ try {
     check(/Test Consultant/.test(msg) && /Test Energy Ltd/.test(msg) && /Sites in the edition: 1/.test(msg)
       && !/example-office|79,?191|2,?776|Test Customer/.test(JSON.stringify(sent)),
       'customer edition: sends only your name, organisation, email and site count (no site names, customer name or figures)');
-    check(/made with Hospital Energy Insights/i.test(html), 'customer edition file carries the Hospital Energy Insights attribution');
+    check(/made with City Energy Partnerships/i.test(html), 'customer edition file carries the City Energy Partnerships attribution');
     external.splice(0, external.length, ...external.filter((u) => !u.startsWith('https://api.emailjs.com/')));
     await context.close();
   }
@@ -190,17 +189,17 @@ try {
   // 2. The same readings as Excel give the same answer; a second meter adds to the estate.
   {
     const { context, page } = await newPage(browser);
-    await uploadOffice(page, [officeXlsx, hospitalCsv]);
+    await uploadOffice(page, [officeXlsx, leisureCsv]);
     await page.getByText('example-office-copy', { exact: true }).first().waitFor({ timeout: 30000 });
     await page.getByText(/2 meters/).first().waitFor({ timeout: 30000 }).catch(() => {});
     const t = await text(page);
     check(/example-office-copy/.test(t) && /£2,776/.test(t) && /79,191/.test(t), 'Excel copy of the office file: same £2,776 and 79,191 kWh as the CSV');
-    check(/example-hospital/.test(t) && /2 meters/.test(t), 'hospital CSV loads alongside as a second meter');
-    check(await page.getByRole('button', { name: 'Solar for example-hospital →' }).count() === 1
+    check(/example-leisure-centre/.test(t) && /2 meters/.test(t), 'leisure centre CSV loads alongside as a second meter');
+    check(await page.getByRole('button', { name: 'Solar for example-leisure-centre →' }).count() === 1
       && await page.getByRole('button', { name: 'Solar for example-office-copy →' }).count() === 1, 'solar pointer offers every site');
-    await page.getByRole('button', { name: 'Solar for example-hospital →' }).click();
+    await page.getByRole('button', { name: 'Solar for example-leisure-centre →' }).click();
     await page.getByText('Solar: how much would you use?').waitFor({ timeout: 10000 });
-    check(/example-hospital/.test(await page.locator('h1').first().innerText()), "a site's solar button opens that site's Solar tab");
+    check(/example-leisure-centre/.test(await page.locator('h1').first().innerText()), "a site's solar button opens that site's Solar tab");
     await context.close();
   }
 

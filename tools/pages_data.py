@@ -48,7 +48,7 @@ def ask_and_load(this=''):
 
 
 def not_connected(name):
-    return (f'<div class="note"><strong>Checked {long_date(CHECKED)}.</strong> Hospital Energy Insights isn\'t connected with {name}. '
+    return (f'<div class="note"><strong>Checked {long_date(CHECKED)}.</strong> City Energy Partnerships isn\'t connected with {name}. '
             f'This page summarises what {name} says on its own website. Portals and processes change, so follow the source links '
             'to check the current details. If something here is out of date, <a href="contact.html">let us know</a>.</div>')
 
@@ -373,8 +373,8 @@ PAGES.append(guide_page(
 <h2 id="limits">What these figures can and can't tell you</h2>
 <ul><li><strong>They are from 2014 to 2015.</strong> Many buildings have changed since, for example through LED lighting or electric heating. Treat the figures as a broad guide, not a target.</li><li><strong>Sectors are broad.</strong> "Hospitality" covers everything from a café to a hotel with a pool, which is why its range is so wide.</li><li><strong>A high figure isn't proof of waste.</strong> Long opening hours, a server room or a commercial kitchen can push use up for good reasons. Half-hourly data shows <em>when</em> the electricity is used, which is the next question to ask.</li></ul>
 
-<h2 id="health">Hospitals and NHS sites</h2>
-<p>BEES covers health buildings broadly. For NHS sites, a better comparison is with similar sites in the published estates returns: ERIC in England and EFPMS in Wales. Compare like with like: an acute hospital with theatres and imaging uses far more per square metre than a health centre. See <a href="estates-returns-and-benchmarking.html">estates returns and benchmarking</a>. For what normal half-hourly use looks like in each setting, see our guides to <a href="acute-hospitals.html">acute hospitals</a>, <a href="community-and-mental-health.html">community and mental health sites</a>, <a href="health-centres-and-clinics.html">health centres and clinics</a>, <a href="ambulance-stations-and-fleet.html">ambulance stations</a> and <a href="private-hospitals.html">private hospitals</a>.</p>
+<h2 id="council">Council buildings</h2>
+<p>BEES groups buildings by broad sector, so compare like with like: a leisure centre with a pool uses far more per square metre than a library, and a school that hosts evening lets uses more than one that doesn't. Within your own estate, the fairest comparison is between buildings of the same type, which the <a href="analyser/">analyser</a> does when you load several meters. See our guides to <a href="schools.html">schools</a>, <a href="leisure-centres.html">leisure centres</a>, <a href="civic-offices.html">civic offices</a>, <a href="libraries-and-community-buildings.html">libraries and community buildings</a> and <a href="depots-and-fleet.html">depots</a>.</p>
 
 <h2 id="dec">Display Energy Certificates and CIBSE benchmarks</h2>
 <p>Public authority buildings over 250 m² that the public often visits must display a Display Energy Certificate (DEC). For buildings over 1,000 m², it is renewed every year.{ref(4)}</p>
@@ -389,11 +389,11 @@ PAGES.append(guide_page(
     ('CIBSE: TM46 Energy benchmarks', 'https://www.cibse.org/knowledge-research/knowledge-portal/tm46-energy-benchmarks'),
     ('GOV.UK: Find an energy certificate', 'https://www.gov.uk/find-energy-certificate')]),
   [('survey', 'Typical use by sector'), ('use', 'How to compare your own building'), ('limits', 'What the figures can\'t tell you'),
-   ('health', 'Hospitals and NHS sites'), ('dec', 'DECs and CIBSE benchmarks')],
+   ('council', 'Council buildings'), ('dec', 'DECs and CIBSE benchmarks')],
   [('How much electricity does a typical office use per square metre?', 'About 88 kWh per m² a year for an office that also uses gas or another fuel, and about 124 kWh per m² for an all-electric office, according to the government\'s Building Energy Efficiency Survey (2014 to 2015 data, England and Wales).'),
    ('Which floor area should I use?', 'Gross internal area: the floor area measured to the inside of the outside walls on every floor. That is the measure the survey figures use.'),
    ('What does a DEC rating of 100 mean?', 'That the building\'s energy use is typical for its type. 200 means twice the typical carbon emissions.')],
   [('base-load.html', 'Base load', 'What always runs, and how it shapes the annual total.'),
    ('out-of-hours-electricity.html', 'Out-of-hours use', 'Often the reason a building sits at the top of its range.'),
-   ('estates-returns-and-benchmarking.html', 'Estates returns', 'ERIC, EFPMS and comparing NHS sites fairly.')],
+   ('building-types.html', 'Building types', 'What normal looks like in each kind of council building.')],
   'Electricity benchmarks per m² (gross internal area) by sector from BEES 2014-15: offices median 88 kWh/m² (with other fuels) or 124 (all-electric); full quartile ranges for nine sectors; DEC operational rating 100 is typical, based on CIBSE TM46 benchmarks.'))
