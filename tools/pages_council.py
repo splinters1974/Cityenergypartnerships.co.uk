@@ -137,8 +137,10 @@ PAGES.append(guide_page(
 <li><strong>Replace fossil heat at end of life.</strong> Plan heat pumps or a heat network connection before boilers fail, so you aren't forced into a like-for-like gas replacement.</li>
 <li><strong>Package it.</strong> Bundle buildings into programmes big enough to finance and procure once. See <a href="delivery-models.html">delivery models compared</a> and <a href="energy-partnerships.html">long-term energy partnerships</a>.</li>
 </ol>
+{photo('diagram-decarbonisation-route', 'Six steps to lower-carbon buildings: measure energy, optimise controls, improve fabric, electrify heat, add renewables where suitable, and monitor performance')}
 
 <h2 id="programme">Why one programme beats 200 projects</h2>
+{photo('diagram-estate-programme', 'Libraries, community halls and leisure centres grouped into a single delivery programme, giving greater value, consistent standards, simpler delivery, lower running cost and reduced emissions')}
 <p>A single building rarely justifies the cost of a feasibility study, a procurement and a contract. A programme does. Bundling lets strong paybacks (lighting, controls, solar) carry harder measures (heat pumps, fabric). It gives a lender or partner a pipeline worth pricing. And it means your team procures once and manages one relationship, not dozens. Frameworks like RE:FIT, energy performance contracts and long-term partnerships all exist to make that possible.{r('refit')} The National Wealth Fund also lends to local authorities for strategically important projects.{r('nwf')}</p>
 {r.block()}''',
   [('why', "Why it matters even if net zero isn't the headline"), ('pressures', 'Five pressures at once'), ('order', 'A practical order to work in'),
@@ -337,6 +339,7 @@ PAGES.append(guide_page(
 <p>The UK government's electricity conversion factor for 2026 reporting is about 0.13 kg CO₂e per kWh, down from 0.177 for 2025.{r('ghg26')} So switching heat from gas to electricity cuts more carbon each year, and estates that cut gas will see their reported emissions fall faster than those that only cut electricity.</p>
 
 <h2 id="plan">From target to plan</h2>
+{photo('diagram-clear-path', 'A phased path to lower-carbon buildings: measure, optimise controls, improve fabric, electrify heat, add renewables and monitor')}
 <p>A target becomes a plan when every building has a measured baseline, a list of measures, a cost and a date. Half-hourly data gives the baseline, shows the waste and tells you which buildings can take heat pumps on their current connection. Load the estate into the <a href="analyser/">analyser</a> to start.</p>
 {r.block()}''',
   [('declarations', 'Declarations and targets'), ('scope', 'What an own-estate target usually covers'), ('carbon', 'Electricity carbon is falling fast'),
@@ -362,6 +365,7 @@ PAGES.append(guide_page(
   f'''
 <p class="answer">Heat network zoning will designate areas of England where heat networks are expected to be the lowest-cost low carbon heat. Certain buildings in a zone may be required to connect within set timescales, and council buildings are often the anchor loads that make a network viable. Councils also take on a structured role in coordinating zones.</p>
 {INDEPENDENT}
+{photo('diagram-heat-network', 'Illustration of a heat network: a low carbon energy centre supplying council offices, a library, a leisure centre and housing through insulated flow and return pipes')}
 
 <h2 id="what">What zoning is</h2>
 <p>The Energy Act 2023 gives government the powers to bring in heat network zoning in England through regulations. The approach was tested with pilot projects in 28 English towns and cities, some of which are now being progressed as the first zones.{r('hnz')} Government published its response to the zoning consultation in January 2026, and says it will support at least 10 of the biggest English towns and cities to establish zones soon after the regulations go live. A heat network zoning authority will sit in the Department for Energy Security and Net Zero at first, then move to the Warm Homes Agency.{r('hnzresp')}</p>
@@ -416,6 +420,7 @@ PAGES.append(guide_page(
 <tr><td>School</td><td>Term-time daytime; low in summer holidays</td><td>Size carefully: the sunniest weeks are the emptiest</td></tr>
 </tbody></table></div>
 <p>The <a href="analyser/">analyser</a> measures, building by building, how much of a solar system's output each site would use, and passes the figure to the <a href="solar-calculator.html">solar calculator</a>.</p>
+{photo('diagram-solar-demand', 'Illustrative daily profile: solar generation peaks around midday against daytime building demand', 'Illustrative profile, not measured data. Your own half-hourly data shows the real overlap.')}
 
 <h2 id="funding">Paying for it</h2>
 <p>Great British Energy has funded solar on schools and NHS sites,{r('gbe1')} and mayoral authorities have shared £10 million for solar, batteries and EV chargers on community buildings.{r('gbemayor')} Phase II of the Swimming Pool Support Fund paid for solar on many council pools.{r('spsf2')} Without grant, solar on high-use buildings often pays back from savings, or can be funded through a power purchase agreement. See <a href="paying-for-solar.html">paying for solar</a>.</p>
@@ -544,7 +549,7 @@ PAGES.append(type_page(
   'Libraries and community buildings: energy in small sites',
   "Libraries, community centres and halls are small one by one but numerous, and they're often the oldest buildings on the estate. They're best tackled as a package.",
   'Energy in council libraries, community centres and halls: opening hours, heating controls, old fabric, bundling small sites and funding.',
-  '''
+  f'''
 <p class="answer">Small community buildings rarely justify a project on their own, but together they can be a big share of an estate's buildings and heating. Most savings come from heating controls matched to opening hours. Bundle them into a programme alongside larger buildings so they get done.</p>
 
 <h2 id="look">What to look for</h2>
@@ -553,6 +558,7 @@ PAGES.append(type_page(
 <li><strong>Bookings.</strong> Community halls let in the evening need heating then, and not otherwise. Smart controls linked to bookings can help.</li>
 <li><strong>Data.</strong> Smaller sites may not have half-hourly meters. Smart meter data or supplier exports can fill the gap.</li>
 </ul>
+{photo('diagram-smart-heating', 'Chart comparing a fixed heating schedule running all day with heating matched to two community hall bookings', 'Illustrative profiles, not measured data.')}
 
 <h2 id="package">Package them</h2>
 <p>Group small buildings by type and plant, and procure the work once, through a framework, an energy performance contract or a partnership. See <a href="delivery-models.html">delivery models compared</a>. Great British Energy funding for mayoral authorities has included solar on libraries and community centres. See <a href="decarbonisation-funding.html">funding routes</a>.</p>''',
@@ -625,6 +631,7 @@ PAGES.append(type_page(
 <p class="answer">For councils that own homes, housing is usually far bigger than the corporate estate in carbon and cost. It's funded through the Housing Revenue Account and national housing schemes rather than corporate budgets, so it's often planned separately. Linking the two pays off: heat networks can serve both, solar and procurement can be shared, and one partner can deliver across both.</p>
 
 <h2 id="differs">How it differs</h2>
+{photo('social-housing-rooftop-solar', 'Blocks of council flats with solar panels on their roofs, set among green space in a city')}
 <ul>
 <li><strong>Funding:</strong> through the Housing Revenue Account and national schemes. Government published its Warm Homes Plan in January 2026, alongside heat network zoning.{r('hnzdeck')} Check current schemes before planning.</li>
 <li><strong>Residents:</strong> works happen in people's homes, so engagement, access and disruption shape the programme.</li>

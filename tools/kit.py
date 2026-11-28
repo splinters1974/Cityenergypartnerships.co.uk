@@ -264,6 +264,9 @@ def faq_section(faqs, title='Questions people ask'):
 
 # Illustrations and photos in site/images/photos, each saved at 1600 px and 800 px wide.
 PHOTO_SIZES = {
+    'diagram-estate-programme': (832, 473), 'diagram-decarbonisation-route': (836, 441), 'diagram-clear-path': (835, 463),
+    'diagram-heat-network': (837, 484), 'diagram-solar-demand': (837, 463), 'diagram-smart-heating': (1600, 900),
+    'social-housing-rooftop-solar': (1600, 900),
     'board-review': (1448, 1086), 'switchroom-tablet': (1448, 1086), 'site-plans-substation': (1448, 1086),
     'contact-photo': (1200, 900), 'plant-outside': (1600, 900),
     'solar-carport-depot': (1600, 900), 'solar-ground-campus': (1600, 900), 'solar-site-team': (1600, 900),
