@@ -420,7 +420,7 @@ PAGES.append(guide_page(
 <tr><td>School</td><td>Term-time daytime; low in summer holidays</td><td>Size carefully: the sunniest weeks are the emptiest</td></tr>
 </tbody></table></div>
 <p>The <a href="analyser/">analyser</a> measures, building by building, how much of a solar system's output each site would use, and passes the figure to the <a href="solar-calculator.html">solar calculator</a>.</p>
-{photo('diagram-solar-demand', 'Illustrative daily profile: solar generation peaks around midday against a building\'s daytime demand', 'Illustrative profile, not measured data. Your own half-hourly data shows the real overlap.')}
+{photo('diagram-solar-demand', 'Illustrative daily profile: solar generation peaks around midday against daytime building demand', 'Illustrative profile, not measured data. Your own half-hourly data shows the real overlap.')}
 
 <h2 id="funding">Paying for it</h2>
 <p>Great British Energy has funded solar on schools and NHS sites,{r('gbe1')} and mayoral authorities have shared £10 million for solar, batteries and EV chargers on community buildings.{r('gbemayor')} Phase II of the Swimming Pool Support Fund paid for solar on many council pools.{r('spsf2')} Without grant, solar on high-use buildings often pays back from savings, or can be funded through a power purchase agreement. See <a href="paying-for-solar.html">paying for solar</a>.</p>
