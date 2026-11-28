@@ -1,0 +1,272 @@
+{
+ "404.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-18",
+  "fingerprint": "56f951654d9b0055"
+ },
+ "about.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "e04f3db51f1cb7cc"
+ },
+ "acute-hospitals.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-23",
+  "fingerprint": "0ca3d0e3b4e2c251"
+ },
+ "ambulance-stations-and-fleet.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-23",
+  "fingerprint": "e0983c47a7ef9202"
+ },
+ "base-load.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "3ea7ed08ff8912f6"
+ },
+ "business-electricity-price.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "de77c9a2a7bdbbef"
+ },
+ "community-and-mental-health.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-23",
+  "fingerprint": "06aa51ef301d092e"
+ },
+ "contact.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-18",
+  "fingerprint": "9c0c8d288f58a204"
+ },
+ "decarbonisation-funding.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "4411eb5789dc6dea"
+ },
+ "electricity-benchmarks.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-18",
+  "fingerprint": "c8b2056fd8bed09a"
+ },
+ "electricity-prices-ten-years.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-18",
+  "fingerprint": "7a7917ec6be80659"
+ },
+ "estates-returns-and-benchmarking.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "33e22cf6e27a78c5"
+ },
+ "example-hospital-analysis.html": {
+  "published": "2026-11-22",
+  "modified": "2026-11-22",
+  "fingerprint": "d1f89c79c79de75c"
+ },
+ "faq.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "955e34aca6ebd575"
+ },
+ "get-your-data.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "dae793aefffe9044"
+ },
+ "glossary.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "aace88f6c809d568"
+ },
+ "guides.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-23",
+  "fingerprint": "041936c42e298fa3"
+ },
+ "half-hourly-data-british-gas.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-18",
+  "fingerprint": "bb87d2c04299780a"
+ },
+ "half-hourly-data-edf.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-18",
+  "fingerprint": "51644594f6052813"
+ },
+ "half-hourly-data-eon-next.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-18",
+  "fingerprint": "777414665c24bc8d"
+ },
+ "half-hourly-data-npower-business-solutions.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-18",
+  "fingerprint": "2b97f1534883eb4f"
+ },
+ "half-hourly-data-totalenergies.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-18",
+  "fingerprint": "4e161d25396bd66b"
+ },
+ "half-hourly-settlement.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-18",
+  "fingerprint": "6bb6acae658a0a32"
+ },
+ "health-centres-and-clinics.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-23",
+  "fingerprint": "5b12a71561f61e5a"
+ },
+ "healthcare-estates-decarbonisation.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "261dc5cef68f3eb9"
+ },
+ "heat-decarbonisation.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "ab6d835be2a39155"
+ },
+ "hospital-electrical-capacity.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "d3e209c097fbdaa1"
+ },
+ "hospital-energy-efficiency.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "e91be4642a778ba4"
+ },
+ "how-it-works.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "4122a9ad999b0f5b"
+ },
+ "index.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-23",
+  "fingerprint": "87445c78ed0f4f11"
+ },
+ "moving-away-from-chp.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "d8e103a98fd2ec4c"
+ },
+ "mpan-profile-class.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-18",
+  "fingerprint": "f913ff501618c4b8"
+ },
+ "nhs-estates-energy-facts.html": {
+  "published": "2026-11-22",
+  "modified": "2026-11-22",
+  "fingerprint": "7c5cd6e29726e7c5"
+ },
+ "nhs-net-zero-targets.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "e60d80569bb18b04"
+ },
+ "non-energy-charges.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-18",
+  "fingerprint": "f07f8b88f45ea11a"
+ },
+ "non-energy-costs-outlook.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-18",
+  "fingerprint": "831ed9bbef924374"
+ },
+ "out-of-hours-electricity.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "9a1baded96b4c837"
+ },
+ "paying-for-solar.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-23",
+  "fingerprint": "1f9efdea94ea26aa"
+ },
+ "privacy.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-24",
+  "fingerprint": "5f953b3c6b6a4dc8"
+ },
+ "private-hospitals.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-23",
+  "fingerprint": "8a90df7f12e5753f"
+ },
+ "proving-savings.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "41d63302e2790980"
+ },
+ "reading-a-heatmap.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "00d05409c8fe2273"
+ },
+ "sample-report.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "41a3537806f6cd5d"
+ },
+ "sectors.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-23",
+  "fingerprint": "89bcba962f4d3a6e"
+ },
+ "solar-calculator-method.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-23",
+  "fingerprint": "10a53bb720cacaa3"
+ },
+ "solar-cost.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-18",
+  "fingerprint": "5ae7f4804745ec8e"
+ },
+ "solar-generation.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-18",
+  "fingerprint": "780c87a97e3f47e0"
+ },
+ "solar-on-healthcare-estates.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-23",
+  "fingerprint": "d53128b472872d4e"
+ },
+ "solar-payback.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "971b24bc6cebe267"
+ },
+ "solar-planning-and-grid.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-23",
+  "fingerprint": "ba8f62d8a605b808"
+ },
+ "solar.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "fcc10388ec966ea0"
+ },
+ "supply-capacity.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "133aeda917c4cd65"
+ },
+ "terms.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-22",
+  "fingerprint": "716e0ca41e2e5fa0"
+ },
+ "thanks.html": {
+  "published": "2026-11-18",
+  "modified": "2026-11-18",
+  "fingerprint": "c327fad833248371"
+ }
+}

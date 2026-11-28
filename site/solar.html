@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital solar sizing from half-hourly data</title>
+  <meta name="description" content="How much solar would a hospital use? Measure it from half-hourly data, with a worked community hospital example, then size it.">
+  <link rel="canonical" href="https://hospitalenergy.co.uk/solar">
+  <meta property="og:url" content="https://hospitalenergy.co.uk/solar">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Hospital solar sizing from half-hourly data">
+  <meta property="og:description" content="How much solar would a hospital use? Measure it from half-hourly data, with a worked community hospital example, then size it.">
+  <meta property="og:image" content="https://hospitalenergy.co.uk/images/guides/solar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Hospital Energy Insights">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png?v=30b1f344">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/brand/favicon-16.png?v=30b1f344">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/brand/favicon-48.png?v=30b1f344">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/brand/favicon-192.png?v=30b1f344">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/brand/apple-touch-icon.png?v=30b1f344">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0B2E4F">
+  <link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=9a6edf44">
+  <script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+  <script src="js/motion.js?v=486826cb" defer></script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.kinetic-energy.co.uk/#organization",
+   "name": "Kinetic Energy Consulting",
+   "url": "https://www.kinetic-energy.co.uk",
+   "email": "enquiries@hospitalenergy.co.uk",
+   "logo": "https://hospitalenergy.co.uk/images/kec-logo.svg",
+   "sameAs": [
+    "https://www.linkedin.com/company/kinetic-energy-consulting/"
+   ],
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Kingdom"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "Sales",
+    "email": "enquiries@hospitalenergy.co.uk",
+    "areaServed": "GB"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://hospitalenergy.co.uk/#website",
+   "name": "Hospital Energy Insights",
+   "inLanguage": "en-GB",
+   "description": "Free half-hourly electricity analysis, solar sizing and decarbonisation guides for UK healthcare estates",
+   "image": "https://hospitalenergy.co.uk/images/brand/hei-logo.png",
+   "publisher": {
+    "@id": "https://www.kinetic-energy.co.uk/#organization"
+   },
+   "url": "https://hospitalenergy.co.uk/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://hospitalenergy.co.uk/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Solar calculator",
+     "item": "https://hospitalenergy.co.uk/solar-calculator"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Sizing from half-hourly data",
+     "item": "https://hospitalenergy.co.uk/solar"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://hospitalenergy.co.uk/about#paul-johnston",
+   "name": "Paul Johnston",
+   "jobTitle": "Managing Director",
+   "worksFor": {
+    "@id": "https://www.kinetic-energy.co.uk/#organization"
+   },
+   "url": "https://hospitalenergy.co.uk/about",
+   "image": "https://hospitalenergy.co.uk/images/people/paul-johnston.jpg"
+  },
+  {
+   "@type": "Article",
+   "headline": "Hospital solar sizing from half-hourly data",
+   "description": "How much solar would a hospital use? Measure it from half-hourly data, with a worked community hospital example, then size it.",
+   "image": "https://hospitalenergy.co.uk/images/guides/solar.jpg",
+   "inLanguage": "en-GB",
+   "datePublished": "2026-11-18",
+   "dateModified": "2026-11-22",
+   "author": {
+    "@id": "https://hospitalenergy.co.uk/about#paul-johnston"
+   },
+   "publisher": {
+    "@id": "https://www.kinetic-energy.co.uk/#organization"
+   },
+   "isPartOf": {
+    "@id": "https://hospitalenergy.co.uk/#website"
+   },
+   "mainEntityOfPage": "https://hospitalenergy.co.uk/solar"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Will a hospital use all the solar it generates?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Usually most of it, because wards, ventilation, imaging and fridges run through every sunny afternoon and at weekends. In our made-up community hospital, a system of up to about 300 kWp is used almost entirely on site. Very large systems still export at weekends and on long summer evenings, so measure it from your own data."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is the 80% default in the solar calculator right for a hospital?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Often it's too low for a well-sized system on a 24-hour site and too high for a very large one. Load a year of half-hourly data into the analyser and pass the measured figure across instead."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should a health centre or clinic be sized differently?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. A building that closes at 18:30 and at weekends exports much more of its summer output, so the share used on site falls faster as the system gets bigger. Size it from that building's own meter, not the main hospital's."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does solar cut our capacity charges?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Capacity charges are set per kVA of agreed capacity and standing charges per day, so they don't change. Solar cuts the units you import. It also does little for winter evening peaks, because it's dark by about 4pm in midwinter."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is our meter data sent to the solar calculator?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Only the annual use, the share used on site at a dozen sizes and the postcode, if you entered one, are passed, in the part of the web address after the #. Browsers never send that part to a server."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Should we add a battery?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On a 24-hour hospital there is often little surplus to store unless the array is large. Check how much the site exports on sunny weekends in the analyser's estimate, then model the battery in the calculator."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" id="siteNav" aria-label="Main">
+  <div class="nav-inner">
+    <a href="./" class="nav-logo" aria-label="Hospital Energy Insights home">
+      <picture><source type="image/webp" srcset="images/brand/hei-logo.webp?v=30b1f344"><img src="images/brand/hei-logo.png?v=30b1f344" width="313" height="132" alt=""></picture>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="./">Home</a></li><li><a href="how-it-works">How it works</a></li><li><a href="healthcare-estates-decarbonisation">Decarbonisation</a></li><li><a href="solar-calculator" class="active" aria-current="page">Solar calculator</a></li><li><a href="guides">Guides</a></li><li><a href="sectors">Site types</a></li><li><a href="contact">Contact</a></li>
+      <li><a href="analyser/" class="nav-cta">Upload HH data</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<main id="main">
+<section class="page-hero page-hero-photo">
+  <div class="hero-media" aria-hidden="true"><picture><source type="image/webp" srcset="images/heroes/solar-900.webp 900w, images/heroes/solar.webp 1600w" sizes="100vw"><img src="images/heroes/solar.jpg" srcset="images/heroes/solar-900.jpg 900w, images/heroes/solar.jpg 1600w" sizes="100vw" width="1600" height="672" alt="" fetchpriority="high"></picture></div>
+  <div class="page-hero-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <a href="solar-calculator">Solar calculator</a> <span aria-hidden="true">/</span> <span aria-current="page">Sizing from half-hourly data</span></nav>
+    <span class="page-hero-kicker">Solar</span>
+    <h1 class="page-hero-title">Size hospital solar from how the site really runs</h1>
+    <p class="page-hero-lead">A 24-hour site uses most of what solar generates. Your half-hourly data shows exactly how much, at every system size.</p>
+  </div>
+</section><div class="guide">
+  <article class="guide-main prose">
+<p class="byline">By <a href="about">Paul Johnston</a>, Managing Director, Kinetic Energy Consulting <span aria-hidden="true">·</span> Last updated <time datetime="2026-11-22">22 November 2026</time></p>
+<p class="answer">On a hospital, solar is worth most when it's sized to the roof, car parks and connection you have, because a 24-hour site uses nearly all of a well-sized system's output. Your half-hourly data measures that share at each system size, replacing the guess that most estimates start from. The analyser passes the measured figure to the <a href="solar-calculator"><strong>solar calculator</strong></a>, which works out what fits, what it costs and how soon it pays back.</p>
+
+<h2 id="why">Why healthcare sites fit solar</h2>
+<ul>
+<li><strong>Demand is there when the sun is.</strong> Wards, theatres, imaging, kitchens and ventilation all run through the middle of the day, every day of the week. That's rare among building types, and it's what makes solar pay on hospitals.</li>
+<li><strong>Every unit used on site replaces a unit bought</strong> at the full import price.<sup><a href="#sources">1</a></sup> Export earns far less: under the Smart Export Guarantee, a supplier pays for exported power from systems up to 5 MW, at a rate the supplier sets.<sup><a href="#sources">2</a></sup></li>
+<li><strong>Rooftops rarely need planning permission in England</strong>, though listed buildings, conservation areas and car park canopies need more care, and almost every system needs DNO approval under G99.<sup><a href="#sources">3</a></sup></li>
+<li><strong>On-site renewable plant is exempt from business rates in England</strong> from April 2022, which matters because NHS hospitals pay rates.<sup><a href="#sources">4</a></sup></li>
+<li><strong>Funding has been aimed at NHS solar.</strong> Great British Energy has funded solar on NHS sites, and power purchase agreements need no capital at all.<sup><a href="#sources">5</a></sup></li>
+</ul>
+<figure class="figure"><img src="images/photos/hc-public-hospital-solar.jpg" srcset="images/photos/hc-public-hospital-solar-800.jpg 800w, images/photos/hc-public-hospital-solar.jpg 1448w" sizes="(max-width: 860px) 100vw, 860px" width="1448" height="1086" alt="A large public hospital with solar panels across its flat roofs and car park canopies" loading="lazy"><figcaption>Hospital roofs carry plant and flues, so the usable area is often smaller than it looks. Car parks add space.</figcaption></figure>
+
+<h2 id="share">The figure that matters most: the share you use yourself</h2>
+<p>At a 25p unit price, each kWh of solar used on site saves 25p, while each kWh exported earns about 5p, the rate the calculator assumes.<sup><a href="#sources">1</a></sup> That five-to-one gap means the share used on site moves the result more than almost any other input.</p>
+<p>The calculator starts at 80% if you don't measure it.<sup><a href="#sources">1</a></sup> For a 24-hour hospital that's often too cautious at the sizes most sites can fit, and too generous for very large arrays. For a health centre that closes at weekends, it can be too generous at almost any size. Half-hourly data settles it.</p>
+
+<h2 id="data">What your half-hourly data shows before you size anything</h2>
+<div class="table-wrap"><table><thead><tr><th>What the data shows</th><th>Why it matters for solar</th></tr></thead><tbody>
+<tr><td>Summer daytime demand, weekdays and weekends</td><td>Sets how much output you can use. About three quarters of a year's solar output comes from April to September.<sup><a href="#sources">6</a></sup></td></tr>
+<tr><td>Base load</td><td>What's running on a sunny Sunday afternoon. On a hospital it's high, which is why so little is exported.</td></tr>
+<tr><td>Chiller load on hot afternoons</td><td>Cooling peaks line up with peak solar, so solar trims the year's highest import.</td></tr>
+<tr><td>CHP running hours</td><td>While a CHP engine runs, there's less import for solar to replace. Plan for the site after the engine goes.</td></tr>
+<tr><td>Peaks against agreed capacity</td><td>Background for the DNO's G99 assessment, and headroom for heat pumps later.</td></tr>
+<tr><td>Separately metered clinics and offices</td><td>These close, so they export more. Size them on their own data.</td></tr>
+</tbody></table></div>
+
+<h2 id="example">A worked example: a community hospital</h2>
+<p>Our <a href="example-hospital-analysis">example hospital</a> used 1,341,750 kWh over the year analysed. In summer, between 10:00 and 16:00, it averages about 205 kW on weekdays and 147 kW at weekends. Here is the analyser's estimate at four system sizes, at UK average output (905 kWh per kWp). Values are first-year, at 25p/kWh for solar used on site and 5p/kWh for export. "Covers" is the share of the hospital's electricity the solar supplies. "At 80%" is the same system valued with the calculator's default guess.</p>
+<div class="table-wrap" tabindex="0" role="region" aria-label="Worked example by system size"><table><thead><tr><th>Size</th><th class="num">Output a year</th><th class="num">Used on site</th><th class="num">Covers</th><th class="num">Value</th><th class="num">At 80%</th></tr></thead><tbody>
+<tr><td style="white-space:nowrap">299 kWp</td><td class="num">268,374 kWh</td><td class="num">99.8%</td><td class="num">20%</td><td class="num">£66,979</td><td class="num">£56,359</td></tr><tr><td style="white-space:nowrap">449 kWp</td><td class="num">402,516 kWh</td><td class="num">95%</td><td class="num">29%</td><td class="num">£96,867</td><td class="num">£84,528</td></tr><tr><td style="white-space:nowrap">748 kWp</td><td class="num">670,890 kWh</td><td class="num">76%</td><td class="num">38%</td><td class="num">£134,877</td><td class="num">£140,887</td></tr><tr><td style="white-space:nowrap">1,196 kWp</td><td class="num">1,073,406 kWh</td><td class="num">54%</td><td class="num">44%</td><td class="num">£170,636</td><td class="num">£225,415</td></tr>
+</tbody></table></div>
+<p>Two things stand out. Up to about 450 kWp, the default guess <strong>undersells</strong> the system: at 449 kWp the measured value is about £12,339 a year higher than the 80% figure. By 748 kWp the guess has flipped and <strong>oversells</strong>, and at 1,196 kWp it overstates the first-year value by about £54,779 (32%). Few community hospitals have room for 1 MW, so for most sites the measured figure makes the case stronger, not weaker.</p>
+
+<h2 id="how">From your data to a solar estimate</h2>
+<ol>
+<li><strong>Load a year of half-hourly data</strong> for each main meter into the <a href="analyser/">analyser</a>. It runs in your browser. Need the files? See <a href="get-your-data">getting half-hourly data</a>.</li>
+<li><strong>Open the site's Solar tab.</strong> Add the postcode to set the sunshine for your area. The tab shows output, share used on site and share of the site's electricity at each size.</li>
+<li><strong>Choose "Size solar for this site".</strong> The calculator opens with your figures. Draw the roofs and car parks on the map, and it sets the share used on site for the system that fits, then works out cost, savings and payback.</li>
+</ol>
+<p>Only the annual use, the share used on site at a dozen sizes and the postcode, if entered, are passed, after the # in the web address. See the <a href="privacy">privacy notice</a>.</p>
+
+<h2 id="calculator">What the solar calculator does</h2>
+<p>The <a href="solar-calculator">solar calculator</a> on this site uses the same method as the UK Solar Calculator, built by the same team.</p>
+<ul>
+<li><strong>Measures roofs and car parks</strong> from satellite imagery or dimensions you enter, for pitched and flat roofs, ground mounts and carports.<sup><a href="#sources">1</a></sup></li>
+<li><strong>Estimates generation at your postcode</strong> from the SAP 10.3 regional sunshine data.<sup><a href="#sources">1,7</a></sup></li>
+<li><strong>Prices the system</strong> from UK benchmarks per kWp, including an inverter replacement in year 13.<sup><a href="#sources">1</a></sup></li>
+<li><strong>Compares buying with a PPA</strong> over 25 years, and models a battery if you want one.<sup><a href="#sources">1</a></sup></li>
+</ul>
+<figure class="figure"><img src="images/photos/hc-rooftop-solar-install.jpg" srcset="images/photos/hc-rooftop-solar-install-800.jpg 800w, images/photos/hc-rooftop-solar-install.jpg 1448w" sizes="(max-width: 860px) 100vw, 860px" width="1448" height="1086" alt="Two installers checking solar panels on a hospital roof" loading="lazy"><figcaption>An estimate tells you whether to take the next step. A survey, a structural check and a DNO offer give you the real cost.</figcaption></figure>
+
+<h2 id="limits">What this can and cannot tell you</h2>
+<p>The analyser's estimate uses a typical UK solar day scaled to your region and the UK's seasonal pattern. It doesn't know about cloudy weeks, shading from plant or neighbouring blocks, roof orientation, or changes you'll make, such as removing a CHP engine. Treat it as a planning figure. The calculator's results are estimates, not a quotation.<sup><a href="#sources">1,3</a></sup></p>
+<h2 id="questions">Questions people ask</h2>
+<div class="faq"><details><summary>Will a hospital use all the solar it generates?</summary><div class="faq-a"><p>Usually most of it, because wards, ventilation, imaging and fridges run through every sunny afternoon and at weekends. In our made-up community hospital, a system of up to about 300 kWp is used almost entirely on site. Very large systems still export at weekends and on long summer evenings, so measure it from your own data.</p></div></details><details><summary>Is the 80% default in the solar calculator right for a hospital?</summary><div class="faq-a"><p>Often it's too low for a well-sized system on a 24-hour site and too high for a very large one. Load a year of half-hourly data into the analyser and pass the measured figure across instead.</p></div></details><details><summary>Should a health centre or clinic be sized differently?</summary><div class="faq-a"><p>Yes. A building that closes at 18:30 and at weekends exports much more of its summer output, so the share used on site falls faster as the system gets bigger. Size it from that building's own meter, not the main hospital's.</p></div></details><details><summary>Does solar cut our capacity charges?</summary><div class="faq-a"><p>No. Capacity charges are set per kVA of agreed capacity and standing charges per day, so they don't change. Solar cuts the units you import. It also does little for winter evening peaks, because it's dark by about 4pm in midwinter.</p></div></details><details><summary>Is our meter data sent to the solar calculator?</summary><div class="faq-a"><p>No. Only the annual use, the share used on site at a dozen sizes and the postcode, if you entered one, are passed, in the part of the web address after the #. Browsers never send that part to a server.</p></div></details><details><summary>Should we add a battery?</summary><div class="faq-a"><p>On a 24-hour hospital there is often little surplus to store unless the array is large. Check how much the site exports on sunny weekends in the analyser's estimate, then model the battery in the calculator.</p></div></details></div>
+<div class="sources"><h2 id="sources">Sources</h2><ol><li><a href="solar-calculator-method">How the solar calculator works (method and assumptions)</a></li><li><a href="https://www.ofgem.gov.uk/environmental-and-social-schemes/smart-export-guarantee-seg">Ofgem: Smart Export Guarantee (SEG)</a></li><li><a href="solar-planning-and-grid">Solar planning permission and grid connection for healthcare sites</a></li><li><a href="https://www.legislation.gov.uk/uksi/2022/405/pdfs/uksiem_20220405_en.pdf">Explanatory Memorandum to SI 2022/405, business rates exemption for renewable plant</a></li><li><a href="paying-for-solar">Paying for solar on healthcare sites</a></li><li><a href="https://www.gov.uk/government/statistics/energy-trends-section-6-renewables">Department for Energy Security and Net Zero: Energy Trends section 6, renewables (table ET 6.1, solar generation by quarter)</a></li><li><a href="https://www.gov.uk/guidance/standard-assessment-procedure">GOV.UK: Standard Assessment Procedure (SAP 10.3)</a></li></ol></div>
+  </article>
+  <aside class="guide-side">
+    <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ol><li><a href="#why">Why healthcare sites fit solar</a></li><li><a href="#share">The figure that matters most</a></li><li><a href="#data">What your data shows</a></li><li><a href="#example">A worked example</a></li><li><a href="#how">From data to estimate</a></li><li><a href="#calculator">What the calculator does</a></li><li><a href="#limits">What this can and cannot tell you</a></li><li><a href="#questions">Questions people ask</a></li><li><a href="#sources">Sources</a></li></ol></nav>
+    <div class="side-cta"><strong>Size solar for your site</strong><p>Postcode, roof and energy price. Results in seconds, with a 25-year report.</p><a href="solar-calculator" class="btn">Open the solar calculator</a></div>
+    <div class="side-cta"><strong>Measure it from your data</strong><p>It's free, there's no sign-up, and your file stays on your computer.</p><a href="analyser/" class="btn">Open the analyser</a></div>
+  </aside>
+</div><section class="cta-strip">
+  <div class="cta-strip-inner">
+    <h2 class="cta-strip-title">Measure it, then size it</h2>
+    <div class="cta-strip-btns">
+      <a href="analyser/" class="btn btn-gold btn-lg">Upload HH data</a>
+      <a href="solar-calculator" class="btn btn-outline-white btn-lg">Open the solar calculator</a>
+    </div>
+    <p class="cta-strip-lead">Both are free, with no sign-up. Want to talk it through? <a href="contact.html?src=solar" style="color:inherit;text-decoration:underline">Get in touch</a>.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><picture><source type="image/webp" srcset="images/brand/hei-logo-white.webp?v=30b1f344"><img src="images/brand/hei-logo-white.png?v=30b1f344" width="303" height="132" alt="Hospital Energy Insights" loading="lazy"></picture></div>
+        <p class="footer-desc">Free half-hourly electricity analysis, solar sizing and decarbonisation guides for NHS and independent healthcare estates across England, Scotland and Wales, run by Kinetic Energy Consulting. The analysis runs in your browser, so your meter data never leaves your computer.</p>
+        <div class="footer-contact-item">Email: <a href="mailto:enquiries@hospitalenergy.co.uk">enquiries@hospitalenergy.co.uk</a></div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Tools</div>
+        <ul><li><a href="analyser/">Analyse half-hourly data</a></li><li><a href="solar-calculator">Solar calculator</a></li><li><a href="how-it-works">How the analyser works</a></li><li><a href="solar-calculator-method">How the solar calculator works</a></li><li><a href="sample-report">Sample report</a></li><li><a href="downloads/half-hourly-insights-user-guide.pdf" download>User guide (PDF)</a></li><li><a href="faq">FAQ</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Decarbonisation</div>
+        <ul><li><a href="healthcare-estates-decarbonisation">The estates challenge</a></li><li><a href="nhs-net-zero-targets">Net zero targets</a></li><li><a href="decarbonisation-funding">Funding routes</a></li><li><a href="heat-decarbonisation">Heat decarbonisation</a></li><li><a href="moving-away-from-chp">Moving away from CHP</a></li><li><a href="hospital-electrical-capacity">Electrical capacity</a></li><li><a href="solar-on-healthcare-estates">Solar on healthcare estates</a></li><li><a href="hospital-energy-efficiency">Energy efficiency</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">About</div>
+        <ul><li><a href="about">About us</a></li><li><a href="contact">Contact</a></li><li><a href="guides">All guides</a></li><li><a href="glossary">Glossary</a></li><li><a href="privacy">Privacy</a></li><li><a href="terms">Terms of use</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2026 Kinetic Energy Consulting</div>
+      <div class="footer-disclaimer">All analyser and calculator results are estimates based on the data you load and do not guarantee savings. Our guides are general information and are not financial, tax, legal or clinical engineering advice. Not affiliated with or endorsed by the NHS.</div>
+    </div>
+  </div>
+</footer>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function (e) {
+    var open = document.getElementById('siteNav').classList.toggle('nav-mobile-open');
+    e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
+    e.currentTarget.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3882f52f6bbf4acdb6a2487a568d2dd3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

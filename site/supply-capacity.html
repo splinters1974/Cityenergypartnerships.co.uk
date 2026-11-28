@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hospital supply capacity: kVA headroom for heat pumps</title>
+  <meta name="description" content="Check a hospital&#x27;s agreed supply capacity against half-hourly peaks in kVA, test a heat pump or EV load, and plan for CHP removal.">
+  <link rel="canonical" href="https://hospitalenergy.co.uk/supply-capacity">
+  <meta property="og:url" content="https://hospitalenergy.co.uk/supply-capacity">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Hospital supply capacity: kVA headroom for heat pumps">
+  <meta property="og:description" content="Check a hospital&#x27;s agreed supply capacity against half-hourly peaks in kVA, test a heat pump or EV load, and plan for CHP removal.">
+  <meta property="og:image" content="https://hospitalenergy.co.uk/images/guides/supply-capacity.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="Hospital Energy Insights">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png?v=30b1f344">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/brand/favicon-16.png?v=30b1f344">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/brand/favicon-48.png?v=30b1f344">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/brand/favicon-192.png?v=30b1f344">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/brand/apple-touch-icon.png?v=30b1f344">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0B2E4F">
+  <link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=9a6edf44">
+  <script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+  <script src="js/motion.js?v=486826cb" defer></script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.kinetic-energy.co.uk/#organization",
+   "name": "Kinetic Energy Consulting",
+   "url": "https://www.kinetic-energy.co.uk",
+   "email": "enquiries@hospitalenergy.co.uk",
+   "logo": "https://hospitalenergy.co.uk/images/kec-logo.svg",
+   "sameAs": [
+    "https://www.linkedin.com/company/kinetic-energy-consulting/"
+   ],
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Kingdom"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "Sales",
+    "email": "enquiries@hospitalenergy.co.uk",
+    "areaServed": "GB"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://hospitalenergy.co.uk/#website",
+   "name": "Hospital Energy Insights",
+   "inLanguage": "en-GB",
+   "description": "Free half-hourly electricity analysis, solar sizing and decarbonisation guides for UK healthcare estates",
+   "image": "https://hospitalenergy.co.uk/images/brand/hei-logo.png",
+   "publisher": {
+    "@id": "https://www.kinetic-energy.co.uk/#organization"
+   },
+   "url": "https://hospitalenergy.co.uk/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://hospitalenergy.co.uk/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://hospitalenergy.co.uk/guides"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Supply capacity and headroom",
+     "item": "https://hospitalenergy.co.uk/supply-capacity"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://hospitalenergy.co.uk/about#paul-johnston",
+   "name": "Paul Johnston",
+   "jobTitle": "Managing Director",
+   "worksFor": {
+    "@id": "https://www.kinetic-energy.co.uk/#organization"
+   },
+   "url": "https://hospitalenergy.co.uk/about",
+   "image": "https://hospitalenergy.co.uk/images/people/paul-johnston.jpg"
+  },
+  {
+   "@type": "Article",
+   "headline": "Hospital supply capacity: kVA headroom for heat pumps",
+   "description": "Check a hospital's agreed supply capacity against half-hourly peaks in kVA, test a heat pump or EV load, and plan for CHP removal.",
+   "image": "https://hospitalenergy.co.uk/images/guides/supply-capacity.jpg",
+   "inLanguage": "en-GB",
+   "datePublished": "2026-11-18",
+   "dateModified": "2026-11-22",
+   "author": {
+    "@id": "https://hospitalenergy.co.uk/about#paul-johnston"
+   },
+   "publisher": {
+    "@id": "https://www.kinetic-energy.co.uk/#organization"
+   },
+   "isPartOf": {
+    "@id": "https://hospitalenergy.co.uk/#website"
+   },
+   "mainEntityOfPage": "https://hospitalenergy.co.uk/supply-capacity"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Where do I find our agreed supply capacity?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "On the electricity bill, usually as agreed, authorised or available capacity in kVA. Your supplier or DNO can confirm it, and the connection agreement sets it."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why test a heat pump over the heating months only?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Because it runs mainly from October to April. A summer chiller peak sets the all-year headroom figure, but it does not coincide with heat pump load."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What power factor should I use?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Use the figure from your bill or power quality data if you have it. If not, 0.95 is a reasonable starting point; it is probably lower if you pay reactive power charges."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is this enough for a DNO application?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It is the evidence to decide what to ask for. The DNO studies the network and makes the formal offer."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" id="siteNav" aria-label="Main">
+  <div class="nav-inner">
+    <a href="./" class="nav-logo" aria-label="Hospital Energy Insights home">
+      <picture><source type="image/webp" srcset="images/brand/hei-logo.webp?v=30b1f344"><img src="images/brand/hei-logo.png?v=30b1f344" width="313" height="132" alt=""></picture>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="./">Home</a></li><li><a href="how-it-works">How it works</a></li><li><a href="healthcare-estates-decarbonisation">Decarbonisation</a></li><li><a href="solar-calculator">Solar calculator</a></li><li><a href="guides" class="active" aria-current="page">Guides</a></li><li><a href="sectors">Site types</a></li><li><a href="contact">Contact</a></li>
+      <li><a href="analyser/" class="nav-cta">Upload HH data</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<main id="main">
+<section class="page-hero page-hero-photo">
+  <div class="hero-media" aria-hidden="true"><picture><source type="image/webp" srcset="images/heroes/supply-capacity-900.webp 900w, images/heroes/supply-capacity.webp 1600w" sizes="100vw"><img src="images/heroes/supply-capacity.jpg" srcset="images/heroes/supply-capacity-900.jpg 900w, images/heroes/supply-capacity.jpg 1600w" sizes="100vw" width="1600" height="800" alt="" fetchpriority="high"></picture></div>
+  <div class="page-hero-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <a href="guides">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Supply capacity and headroom</span></nav>
+    <span class="page-hero-kicker">Guide</span>
+    <h1 class="page-hero-title">Supply capacity and headroom</h1>
+    <p class="page-hero-lead">Heat pumps, EV fleets and the end of gas CHP all add electrical load. Before any of them, check how close your busiest half hours already come to the agreed supply capacity.</p>
+  </div>
+</section><div class="guide">
+  <article class="guide-main prose">
+<p class="byline">By <a href="about">Paul Johnston</a>, Managing Director, Kinetic Energy Consulting <span aria-hidden="true">·</span> Last updated <time datetime="2026-11-22">22 November 2026</time></p>
+<p class="answer">Agreed supply capacity is the most your connection is contracted to take, in kVA, and it's on your electricity bill. Convert your busiest half hours from kW to kVA (divide by the power factor), keep a safety margin, and the gap is your headroom. For heat pumps, test the heating months only: summer chiller peaks don't matter for a load that runs from October to April.</p>
+
+<figure class="figure"><img src="images/photos/plant-outside.jpg" srcset="images/photos/plant-outside-800.jpg 800w, images/photos/plant-outside.jpg 1600w" sizes="(max-width: 860px) 100vw, 860px" width="1600" height="900" alt="Two engineers with a tablet beside packaged plant, flues and pipework outside a large building" loading="lazy"><figcaption>Heat pumps replacing boilers or CHP land on the electrical supply. Check the headroom before the design gets too far.</figcaption></figure>
+<h2 id="why">Why capacity decides decarbonisation plans</h2>
+<p>Most routes to net zero on a healthcare estate move heat from gas to electricity. A heat pump producing 300 kW of heat at a seasonal efficiency (COP) of 3 draws about 100 kW of electricity. Switching off a gas CHP engine that generated 400 kW means importing that 400 kW from the grid instead. Electric vehicle fleets, pool cars and patient transport add more. If the connection can't take it, the network operator (DNO) has to increase it, which can take years and cost far more than the plant. See <a href="hospital-electrical-capacity">electrical capacity on hospital sites</a> and <a href="moving-away-from-chp">moving away from CHP</a>.</p>
+
+<h2 id="kva">kW, kVA and power factor</h2>
+<p>Half-hourly data gives average demand in each half hour, in kW. Capacity is set in kVA, which also counts reactive power drawn by motors, fans and older lighting. The link is the power factor:</p>
+<div class="note"><strong>kVA = kW ÷ power factor.</strong> At 0.95, a 285 kW peak is 300 kVA. If your bill has reactive power charges, your power factor is lower than that, and your real headroom is smaller than a 0.95 assumption suggests.</div>
+
+<h2 id="headroom">Working out headroom from half-hourly data</h2>
+<ol>
+<li><strong>Use at least a full year</strong>, so you catch both winter heating peaks and summer chiller peaks.</li>
+<li><strong>Enter the agreed capacity</strong> from the bill and your power factor (0.95 if you don't know it).</li>
+<li><strong>Keep a margin</strong>, typically 10%, for growth and short spikes the half-hour average hides.</li>
+<li><strong>Read the firm headroom</strong>: the largest constant extra load that fits in every half hour of the year.</li>
+<li><strong>Test the real load.</strong> The analyser's headroom test takes a load in kW, the hours it runs and whether it runs all year or October to April only, and counts the half hours it would push over the limit.</li>
+</ol>
+<p>In our <a href="example-hospital-analysis#capacity">worked example</a>, a community hospital on a 400 kVA supply has only 53 kW of firm headroom across the year, because July chillers set the peak. Tested over the heating months, a 100 kW heat pump fits and a 150 kW one doesn't.</p>
+
+<h2 id="hospital">What's different on a hospital</h2>
+<ul>
+<li><strong>Two supplies and generators.</strong> Many hospitals have more than one incoming supply and standby generators for essential services. Check which supply new plant will sit on, and whether it needs to be generator-backed, because that sizes the generators too.</li>
+<li><strong>CHP hides demand.</strong> While a CHP engine runs, the import meter shows only part of the site's load. The days the engine was off show the true import, so look at those before assuming you have headroom. The analyser's peaks list will often be CHP outage days.</li>
+<li><strong>Nights aren't quiet.</strong> On an office, overnight EV charging fits in the trough. On a 24-hour hospital the trough is shallower, so test it rather than assume it.</li>
+<li><strong>Several meters, one connection.</strong> Where a site has more than one meter behind one connection, add them up before comparing with capacity. The analyser can group meters into one site.</li>
+</ul>
+
+<h2 id="limits">What half-hourly data can't tell you</h2>
+<p>Half-hour averages smooth out spikes such as motor starts, so treat the result as an early screen, not a design. Network capacity upstream of your site, fault levels and the cost of an increase come from the DNO. Use the analyser to decide which option to take to them, and to show them your measured profile.</p>
+
+<h2 id="solar">Solar and your connection</h2>
+<p>Solar lowers daytime import but adds export capacity questions under G99. On a 24-hour hospital, most output is used on site, so export limits rarely cost much. See <a href="solar-planning-and-grid">solar planning and grid connection</a>.</p>
+<h2 id="questions">Questions people ask</h2>
+<div class="faq"><details><summary>Where do I find our agreed supply capacity?</summary><div class="faq-a"><p>On the electricity bill, usually as agreed, authorised or available capacity in kVA. Your supplier or DNO can confirm it, and the connection agreement sets it.</p></div></details><details><summary>Why test a heat pump over the heating months only?</summary><div class="faq-a"><p>Because it runs mainly from October to April. A summer chiller peak sets the all-year headroom figure, but it does not coincide with heat pump load.</p></div></details><details><summary>What power factor should I use?</summary><div class="faq-a"><p>Use the figure from your bill or power quality data if you have it. If not, 0.95 is a reasonable starting point; it is probably lower if you pay reactive power charges.</p></div></details><details><summary>Is this enough for a DNO application?</summary><div class="faq-a"><p>No. It is the evidence to decide what to ask for. The DNO studies the network and makes the formal offer.</p></div></details></div><h2 id="next">Read next</h2>
+<div class="link-grid"><a class="link-card has-thumb" href="hospital-electrical-capacity"><div class="card-thumb"><img src="images/guides/hospital-electrical-capacity.jpg" srcset="images/guides/hospital-electrical-capacity-600.jpg 600w, images/guides/hospital-electrical-capacity.jpg 1200w" sizes="(max-width: 700px) 100vw, 400px" width="1200" height="630" alt="" loading="lazy"></div><h3>Electrical capacity</h3><p>The wider capacity question for electrifying heat.</p><span class="more">Read the guide</span></a><a class="link-card has-thumb" href="moving-away-from-chp"><div class="card-thumb"><img src="images/guides/moving-away-from-chp.jpg" srcset="images/guides/moving-away-from-chp-600.jpg 600w, images/guides/moving-away-from-chp.jpg 1200w" sizes="(max-width: 700px) 100vw, 400px" width="1200" height="630" alt="" loading="lazy"></div><h3>Moving away from CHP</h3><p>What happens to import when the engine stops.</p><span class="more">Read the guide</span></a><a class="link-card has-thumb" href="example-hospital-analysis"><div class="card-thumb"><img src="images/guides/example-hospital-analysis.jpg" srcset="images/guides/example-hospital-analysis-600.jpg 600w, images/guides/example-hospital-analysis.jpg 1200w" sizes="(max-width: 700px) 100vw, 400px" width="1200" height="630" alt="" loading="lazy"></div><h3>Worked example</h3><p>Summer peaks and heat pump headroom at one hospital.</p><span class="more">Read the guide</span></a></div>
+  </article>
+  <aside class="guide-side">
+    <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ol><li><a href="#why">Why capacity matters</a></li><li><a href="#kva">kW, kVA and power factor</a></li><li><a href="#headroom">Working out headroom</a></li><li><a href="#hospital">What's different on a hospital</a></li><li><a href="#limits">What the data cannot tell you</a></li><li><a href="#solar">Solar and your connection</a></li><li><a href="#questions">Questions people ask</a></li></ol></nav>
+    <div class="side-cta"><strong>Try it on your own data</strong><p>It's free, there's no sign-up, and your file stays on your computer.</p><a href="analyser/" class="btn">Open the analyser</a></div>
+  </aside>
+</div><section class="cta-strip">
+  <div class="cta-strip-inner">
+    <h2 class="cta-strip-title">Try it on your own data</h2>
+    <div class="cta-strip-btns">
+      <a href="analyser/" class="btn btn-gold btn-lg">Upload HH data</a>
+      <a href="contact" class="btn btn-outline-white btn-lg">Talk to an expert</a>
+    </div>
+    <p class="cta-strip-lead">It's free, there's no sign-up, and your file stays on your computer.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><picture><source type="image/webp" srcset="images/brand/hei-logo-white.webp?v=30b1f344"><img src="images/brand/hei-logo-white.png?v=30b1f344" width="303" height="132" alt="Hospital Energy Insights" loading="lazy"></picture></div>
+        <p class="footer-desc">Free half-hourly electricity analysis, solar sizing and decarbonisation guides for NHS and independent healthcare estates across England, Scotland and Wales, run by Kinetic Energy Consulting. The analysis runs in your browser, so your meter data never leaves your computer.</p>
+        <div class="footer-contact-item">Email: <a href="mailto:enquiries@hospitalenergy.co.uk">enquiries@hospitalenergy.co.uk</a></div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Tools</div>
+        <ul><li><a href="analyser/">Analyse half-hourly data</a></li><li><a href="solar-calculator">Solar calculator</a></li><li><a href="how-it-works">How the analyser works</a></li><li><a href="solar-calculator-method">How the solar calculator works</a></li><li><a href="sample-report">Sample report</a></li><li><a href="downloads/half-hourly-insights-user-guide.pdf" download>User guide (PDF)</a></li><li><a href="faq">FAQ</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Decarbonisation</div>
+        <ul><li><a href="healthcare-estates-decarbonisation">The estates challenge</a></li><li><a href="nhs-net-zero-targets">Net zero targets</a></li><li><a href="decarbonisation-funding">Funding routes</a></li><li><a href="heat-decarbonisation">Heat decarbonisation</a></li><li><a href="moving-away-from-chp">Moving away from CHP</a></li><li><a href="hospital-electrical-capacity">Electrical capacity</a></li><li><a href="solar-on-healthcare-estates">Solar on healthcare estates</a></li><li><a href="hospital-energy-efficiency">Energy efficiency</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">About</div>
+        <ul><li><a href="about">About us</a></li><li><a href="contact">Contact</a></li><li><a href="guides">All guides</a></li><li><a href="glossary">Glossary</a></li><li><a href="privacy">Privacy</a></li><li><a href="terms">Terms of use</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2026 Kinetic Energy Consulting</div>
+      <div class="footer-disclaimer">All analyser and calculator results are estimates based on the data you load and do not guarantee savings. Our guides are general information and are not financial, tax, legal or clinical engineering advice. Not affiliated with or endorsed by the NHS.</div>
+    </div>
+  </div>
+</footer>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function (e) {
+    var open = document.getElementById('siteNav').classList.toggle('nav-mobile-open');
+    e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
+    e.currentTarget.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "3882f52f6bbf4acdb6a2487a568d2dd3"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
