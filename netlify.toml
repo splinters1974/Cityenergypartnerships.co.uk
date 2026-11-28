@@ -1,3 +1,5 @@
+# Holding page only until the full site is reviewed and merged.
+# The full site lives in site/ and is switched on by changing publish to "site".
 [build]
-  publish = "site"
+  publish = "holding"
   command = ""
