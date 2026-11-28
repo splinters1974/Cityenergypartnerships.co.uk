@@ -18,6 +18,7 @@ import { STATUS_LABEL } from '../actions';
 import type { SiteSummary } from '../localClient';
 import { carpetImage, fmt, hex, paginate, Report } from './common';
 import { estateOpportunities, opportunitiesAppendix, topThree } from './appendix';
+import { nextStep, programmeOutline } from '../programme';
 
 const BRAND = hex(BRAND_ACCENT);
 
@@ -134,6 +135,8 @@ function portfolioReport(title: string, sites: PortfolioSite[], opportunities: O
     + 'periods differ between meters. Base kW is the all-period 5th percentile. Costs are estimated energy cost at the rates '
     + 'entered, excluding fixed charges.');
 
+  drawProgrammeOutline(r, sites.map((p) => p.site));
+
   for (const p of rankSites(sites.map((x) => ({ ...x, metrics: x.site.metrics })))) {
     r.newPage();
     drawSitePage(r, p);
@@ -141,7 +144,32 @@ function portfolioReport(title: string, sites: PortfolioSite[], opportunities: O
 
   r.newPage();
   estateOpportunities(r, opportunities.map((o) => ({ siteName: o.siteName, finding: o.finding, status: STATUS_LABEL[o.action.status] })));
+  const next = nextStep();
+  if (next) { r.h2('Next step', 20); r.paragraph(next, { bold: true }); }
   return r;
+}
+
+/** The estate programme outline: buildings sorted into the groups a programme is planned around. */
+function drawProgrammeOutline(r: Report, sites: SiteSummary[]) {
+  const groups = programmeOutline(sites);
+  r.newPage();
+  r.title('Programme outline', 'Your buildings grouped the way a decarbonisation programme is usually planned. A building can appear in more than one group.');
+  r.y = r.table(
+    ['Group', 'How a building qualifies', 'Buildings', 'Indicative figure', 'Typical funding', 'Typical delivery route'],
+    groups.map((g) => [
+      g.title, g.rule,
+      g.entries.length ? g.entries.map((e) => `${e.name} (${e.figure})`).join('; ') : 'None in this estate',
+      g.totalGbp !== null && g.entries.length ? `${money(g.totalGbp)} a year` : '-',
+      g.funding, g.delivery,
+    ]),
+    { widths: [0.13, 0.17, 0.3, 0.09, 0.16, 0.15], fontSize: 6.8, leftCols: [0, 1, 2, 4, 5] },
+  ) + 3;
+  r.small('Indicative only. Quick-win figures are the energy cost associated with use while shut, at the rates entered, not a guaranteed saving. '
+    + 'Solar figures assume a typical UK yield and the building\'s own half-hourly demand; use each building\'s Solar tab and postcode for a sized estimate. '
+    + 'Heat pump readiness is an electrical check against the agreed supply capacity only: heat demand needs gas data, which this tool does not read. '
+    + 'Funding and delivery routes are common options, not advice; see the guides at cityenergypartnerships.co.uk.');
+  const next = nextStep();
+  if (next) r.paragraph(next, { bold: true });
 }
 
 /**
@@ -163,5 +191,7 @@ function siteSummary(p: PortfolioSite & { includeNotes?: boolean }, breaks: Set<
     + 'pattern of use, not a guaranteed saving. Base load is the 5th percentile of valid half-hourly demand.');
   r.newPage();
   opportunitiesAppendix(r, { site: s, scenarioRun: p.scenarioRun, carbon: p.carbon, includeNotes: p.includeNotes });
+  const next = nextStep();
+  if (next) { r.h2('Next step', 20); r.paragraph(next, { bold: true }); }
   return r;
 }

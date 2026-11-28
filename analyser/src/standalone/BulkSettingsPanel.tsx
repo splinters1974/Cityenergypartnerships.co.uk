@@ -16,8 +16,8 @@ export default function BulkSettingsPanel({ siteCount, unconfirmed, onApply, dat
   dataTo: string;
 }) {
   const [open, setOpen] = useState(false);
-  const [type, setType] = useState<SiteType>('health');
-  const [calendar, setCalendar] = useState<Calendar>(() => presetCalendar('health'));
+  const [type, setType] = useState<SiteType>('office');
+  const [calendar, setCalendar] = useState<Calendar>(() => presetCalendar('office'));
   const [applied, setApplied] = useState<string | null>(null);
 
   if (!open) {

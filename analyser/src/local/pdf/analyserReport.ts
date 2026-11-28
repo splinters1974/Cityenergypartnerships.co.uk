@@ -3,6 +3,7 @@
  * it. Port of backend/app/services/analyser_report.py, built from the same
  * functions the screen uses so the document and the page agree.
  */
+import { nextStep } from '../programme';
 import type {
   AnalyserSummary, DayNightResponse, DayProfileResponse, LoadDurationResponse,
   ScatterResponse, WeekResponse,
@@ -353,6 +354,8 @@ function sectionsFor(i: AnalyserReportInput): Section[] {
 const basis = (r: Report, i: AnalyserReportInput) => {
   r.h2('Basis', 8);
   r.small(i.filename ? `${DISCLAIMER} Source file: ${i.filename}.` : DISCLAIMER);
+  const next = nextStep();
+  if (next) r.paragraph(next, { size: 8, bold: true });
 };
 
 /** The whole analysis as one document. */

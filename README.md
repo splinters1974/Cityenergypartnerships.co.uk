@@ -70,18 +70,26 @@ warns about anything overdue. After checking a page's figures against their
 sources, update its date in `tools/review.json`. Change a figure on a guide and
 the same figure on `nhs-estates-energy-facts.html` in the same commit.
 
+### Funding tracker and monthly update
+
+`funding-tracker.html` is built from `tools/pages_tracker.py`. A monthly
+scheduled task re-checks every row against its source, edits only that file,
+rebuilds and opens a pull request. Review and merge it, then send the update to
+the `updates` sign-ups (export them from Netlify Forms). Scotland and Wales
+pages live in `tools/pages_nations.py`.
+
 ## Who runs it
 
 Run by Kinetic Energy Consulting, as with the UK Solar Calculator and Half
 Hourly Insights. Named contact: Paul Johnston. Not affiliated with or endorsed
-by the NHS. These are set at the top of `tools/kit.py`.
+by any council or government body. These are set at the top of `tools/kit.py`.
 
 ## Before going live
 
 - **Domain:** cityenergypartnerships.co.uk, registered at Porkbun (28 Nov 2026). DNS at Porkbun: `ALIAS` at the apex to `apex-loadbalancer.netlify.com`, `CNAME www` to `cityenergypartnerships.netlify.app`. Email forwarding records (MX, SPF) are Porkbun's; keep DNS at Porkbun.
 - **Netlify:** project `cityenergypartnerships`, publishing `site/` from `main`. Add the domain as primary under Domain management.
 - **Email shown:** `enquiries@cityenergypartnerships.co.uk`, a Porkbun forward to the owner's inbox.
-- **Enquiry form:** still posts to the Half Hourly Insights Formspree form (`FORM_ENDPOINT` in `tools/pages_core.py`). Create a form for this site and put its ID there.
+- **Forms:** Netlify Forms. Two forms: `enquiry` (contact page) and `updates` (the monthly funding update sign-up on the tracker, Scotland and Wales pages). Turn on form detection under Forms in Netlify, then add an email notification for each form under Forms > Form notifications.
 - **Analytics:** off until this site has its own Cloudflare Web Analytics token (`ANALYTICS` in `tools/kit.py`).
 - **Google Maps key:** add the domain to the solar calculator key's allowed referrers.
 - **Images:** add council photos to `site/images/heroes/` (`tools/make_heroes.py`) and `site/images/guides/`.

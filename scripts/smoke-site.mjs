@@ -113,7 +113,7 @@ try {
         check(/not a promised saving/.test(text) && /base load itself is separate from these/.test(text), `${tag}: separates cost from saving and avoids double counting`);
       }
       if (route === 'contact') {
-        check(await page.locator('form#enquiry[action^="https://formspree.io/f/"]').count() === 1, `${tag}: enquiry form posts to Formspree`);
+        check(await page.locator('form#enquiry[data-netlify="true"] input[name="form-name"][value="enquiry"]').count() === 1, `${tag}: enquiry form is a Netlify form`);
         check(await page.locator('form#enquiry a[href^="mailto:"]').count() > 0, `${tag}: email fallback beside the form`);
         for (const id of ['name', 'email', 'message']) check(await page.locator(`label[for="${id}"]`).count() === 1, `${tag}: #${id} has a label`);
       }
@@ -131,10 +131,10 @@ try {
       await p.close();
     }
     // The contact form must only show success when the service accepts the enquiry.
-    // Formspree is stubbed here, so no real enquiry is sent.
-    for (const [status, body, expectSuccess] of [[200, { ok: true }, true], [422, { errors: [{ message: 'Please enter a valid email.' }] }, false], [0, null, false]]) {
+    // The Netlify form endpoint is stubbed here, so no real enquiry is sent.
+    for (const [status, body, expectSuccess] of [[200, { ok: true }, true], [422, { error: 'rejected' }, false], [0, null, false]]) {
       const p = await context.newPage();
-      await p.route('https://formspree.io/**', (r) => (status ? r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) }) : r.abort()));
+      await p.route((url) => url.pathname === '/', (r) => (r.request().method() !== 'POST' ? r.continue() : status ? r.fulfill({ status, contentType: 'application/json', body: JSON.stringify(body) }) : r.abort()));
       await p.goto(base + 'contact');
       await p.fill('#name', 'Smoke test'); await p.fill('#email', 'test@example.com'); await p.fill('#message', 'Automated check');
       await p.check('input[name=consent]');

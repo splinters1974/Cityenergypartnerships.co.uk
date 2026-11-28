@@ -131,10 +131,12 @@ if (!read('index.html').includes('href="sample-report"')) err('home page does no
 if (!/Made-up example/.test(read('sample-report.html'))) err('sample report is not labelled as made-up');
 if (!/not a promised saving/.test(read('sample-report.html'))) err('sample report does not separate cost from saving');
 const contact = read('contact.html');
-if (!/<form[^>]+action="https:\/\/formspree\.io\/f\/[a-z0-9]+"/i.test(contact)) err('contact form is not wired to Formspree');
+if (!/<form[^>]+data-netlify="true"/i.test(contact) || !/name="form-name" value="enquiry"/.test(contact)) err('contact form is not wired to Netlify Forms');
 if (!/name="_gotcha"/.test(contact)) err('contact form has no spam honeypot');
 if (!/href="mailto:/.test(contact)) err('contact page has no email fallback');
-if (/data-netlify/.test(contact)) err('contact form still carries Netlify Forms attributes');
+const tracker = read('funding-tracker.html');
+if (!/<form[^>]+name="updates"[^>]+data-netlify="true"/i.test(tracker) || !/name="form-name" value="updates"/.test(tracker)) err('funding tracker sign-up is not wired to Netlify Forms');
+if (!/id="updates"/.test(read('privacy.html'))) err('privacy notice does not cover the monthly update sign-up');
 if (!fs.existsSync(path.join(root, 'analyser/index.html'))) err('analyser missing at site/analyser/index.html');
 if (!fs.existsSync(path.join(root, 'downloads/half-hourly-insights-user-guide.pdf'))) err('user guide PDF missing');
 

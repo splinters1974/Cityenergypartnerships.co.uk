@@ -264,6 +264,7 @@ def faq_section(faqs, title='Questions people ask'):
 
 # Illustrations and photos in site/images/photos, each saved at 1600 px and 800 px wide.
 PHOTO_SIZES = {
+    'estate-programme-outline': (1540, 1011),
     'diagram-estate-programme': (832, 473), 'diagram-decarbonisation-route': (836, 441), 'diagram-clear-path': (835, 463),
     'diagram-heat-network': (837, 484), 'diagram-solar-demand': (837, 463), 'diagram-smart-heating': (1600, 900),
     'social-housing-rooftop-solar': (1600, 900),
@@ -435,7 +436,7 @@ def layout(page):
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Decarbonisation</div>
-        <ul><li><a href="council-estate-decarbonisation.html">The council estate challenge</a></li><li><a href="council-net-zero-targets.html">Net zero targets</a></li><li><a href="decarbonisation-funding.html">Funding routes</a></li><li><a href="energy-partnerships.html">Long-term energy partnerships</a></li><li><a href="delivery-models.html">Delivery models compared</a></li><li><a href="heat-networks.html">Heat networks and zoning</a></li><li><a href="solar-on-council-buildings.html">Solar on council buildings</a></li><li><a href="building-types.html">Building types</a></li></ul>
+        <ul><li><a href="council-estate-decarbonisation.html">The council estate challenge</a></li><li><a href="council-net-zero-targets.html">Net zero targets</a></li><li><a href="decarbonisation-funding.html">Funding routes</a></li><li><a href="funding-tracker.html">Funding tracker</a></li><li><a href="energy-partnerships.html">Long-term energy partnerships</a></li><li><a href="delivery-models.html">Delivery models compared</a></li><li><a href="heat-networks.html">Heat networks and zoning</a></li><li><a href="solar-on-council-buildings.html">Solar on council buildings</a></li><li><a href="scotland-council-decarbonisation.html">Scotland</a> and <a href="wales-council-decarbonisation.html">Wales</a></li><li><a href="building-types.html">Building types</a></li></ul>
       </div>
       <div class="footer-col">
         <div class="footer-col-title">About</div>

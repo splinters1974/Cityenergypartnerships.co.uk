@@ -140,7 +140,7 @@ PAGES.append(guide_page(
 <h2 id="order">A practical order to work in</h2>
 <ol>
 <li><strong>Get the data.</strong> Most councils already have half-hourly readings for their larger buildings, through their supplier or energy bureau. See <a href="get-your-data.html">getting your data</a>.</li>
-<li><strong>Rank the estate.</strong> Load every meter into the <a href="analyser/">analyser</a> and compare buildings of the same type side by side: base load, out-of-hours use, peaks against capacity and solar fit.</li>
+<li><strong>Rank the estate.</strong> Load every meter into the <a href="analyser/">analyser</a> and compare buildings of the same type side by side: base load, out-of-hours use, peaks against capacity and solar fit. See a <a href="example-council-estate-analysis.html">whole estate worked through</a>.</li>
 <li><strong>Cut the waste first.</strong> Controls, timeclocks and setback fixes cost little and shrink everything you'll buy later, including heat pumps.</li>
 <li><strong>Check headroom.</strong> Know which buildings can take a heat pump or EV chargers on their current connection, and which need an upgrade.</li>
 <li><strong>Add generation where it pays.</strong> Solar on buildings that use their own output, such as leisure centres and depots, often pays back first.</li>
@@ -305,10 +305,10 @@ PAGES.append(guide_page(
 <p>The Swimming Pool Support Fund put £80 million into council pools in England in two phases. Phase II paid for capital measures that cut energy use, such as pool covers, solar and new heating.{r('spsf')} Watch for any successor scheme.</p>
 
 <h2 id="devolved">Scotland and Wales</h2>
-<p>In Scotland, Salix runs public sector clean heat funding for the Scottish Government.{r('scotdev')} In Wales, the Wales Funding Programme, run by Salix for the Welsh Government, offers finance to public bodies.{r('walesloan')}</p>
+<p>In Scotland, Salix runs public sector clean heat funding for the Scottish Government.{r('scotdev')} In Wales, the Wales Funding Programme, run by Salix for the Welsh Government, offers finance to public bodies.{r('walesloan')} See the full guides for <a href="scotland-council-decarbonisation.html">Scotland</a> and <a href="wales-council-decarbonisation.html">Wales</a>.</p>
 
 <h2 id="ready">Be ready before the round opens</h2>
-<p>Funding rounds reward councils that already know which buildings they'd put forward, with data to back the case. Rank your estate now so you can move when a window opens. The <a href="analyser/">analyser</a> gives you the evidence: base load, out-of-hours use, headroom and solar fit for every metered building.</p>
+<p>The <a href="funding-tracker.html">funding tracker</a> lists what's open, closed and expected, checked every month. Funding rounds reward councils that already know which buildings they'd put forward, with data to back the case. Rank your estate now so you can move when a window opens. The <a href="analyser/">analyser</a> gives you the evidence: base load, out-of-hours use, headroom and solar fit for every metered building.</p>
 {r.block()}''',
   [('psds', "PSDS: delivering what's already awarded"), ('gbe', 'Great British Energy and the Local Power Plan'), ('borrow', 'Borrowing'),
    ('private', 'Private finance'), ('support', 'Free support'), ('leisure', 'Leisure and pools'), ('devolved', 'Scotland and Wales'),
@@ -457,6 +457,58 @@ PAGES.append(guide_page(
    ('paying-for-solar.html', 'Paying for solar', 'Buying, borrowing, leasing and PPAs.')],
   'Solar PV on council buildings: which building types use their output best, sizing from half-hourly data, funding and pitfalls.',
   crumbs=[HOME, TOPIC, ('Solar on council buildings', 'solar-on-council-buildings.html')], section='Guides'))
+
+# ── WORKED EXAMPLE: A COUNCIL ESTATE ───────────────────────────────────
+# Figures come from the made-up Northbridge estate (site/samples/estate/,
+# made by tools/make_samples.py) as the analyser reports it at 25p/kWh.
+# Rebuild the samples or change the outline rules, and these must be re-read.
+PAGES.append(guide_page(
+  'example-council-estate-analysis.html',
+  'Worked example: analysing a whole council estate from half-hourly data',
+  'Worked example: a council estate',
+  'Twelve made-up council buildings, one year of half-hourly data, and what the analyser does with them: a ranking, a programme outline and a clear first year of work.',
+  'A worked example of half-hourly analysis for a whole council estate: twelve buildings ranked, quick wins, solar candidates and heat pump headroom.',
+  f"""
+<p class="answer">Northbridge Council is made up, but its twelve buildings behave like real ones. Loaded together, the analyser ranks them, then sorts them into a programme outline: six buildings with controls and scheduling quick wins worth about £54,000 a year in energy used while shut, seven that would use almost all of a modest solar system, eight with room on their electricity supply for heat pumps, and four that need a capacity check first. That is the first draft of a programme, in minutes, before a single survey.</p>
+<p><a class="btn btn-gold btn-lg" href="analyser/#sample-estate">Open this estate in the analyser</a></p>
+<p class="help">Made-up data for illustration. Figures are estimated energy costs at 25p/kWh, associated with patterns of use, not guaranteed savings.</p>
+
+<h2 id="estate">The estate</h2>
+<p>Twelve buildings, each with a year of half-hourly readings from April 2024 to March 2025: a civic centre and town hall, a customer service centre, a leisure centre and a smaller pool, two libraries, two primary schools, a depot, a community centre and a care home. Building types and agreed supply capacities are set, so headroom can be checked. Together they use about 4.3 million kWh a year, roughly £1.09 million of electricity at the rate used.</p>
+
+<h2 id="rank">Step 1: the ranking</h2>
+<p>The analyser ranks every building by the cost of electricity used when it should be shut, above what never switches off. That's usually the cheapest energy to save, through controls and timetables. In Northbridge the civic centre tops the list, at about £21,000 a year: its plant runs on Saturdays when nobody is in. The leisure centre comes second, but for a different reason: its biggest issue is a base load of about 80 kW that never stops, so its fix is plant and pool covers, not timetables.</p>
+
+<h2 id="outline">Step 2: the programme outline</h2>
+{photo('estate-programme-outline', 'The analyser programme outline for the made-up Northbridge estate, grouping buildings into quick wins, solar first, heat pump candidates and capacity checks')}
+<ul>
+<li><strong>Quick wins (6 buildings, about £54,000 a year while shut).</strong> The civic centre, Westgate Community Centre, the town hall, Brookside Primary, Hillside Library and Market Street Library. The community centre is the most striking: almost two thirds of its electricity is used while it's closed, from electric heating and equipment left on at weekends.</li>
+<li><strong>Solar first (7 buildings).</strong> The leisure centre, civic centre, Riverside Pool, depot, care home, town hall and Brookside Primary would each use at least 90% of a system generating 15% of their annual use. The two pools stand out because pool plant runs around the clock.</li>
+<li><strong>Heat pump candidates (8 buildings).</strong> Enough firm headroom on today's supply for a meaningful electrical load. This is an electrical check only; heat demand comes from gas data.</li>
+<li><strong>Check capacity first (4 buildings).</strong> Both libraries, the community centre and the care home have little headroom. Start network operator conversations early, or plan these as a later phase.</li>
+</ul>
+
+<h2 id="programme">Step 3: what a first-year programme might look like</h2>
+<ol>
+<li><strong>Months 1 to 3:</strong> controls and timetable fixes in the six quick-win buildings, funded from revenue or invest-to-save.</li>
+<li><strong>Months 3 to 9:</strong> one solar procurement for the seven solar-first roofs, after roof surveys, funded by borrowing or a power purchase agreement.</li>
+<li><strong>Months 6 to 12:</strong> heat pump feasibility on the buildings with headroom, alongside gas data and plant ages, and capacity applications for the four that need them.</li>
+</ol>
+<p>Bundled like this, the work suits a framework call-off, an energy performance contract or, for a larger estate, a long-term partnership. See <a href="delivery-models.html">delivery models compared</a>.</p>
+
+<h2 id="yours">Try it on your own estate</h2>
+<p>Load your own half-hourly files and you get the same ranking and outline for your buildings, plus a portfolio PDF with a page per building. Your files stay on your computer. Not sure where to find the data? See <a href="get-your-data.html">getting your data</a>.</p>
+""",
+  [('estate', 'The estate'), ('rank', 'Step 1: the ranking'), ('outline', 'Step 2: the programme outline'), ('programme', 'Step 3: a first-year programme'), ('yours', 'Try it on your own estate')],
+  [('Can the analyser handle a whole council estate?',
+    'Yes. Load one half-hourly file per meter, as many as you like. The analyser ranks the buildings side by side and produces a programme outline and a portfolio PDF.'),
+   ('Is Northbridge Council real?',
+    'No. It is a made-up estate built to show how the analyser works. The buildings and readings are invented, though they behave like real council buildings.')],
+  [('council-estate-decarbonisation.html', 'The council estate challenge', 'Why one programme beats 200 projects.'),
+   ('example-leisure-centre-analysis.html', 'Worked example: a leisure centre', 'One building in depth.'),
+   ('delivery-models.html', 'Delivery models compared', 'How to procure the programme.')],
+  'A worked example of half-hourly analysis for a made-up twelve-building council estate: ranking, programme outline, quick wins, solar candidates and heat pump headroom.',
+  crumbs=[HOME, TOPIC, ('Worked example: a council estate', 'example-council-estate-analysis.html')], section='Guides'))
 
 # ── BUILDING TYPES ─────────────────────────────────────────────────────
 def type_page(file, h1, title, lead, desc, main, toc_items, faqs, nxt, summary, refs=None):
