@@ -45,6 +45,7 @@ import { analyseHeadroom, type HeadroomResult } from './headroom';
 import { planDays } from './calendar';
 import { newAction, sanitiseActions, type Action, type ActionStore, type Opportunity } from './actions';
 import { runScenarios, type Scenario, type ScenarioRun } from './scenarios';
+import { setNextStepShown } from './programme';
 import {
   decodeProject, encodeProject, rawFromSerial, serialiseFrame, settingsFromSerial, type SerialSite,
 } from './project';
@@ -692,6 +693,7 @@ export async function openCustomerEdition(password: string): Promise<EditionData
   portfolioTitle = data.customer;
   setCustomerLogo(data.customerLogo);
   customerMode = true;
+  setNextStepShown(false);
   editionIncludesNotes = !!data.includesInternalNotes;
   editionOriginal = data;
   editionPassword = password;

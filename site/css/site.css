@@ -793,3 +793,11 @@ button, input, select, textarea { font-family: inherit; }
 .side-cta-alt p { color: var(--text-2); }
 .side-cta-alt .btn { background: var(--blue); color: #fff; }
 .side-cta-alt .btn:hover { background: var(--blue-dark); }
+
+/* Funding tracker and monthly update sign-up */
+.signup { margin: 40px 0; padding: 24px 24px 8px; border: 1px solid var(--field); border-radius: 10px; background: #f6faf9; }
+.signup h2 { margin-top: 0; }
+.signup .form { max-width: none; }
+.form-done { color: var(--green); font-weight: 600; margin: 4px 0 0; }
+table.tracker td:first-child { min-width: 170px; }
+table.tracker td:nth-child(2) { white-space: nowrap; }

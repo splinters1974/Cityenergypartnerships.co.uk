@@ -43,6 +43,10 @@
   "last_reviewed": "2026-11-22",
   "every_months": 12
  },
+ "funding-tracker.html": {
+  "last_reviewed": "2026-11-28",
+  "every_months": 1
+ },
  "get-your-data.html": {
   "last_reviewed": "2026-11-22",
   "every_months": 6
@@ -91,6 +95,10 @@
   "last_reviewed": "2026-11-28",
   "every_months": 6
  },
+ "scotland-council-decarbonisation.html": {
+  "last_reviewed": "2026-11-28",
+  "every_months": 6
+ },
  "solar-on-council-buildings.html": {
   "last_reviewed": "2026-11-28",
   "every_months": 6
@@ -114,5 +122,9 @@
  "supply-capacity.html": {
   "last_reviewed": "2026-11-22",
   "every_months": 12
+ },
+ "wales-council-decarbonisation.html": {
+  "last_reviewed": "2026-11-28",
+  "every_months": 6
  }
 }

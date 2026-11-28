@@ -11,7 +11,7 @@ import {
   friendlyError, getDefaultRate, getTitle, listSites, loadCustomerLogo, openProject, removeCustomerLogo, saveProject,
   setDefaultRate, setTitle as storeTitle, hasUnsavedCustomerChanges, editionEditedAt, resetCustomerEdition, saveCustomerEditionCopy, updateSiteSettings, uploadHHFile, type SiteSummary,
 } from '../local/localClient';
-import { SITE_TYPES } from '../local/site';
+import { presetCalendar, SITE_TYPES, type SiteType } from '../local/site';
 import type { SiteTab } from '../local/findings';
 import { rankSites } from '../local/pdf/portfolioReport';
 import { getCustomerLogo } from '../local/pdf/common';
@@ -24,6 +24,7 @@ import CarbonFields from './CarbonFields';
 import { isMultiYear } from '../local/period';
 import { IS_STANDARD, PRODUCT_FULL } from '../local/edition';
 import { fmtDayMonYear } from '../local/dates';
+import ProgrammeOutline from './ProgrammeOutline';
 import BulkSettingsPanel from './BulkSettingsPanel';
 import { mergeCalendar } from '../local/calendar';
 import SiteView from './SiteView';
@@ -69,6 +70,7 @@ type View = 'sites' | 'opportunities' | 'estate';
 /** A year of made-up half-hourly readings, served next to the analyser page on the website. */
 const SAMPLE_URL = 'sample-hh-data.csv';
 const SAMPLE_NAME = 'Sample site (made-up data).csv';
+const ESTATE_URL = '../samples/estate/';
 
 /**
  * `internal` is the engineers' tool. `customer` is the locked edition a
@@ -155,6 +157,41 @@ export default function StandaloneApp({ mode = 'internal', customer = '' }: {
       setBusy(null);
     }
   }
+
+  /** Public site only: load the made-up twelve-building council estate, with types and supply capacities set. */
+  async function loadSampleEstate() {
+    setBusy('Loading the sample council estate…');
+    try {
+      const res = await fetch(`${ESTATE_URL}estate.json`);
+      if (!res.ok) throw new Error(String(res.status));
+      const manifest = await res.json() as { estate: string; buildings: { file: string; name: string; type: SiteType; capacityKva: number }[] };
+      const files = await Promise.all(manifest.buildings.map(async (b) => {
+        const r = await fetch(`${ESTATE_URL}${b.file}`);
+        if (!r.ok) throw new Error(String(r.status));
+        return new File([await r.blob()], `${b.name}.csv`, { type: 'text/csv' });
+      }));
+      await addFiles(files);
+      for (const site of listSites()) {
+        const b = manifest.buildings.find((x) => `${x.name}.csv` === site.filename);
+        if (!b) continue;
+        updateSiteSettings(site.id, { ...site.settings, name: b.name, type: b.type, capacityKva: b.capacityKva,
+          calendar: { ...presetCalendar(b.type), confirmed: true } });
+      }
+      setTitle(manifest.estate);
+      refresh();
+    } catch {
+      setErrors([{ file: 'Sample estate', message: 'The sample estate could not be loaded. Check your internet connection and try again.' }]);
+      setBusy(null);
+    }
+  }
+
+  // Worked-example links open the analyser with the sample estate loaded: analyser/#sample-estate
+  useEffect(() => {
+    if (!IS_HHI || isCustomer || location.hash !== '#sample-estate' || listSites().length) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    void loadSampleEstate();
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   async function openProjectFile(file: File) {
     if (sites.length && !window.confirm('Opening a project replaces everything loaded now. Continue?')) return;
@@ -311,10 +348,15 @@ export default function StandaloneApp({ mode = 'internal', customer = '' }: {
                   {IS_HHI && (
                     <div className="border-t border-slate-200 pt-3">
                       <p className="text-sm text-slate-700">No file to hand?</p>
-                      <button onClick={() => void loadSample()} disabled={!!busy} className={`${btnSecondary} mt-1.5`}>
-                        Try it with sample data
-                      </button>
-                      <p className="text-xs text-slate-500 mt-1.5">A year of made-up readings for one site. Remove it and add your own files whenever you like.</p>
+                      <div className="flex flex-wrap gap-2 mt-1.5">
+                        <button onClick={() => void loadSampleEstate()} disabled={!!busy} className={btnPrimary}>
+                          Try a sample council estate
+                        </button>
+                        <button onClick={() => void loadSample()} disabled={!!busy} className={btnSecondary}>
+                          One sample building
+                        </button>
+                      </div>
+                      <p className="text-xs text-slate-500 mt-1.5">Twelve made-up buildings (schools, pools, libraries, offices, a depot and a care home), or a year of readings for one site. Remove them and add your own files whenever you like.</p>
                     </div>
                   )}
                 </div>}
@@ -379,6 +421,8 @@ export default function StandaloneApp({ mode = 'internal', customer = '' }: {
                     }}
                   />
                 )}
+
+                {!isCustomer && <ProgrammeOutline sites={sites} openSite={openSite} />}
 
                 {!isCustomer && (
                   <SolarPointer openSite={openSite}

@@ -531,6 +531,9 @@ GUIDE_GROUPS = [
     ('council-estate-decarbonisation.html', 'The council estate challenge', 'Targets, funding, buildings, heat and delivery capacity in one place, and where to start.'),
     ('council-net-zero-targets.html', 'Council net zero targets', 'Climate emergency declarations, own-estate targets and climate action plans.'),
     ('decarbonisation-funding.html', 'Funding routes', 'After PSDS: Great British Energy, borrowing, the National Wealth Fund and devolved schemes.'),
+    ('funding-tracker.html', 'Funding and frameworks tracker', "What's open, closed and expected, checked every month."),
+    ('scotland-council-decarbonisation.html', 'Scotland', 'LHEES, climate duties, the 2038 clean heat proposal and Scottish funding.'),
+    ('wales-council-decarbonisation.html', 'Wales', 'The 2030 public sector ambition, Audit Wales findings and Welsh funding.'),
     ('energy-partnerships.html', 'Long-term energy partnerships', 'Treating the estate as one programme, with one partner.'),
     ('delivery-models.html', 'Delivery models compared', 'Projects, frameworks, energy performance contracts, PPAs and partnerships.'),
     ('heat-networks.html', 'Heat networks and zoning', 'What zoning means for council buildings, and the zone coordinator role.'),
@@ -548,6 +551,7 @@ GUIDE_GROUPS = [
   ]),
   ('Your half-hourly data', [
     ('get-your-data.html', 'Getting your half-hourly data', 'Who has it, what to ask for, a letter template, and the file formats the analyser reads.'),
+    ('example-council-estate-analysis.html', 'Worked example: a council estate', 'Twelve buildings ranked and sorted into a first programme.'),
     ('example-leisure-centre-analysis.html', 'Worked example: a leisure centre', 'What the analyser found in a year of data from one leisure centre.'),
     ('reading-a-heatmap.html', 'How to read a heatmap', 'Every half hour of a year on one chart, and the patterns to look for.'),
     ('base-load.html', 'Base load', 'What always runs, how to measure it and how to reduce it.'),

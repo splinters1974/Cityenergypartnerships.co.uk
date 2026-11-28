@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worked example: a council estate analysed</title>
+  <meta name="description" content="Twelve made-up council buildings analysed from half-hourly data: ranking, quick wins, solar candidates and heat pump headroom.">
+  <link rel="canonical" href="https://cityenergypartnerships.co.uk/example-council-estate-analysis">
+  <meta property="og:url" content="https://cityenergypartnerships.co.uk/example-council-estate-analysis">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Worked example: a council estate analysed">
+  <meta property="og:description" content="Twelve made-up council buildings analysed from half-hourly data: ranking, quick wins, solar candidates and heat pump headroom.">
+  <meta property="og:image" content="https://cityenergypartnerships.co.uk/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="City Energy Partnerships">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png?v=bf563ad0">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/brand/favicon-16.png?v=bf563ad0">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/brand/favicon-48.png?v=bf563ad0">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/brand/favicon-192.png?v=bf563ad0">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/brand/apple-touch-icon.png?v=bf563ad0">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0F2E3A">
+  <link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=d0cc5d13">
+  <script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+  <script src="js/motion.js?v=53941134" defer></script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.kinetic-energy.co.uk/#organization",
+   "name": "Kinetic Energy Consulting",
+   "url": "https://www.kinetic-energy.co.uk",
+   "email": "enquiries@cityenergypartnerships.co.uk",
+   "logo": "https://cityenergypartnerships.co.uk/images/kec-logo.svg",
+   "sameAs": [
+    "https://www.linkedin.com/company/kinetic-energy-consulting/"
+   ],
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Kingdom"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "Sales",
+    "email": "enquiries@cityenergypartnerships.co.uk",
+    "areaServed": "GB"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://cityenergypartnerships.co.uk/#website",
+   "name": "City Energy Partnerships",
+   "inLanguage": "en-GB",
+   "description": "Free half-hourly estate energy analysis and decarbonisation guides for UK councils",
+   "image": "https://cityenergypartnerships.co.uk/images/brand/cep-logo.png",
+   "publisher": {
+    "@id": "https://www.kinetic-energy.co.uk/#organization"
+   },
+   "url": "https://cityenergypartnerships.co.uk/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://cityenergypartnerships.co.uk/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Decarbonisation",
+     "item": "https://cityenergypartnerships.co.uk/council-estate-decarbonisation"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Worked example: a council estate",
+     "item": "https://cityenergypartnerships.co.uk/example-council-estate-analysis"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://cityenergypartnerships.co.uk/about#paul-johnston",
+   "name": "Paul Johnston",
+   "jobTitle": "Managing Director",
+   "worksFor": {
+    "@id": "https://www.kinetic-energy.co.uk/#organization"
+   },
+   "url": "https://cityenergypartnerships.co.uk/about",
+   "image": "https://cityenergypartnerships.co.uk/images/people/paul-johnston.jpg"
+  },
+  {
+   "@type": "Article",
+   "headline": "Worked example: a council estate analysed",
+   "description": "Twelve made-up council buildings analysed from half-hourly data: ranking, quick wins, solar candidates and heat pump headroom.",
+   "inLanguage": "en-GB",
+   "datePublished": "2026-11-28",
+   "dateModified": "2026-11-28",
+   "author": {
+    "@id": "https://cityenergypartnerships.co.uk/about#paul-johnston"
+   },
+   "publisher": {
+    "@id": "https://www.kinetic-energy.co.uk/#organization"
+   },
+   "isPartOf": {
+    "@id": "https://cityenergypartnerships.co.uk/#website"
+   },
+   "mainEntityOfPage": "https://cityenergypartnerships.co.uk/example-council-estate-analysis"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Can the analyser handle a whole council estate?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Load one half-hourly file per meter, as many as you like. The analyser ranks the buildings side by side and produces a programme outline and a portfolio PDF."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is Northbridge Council real?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. It is a made-up estate built to show how the analyser works. The buildings and readings are invented, though they behave like real council buildings."
+     }
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" id="siteNav" aria-label="Main">
+  <div class="nav-inner">
+    <a href="./" class="nav-logo" aria-label="City Energy Partnerships home">
+      <picture><source type="image/webp" srcset="images/brand/cep-logo.webp?v=bf563ad0"><img src="images/brand/cep-logo.png?v=bf563ad0" width="410" height="132" alt=""></picture>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="./">Home</a></li><li><a href="how-it-works">How it works</a></li><li><a href="council-estate-decarbonisation" class="active" aria-current="page">Decarbonisation</a></li><li><a href="energy-partnerships">Partnerships</a></li><li><a href="building-types">Building types</a></li><li><a href="guides">Guides</a></li><li><a href="contact">Contact</a></li>
+      <li><a href="analyser/" class="nav-cta">Upload HH data</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<main id="main">
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <a href="council-estate-decarbonisation">Decarbonisation</a> <span aria-hidden="true">/</span> <span aria-current="page">Worked example: a council estate</span></nav>
+    <span class="page-hero-kicker">Decarbonisation</span>
+    <h1 class="page-hero-title">Worked example: a council estate</h1>
+    <p class="page-hero-lead">Twelve made-up council buildings, one year of half-hourly data, and what the analyser does with them: a ranking, a programme outline and a clear first year of work.</p>
+  </div>
+</section><div class="guide">
+  <article class="guide-main prose">
+<p class="byline">By <a href="about">Paul Johnston</a>, Managing Director, Kinetic Energy Consulting <span aria-hidden="true">·</span> Last updated <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="answer">Northbridge Council is made up, but its twelve buildings behave like real ones. Loaded together, the analyser ranks them, then sorts them into a programme outline: six buildings with controls and scheduling quick wins worth about £54,000 a year in energy used while shut, seven that would use almost all of a modest solar system, eight with room on their electricity supply for heat pumps, and four that need a capacity check first. That is the first draft of a programme, in minutes, before a single survey.</p>
+<p><a class="btn btn-gold btn-lg" href="analyser/#sample-estate">Open this estate in the analyser</a></p>
+<p class="help">Made-up data for illustration. Figures are estimated energy costs at 25p/kWh, associated with patterns of use, not guaranteed savings.</p>
+
+<h2 id="estate">The estate</h2>
+<p>Twelve buildings, each with a year of half-hourly readings from April 2024 to March 2025: a civic centre and town hall, a customer service centre, a leisure centre and a smaller pool, two libraries, two primary schools, a depot, a community centre and a care home. Building types and agreed supply capacities are set, so headroom can be checked. Together they use about 4.3 million kWh a year, roughly £1.09 million of electricity at the rate used.</p>
+
+<h2 id="rank">Step 1: the ranking</h2>
+<p>The analyser ranks every building by the cost of electricity used when it should be shut, above what never switches off. That's usually the cheapest energy to save, through controls and timetables. In Northbridge the civic centre tops the list, at about £21,000 a year: its plant runs on Saturdays when nobody is in. The leisure centre comes second, but for a different reason: its biggest issue is a base load of about 80 kW that never stops, so its fix is plant and pool covers, not timetables.</p>
+
+<h2 id="outline">Step 2: the programme outline</h2>
+<figure class="figure"><img src="images/photos/estate-programme-outline.jpg" srcset="images/photos/estate-programme-outline-800.jpg 800w, images/photos/estate-programme-outline.jpg 1540w" sizes="(max-width: 860px) 100vw, 860px" width="1540" height="1011" alt="The analyser programme outline for the made-up Northbridge estate, grouping buildings into quick wins, solar first, heat pump candidates and capacity checks" loading="lazy"></figure>
+<ul>
+<li><strong>Quick wins (6 buildings, about £54,000 a year while shut).</strong> The civic centre, Westgate Community Centre, the town hall, Brookside Primary, Hillside Library and Market Street Library. The community centre is the most striking: almost two thirds of its electricity is used while it's closed, from electric heating and equipment left on at weekends.</li>
+<li><strong>Solar first (7 buildings).</strong> The leisure centre, civic centre, Riverside Pool, depot, care home, town hall and Brookside Primary would each use at least 90% of a system generating 15% of their annual use. The two pools stand out because pool plant runs around the clock.</li>
+<li><strong>Heat pump candidates (8 buildings).</strong> Enough firm headroom on today's supply for a meaningful electrical load. This is an electrical check only; heat demand comes from gas data.</li>
+<li><strong>Check capacity first (4 buildings).</strong> Both libraries, the community centre and the care home have little headroom. Start network operator conversations early, or plan these as a later phase.</li>
+</ul>
+
+<h2 id="programme">Step 3: what a first-year programme might look like</h2>
+<ol>
+<li><strong>Months 1 to 3:</strong> controls and timetable fixes in the six quick-win buildings, funded from revenue or invest-to-save.</li>
+<li><strong>Months 3 to 9:</strong> one solar procurement for the seven solar-first roofs, after roof surveys, funded by borrowing or a power purchase agreement.</li>
+<li><strong>Months 6 to 12:</strong> heat pump feasibility on the buildings with headroom, alongside gas data and plant ages, and capacity applications for the four that need them.</li>
+</ol>
+<p>Bundled like this, the work suits a framework call-off, an energy performance contract or, for a larger estate, a long-term partnership. See <a href="delivery-models">delivery models compared</a>.</p>
+
+<h2 id="yours">Try it on your own estate</h2>
+<p>Load your own half-hourly files and you get the same ranking and outline for your buildings, plus a portfolio PDF with a page per building. Your files stay on your computer. Not sure where to find the data? See <a href="get-your-data">getting your data</a>.</p>
+<h2 id="questions">Questions people ask</h2>
+<div class="faq"><details><summary>Can the analyser handle a whole council estate?</summary><div class="faq-a"><p>Yes. Load one half-hourly file per meter, as many as you like. The analyser ranks the buildings side by side and produces a programme outline and a portfolio PDF.</p></div></details><details><summary>Is Northbridge Council real?</summary><div class="faq-a"><p>No. It is a made-up estate built to show how the analyser works. The buildings and readings are invented, though they behave like real council buildings.</p></div></details></div><h2 id="next">Read next</h2>
+<div class="link-grid"><a class="link-card has-thumb" href="council-estate-decarbonisation"><div class="card-thumb"><img src="images/guides/council-estate-decarbonisation.jpg" srcset="images/guides/council-estate-decarbonisation-600.jpg 600w, images/guides/council-estate-decarbonisation.jpg 1200w" sizes="(max-width: 700px) 100vw, 400px" width="1200" height="630" alt="" loading="lazy"></div><h3>The council estate challenge</h3><p>Why one programme beats 200 projects.</p><span class="more">Read the guide</span></a><a class="link-card" href="example-leisure-centre-analysis"><h3>Worked example: a leisure centre</h3><p>One building in depth.</p><span class="more">Read the guide</span></a><a class="link-card has-thumb" href="delivery-models"><div class="card-thumb"><img src="images/guides/delivery-models.jpg" srcset="images/guides/delivery-models-600.jpg 600w, images/guides/delivery-models.jpg 1200w" sizes="(max-width: 700px) 100vw, 400px" width="1200" height="630" alt="" loading="lazy"></div><h3>Delivery models compared</h3><p>How to procure the programme.</p><span class="more">Read the guide</span></a></div>
+  </article>
+  <aside class="guide-side">
+    <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ol><li><a href="#estate">The estate</a></li><li><a href="#rank">Step 1: the ranking</a></li><li><a href="#outline">Step 2: the programme outline</a></li><li><a href="#programme">Step 3: a first-year programme</a></li><li><a href="#yours">Try it on your own estate</a></li><li><a href="#questions">Questions people ask</a></li></ol></nav>
+    <div class="side-cta"><strong>Try it on your own estate</strong><p>It's free, there's no sign-up, and your files stay on your computer.</p><a href="analyser/" class="btn">Open the analyser</a></div>
+    <div class="side-cta side-cta-alt"><strong>Planning a programme?</strong><p>We help councils turn estate data into a prioritised, fundable decarbonisation programme and choose the right delivery model.</p><a href="contact" class="btn">Book a call</a></div>
+  </aside>
+</div><section class="cta-strip">
+  <div class="cta-strip-inner">
+    <h2 class="cta-strip-title">Try it on your own estate</h2>
+    <div class="cta-strip-btns">
+      <a href="analyser/" class="btn btn-gold btn-lg">Upload HH data</a>
+      <a href="contact" class="btn btn-outline-white btn-lg">Book a call</a>
+    </div>
+    <p class="cta-strip-lead">It's free, there's no sign-up, and your files stay on your computer.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><picture><source type="image/webp" srcset="images/brand/cep-logo-white.webp?v=bf563ad0"><img src="images/brand/cep-logo-white.png?v=bf563ad0" width="426" height="132" alt="City Energy Partnerships" loading="lazy"></picture></div>
+        <p class="footer-desc">Free estate energy analysis and decarbonisation guides for UK councils, run by Kinetic Energy Consulting. The analyser runs in your browser, so your meter data never leaves your computer.</p>
+        <div class="footer-contact-item">Email: <a href="mailto:enquiries@cityenergypartnerships.co.uk">enquiries@cityenergypartnerships.co.uk</a></div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Tools</div>
+        <ul><li><a href="analyser/">Analyse half-hourly data</a></li><li><a href="solar-calculator">Solar calculator</a></li><li><a href="how-it-works">How the analyser works</a></li><li><a href="solar-calculator-method">How the solar calculator works</a></li><li><a href="sample-report">Sample report</a></li><li><a href="downloads/half-hourly-insights-user-guide.pdf" download>User guide (PDF)</a></li><li><a href="faq">FAQ</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Decarbonisation</div>
+        <ul><li><a href="council-estate-decarbonisation">The council estate challenge</a></li><li><a href="council-net-zero-targets">Net zero targets</a></li><li><a href="decarbonisation-funding">Funding routes</a></li><li><a href="funding-tracker">Funding tracker</a></li><li><a href="energy-partnerships">Long-term energy partnerships</a></li><li><a href="delivery-models">Delivery models compared</a></li><li><a href="heat-networks">Heat networks and zoning</a></li><li><a href="solar-on-council-buildings">Solar on council buildings</a></li><li><a href="scotland-council-decarbonisation">Scotland</a> and <a href="wales-council-decarbonisation">Wales</a></li><li><a href="building-types">Building types</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">About</div>
+        <ul><li><a href="about">About us</a></li><li><a href="contact">Talk to us</a></li><li><a href="guides">All guides</a></li><li><a href="glossary">Glossary</a></li><li><a href="privacy">Privacy</a></li><li><a href="terms">Terms of use</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2026 Kinetic Energy Consulting</div>
+      <div class="footer-disclaimer">All analyser and calculator results are estimates based on the data you load and do not guarantee savings. Our guides are general information and are not financial, tax, legal, procurement or engineering advice. Independent: not affiliated with any council, government department or funding body.</div>
+    </div>
+  </div>
+</footer>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function (e) {
+    var open = document.getElementById('siteNav').classList.toggle('nav-mobile-open');
+    e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
+    e.currentTarget.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+</script>
+
+</body>
+</html>

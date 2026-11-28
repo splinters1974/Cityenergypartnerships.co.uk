@@ -1,0 +1,77 @@
+{
+ "estate": "Northbridge Council (made-up)",
+ "buildings": [
+  {
+   "file": "civic-centre.csv",
+   "name": "Northbridge Civic Centre",
+   "type": "office",
+   "capacityKva": 400
+  },
+  {
+   "file": "town-hall.csv",
+   "name": "Northbridge Town Hall",
+   "type": "office",
+   "capacityKva": 150
+  },
+  {
+   "file": "customer-service-centre.csv",
+   "name": "Customer Service Centre",
+   "type": "office",
+   "capacityKva": 120
+  },
+  {
+   "file": "leisure-centre.csv",
+   "name": "Northbridge Leisure Centre",
+   "type": "leisure",
+   "capacityKva": 500
+  },
+  {
+   "file": "riverside-pool.csv",
+   "name": "Riverside Pool and Gym",
+   "type": "leisure",
+   "capacityKva": 200
+  },
+  {
+   "file": "market-street-library.csv",
+   "name": "Market Street Library",
+   "type": "clinic",
+   "capacityKva": 60
+  },
+  {
+   "file": "hillside-library.csv",
+   "name": "Hillside Library",
+   "type": "clinic",
+   "capacityKva": 40
+  },
+  {
+   "file": "oakfield-primary.csv",
+   "name": "Oakfield Primary School",
+   "type": "school",
+   "capacityKva": 150
+  },
+  {
+   "file": "brookside-primary.csv",
+   "name": "Brookside Primary School",
+   "type": "school",
+   "capacityKva": 100
+  },
+  {
+   "file": "depot.csv",
+   "name": "Northbridge Depot",
+   "type": "industrial",
+   "capacityKva": 250
+  },
+  {
+   "file": "westgate-community-centre.csv",
+   "name": "Westgate Community Centre",
+   "type": "clinic",
+   "capacityKva": 60
+  },
+  {
+   "file": "greenway-care-home.csv",
+   "name": "Greenway Care Home",
+   "type": "health",
+   "capacityKva": 120
+  }
+ ]
+}

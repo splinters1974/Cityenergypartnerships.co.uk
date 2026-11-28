@@ -24,7 +24,7 @@
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#0F2E3A">
   <link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/site.css?v=fcadcf6a">
+  <link rel="stylesheet" href="css/site.css?v=d0cc5d13">
   <script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
   <script src="js/motion.js?v=53941134" defer></script>
   <script type="application/ld+json">
@@ -133,8 +133,9 @@
     <div><dt>Coverage</dt><dd>Across the UK</dd></div>
   </dl>
 </div>
-<form class="form" id="enquiry" method="POST" action="https://formspree.io/f/xeagedqj">
-  <input type="hidden" name="_subject" value="New City Energy Partnerships enquiry">
+<form class="form" id="enquiry" name="enquiry" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="_gotcha">
+  <input type="hidden" name="form-name" value="enquiry">
+  <input type="hidden" name="subject" value="New City Energy Partnerships enquiry">
   <input type="hidden" name="site" value="City Energy Partnerships">
   <input type="hidden" name="from_page" id="fromPage" value="">
   <p class="hp"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
@@ -159,8 +160,8 @@
 </form>
 </div></section>
 <script>
-// Send the enquiry to Formspree, then show our own thank-you page.
-// Without JavaScript the form posts to Formspree directly.
+// Send the enquiry to Netlify Forms, then show our own thank-you page.
+// Without JavaScript the form posts to Netlify directly and lands on the same page.
 // Record which page on this site the visitor came from, so enquiries can be traced to a guide. Other sites are ignored.
 try { const r = new URL(document.referrer); if (r.origin === location.origin) document.getElementById('fromPage').value = r.pathname; } catch (_) {}
 document.getElementById('enquiry').addEventListener('submit', async (e) => {
@@ -168,10 +169,9 @@ document.getElementById('enquiry').addEventListener('submit', async (e) => {
   const form = e.target, btn = form.querySelector('button[type=submit]'), err = form.querySelector('.form-error');
   btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
   try {
-    const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+    const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
     if (res.ok) { window.location.href = 'thanks.html'; return; }
-    const data = await res.json().catch(() => ({}));
-    err.textContent = (data.errors || []).map((x) => x.message).join(' ') || 'Something went wrong. Please try again, or email us instead.';
+    err.textContent = 'Something went wrong. Please try again, or email us instead.';
   } catch {
     err.textContent = 'We could not send your enquiry. Please check your connection and try again, or email us instead.';
   }
@@ -193,7 +193,7 @@ document.getElementById('enquiry').addEventListener('submit', async (e) => {
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Decarbonisation</div>
-        <ul><li><a href="council-estate-decarbonisation">The council estate challenge</a></li><li><a href="council-net-zero-targets">Net zero targets</a></li><li><a href="decarbonisation-funding">Funding routes</a></li><li><a href="energy-partnerships">Long-term energy partnerships</a></li><li><a href="delivery-models">Delivery models compared</a></li><li><a href="heat-networks">Heat networks and zoning</a></li><li><a href="solar-on-council-buildings">Solar on council buildings</a></li><li><a href="building-types">Building types</a></li></ul>
+        <ul><li><a href="council-estate-decarbonisation">The council estate challenge</a></li><li><a href="council-net-zero-targets">Net zero targets</a></li><li><a href="decarbonisation-funding">Funding routes</a></li><li><a href="funding-tracker">Funding tracker</a></li><li><a href="energy-partnerships">Long-term energy partnerships</a></li><li><a href="delivery-models">Delivery models compared</a></li><li><a href="heat-networks">Heat networks and zoning</a></li><li><a href="solar-on-council-buildings">Solar on council buildings</a></li><li><a href="scotland-council-decarbonisation">Scotland</a> and <a href="wales-council-decarbonisation">Wales</a></li><li><a href="building-types">Building types</a></li></ul>
       </div>
       <div class="footer-col">
         <div class="footer-col-title">About</div>

@@ -11,7 +11,10 @@ from kit import (UPDATED_MARK, CONTACT_EMAIL, CONTACT_NAME, OPERATOR, OPERATOR_U
                  cta, photo, faq_section, guide, page_hero, related, updated_line, GUIDE_PDF, guide_download, sources)
 from pages_data import GOV_OFFER
 
-FORM_ENDPOINT = 'https://formspree.io/f/xeagedqj'  # TODO: the Half Hourly Insights Formspree form for now, so enquiries are tagged 'City Energy Partnerships' in the subject. Where submissions go is set in Formspree, not here, so no personal address is in the page code. Replace with this site's own form ID.
+# Forms are handled by Netlify Forms: Netlify finds forms marked data-netlify in the published HTML,
+# stores each submission in the project's Forms tab and emails it to whoever is set under
+# Forms > Form notifications. No address is in the page code.
+FORM_ENDPOINT = 'thanks.html'
 
 HOME = ('Home', 'index.html')
 GUIDES = ('Guides', 'guides.html')
@@ -44,7 +47,7 @@ PAGES['index.html'] = ('Council estate energy analysis and decarbonisation | Cit
     <h2>Step 1: upload your estate's HH data</h2>
     <p>An Excel or CSV file for each meter, ideally 12 months. All the common supplier and bureau layouts work.</p>
     <a href="analyser/" class="btn btn-gold btn-lg">Analyse my estate</a>
-    <p class="start-sample"><a href="sample-report.html">Or see a sample report first</a></p>
+    <p class="start-sample"><a href="analyser/#sample-estate">Or try a sample council estate first</a></p>
     <div class="start-result">
       <div class="k">Then plan it as a programme</div>
       <div class="big">1 list</div>
@@ -77,7 +80,7 @@ PAGES['index.html'] = ('Council estate energy analysis and decarbonisation | Cit
       <span class="section-kicker">Worked example</span>
       <h2 class="section-title">What a year of data showed at one leisure centre</h2>
       <p class="section-lead">We ran a year of readings from a made-up council leisure centre with a 25 metre pool through the analyser. It found pool hall plant that had stopped setting back at night, a hard limit on heat pump size, and a building that would use every unit of a well-sized solar system.</p>
-      <p style="margin-top:24px"><a href="example-leisure-centre-analysis.html" class="btn btn-outline">Read the worked example</a> <a href="sample-report.html" style="margin-left:16px;color:var(--blue);text-decoration:underline">See the sample report</a></p>
+      <p style="margin-top:24px"><a href="example-council-estate-analysis.html" class="btn btn-outline">See a whole estate analysed</a> <a href="example-leisure-centre-analysis.html" style="margin-left:16px;color:var(--blue);text-decoration:underline">One building in depth</a> <a href="sample-report.html" style="margin-left:16px;color:var(--blue);text-decoration:underline">Sample report</a></p>
     </div>
     <div class="stat-grid" style="grid-template-columns:1fr;margin:0">
       <div><strong>+18 kW</strong><span>on the base load from September, when the pool hall plant stopped setting back</span></div>
@@ -368,8 +371,9 @@ PAGES['contact.html'] = ('Book a call | City Energy Partnerships',
     <div><dt>Coverage</dt><dd>Across the UK</dd></div>
   </dl>
 </div>
-<form class="form" id="enquiry" method="POST" action="{FORM_ENDPOINT}">
-  <input type="hidden" name="_subject" value="New City Energy Partnerships enquiry">
+<form class="form" id="enquiry" name="enquiry" method="POST" action="{FORM_ENDPOINT}" data-netlify="true" netlify-honeypot="_gotcha">
+  <input type="hidden" name="form-name" value="enquiry">
+  <input type="hidden" name="subject" value="New City Energy Partnerships enquiry">
   <input type="hidden" name="site" value="City Energy Partnerships">
   <input type="hidden" name="from_page" id="fromPage" value="">
   <p class="hp"><label>Leave this empty <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
@@ -394,8 +398,8 @@ PAGES['contact.html'] = ('Book a call | City Energy Partnerships',
 </form>
 </div></section>
 <script>
-// Send the enquiry to Formspree, then show our own thank-you page.
-// Without JavaScript the form posts to Formspree directly.
+// Send the enquiry to Netlify Forms, then show our own thank-you page.
+// Without JavaScript the form posts to Netlify directly and lands on the same page.
 // Record which page on this site the visitor came from, so enquiries can be traced to a guide. Other sites are ignored.
 try {{ const r = new URL(document.referrer); if (r.origin === location.origin) document.getElementById('fromPage').value = r.pathname; }} catch (_) {{}}
 document.getElementById('enquiry').addEventListener('submit', async (e) => {{
@@ -403,10 +407,9 @@ document.getElementById('enquiry').addEventListener('submit', async (e) => {{
   const form = e.target, btn = form.querySelector('button[type=submit]'), err = form.querySelector('.form-error');
   btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
   try {{
-    const res = await fetch(form.action, {{ method: 'POST', body: new FormData(form), headers: {{ Accept: 'application/json' }} }});
+    const res = await fetch('/', {{ method: 'POST', headers: {{ 'Content-Type': 'application/x-www-form-urlencoded' }}, body: new URLSearchParams(new FormData(form)).toString() }});
     if (res.ok) {{ window.location.href = 'thanks.html'; return; }}
-    const data = await res.json().catch(() => ({{}}));
-    err.textContent = (data.errors || []).map((x) => x.message).join(' ') || 'Something went wrong. Please try again, or email us instead.';
+    err.textContent = 'Something went wrong. Please try again, or email us instead.';
   }} catch {{
     err.textContent = 'We could not send your enquiry. Please check your connection and try again, or email us instead.';
   }}
@@ -439,8 +442,12 @@ PAGES['privacy.html'] = ('Privacy | City Energy Partnerships',
 
 <h2 id="enquiries">Enquiries</h2>
 <p>If you send the contact form, we receive the details you enter: your name, email, organisation, phone, sector, number of sites and message, plus the page on this site you came to the form from. We only use them to reply to your enquiry and any follow-up you ask for. We don't sell them or add you to a mailing list.</p>
-<p>{OPERATOR} is responsible for the details you send (the data controller). The form is sent through Formspree, a form-handling service, which emails your enquiry to us and keeps a copy in our Formspree account on our behalf. Formspree may process data outside the UK; its own privacy policy explains how.</p>
-<p>We keep enquiry details only for as long as we need them to deal with your enquiry and any follow-up you ask for. We then delete them, from our email and from Formspree, unless we have to keep them for a legal reason. You can ask us to delete them sooner at any time.</p>
+<p>{OPERATOR} is responsible for the details you send (the data controller). The form is handled by Netlify, which hosts this website: it keeps a copy of your enquiry in our Netlify account and emails it to us. Netlify may process data outside the UK; its own privacy policy explains how.</p>
+<p>We keep enquiry details only for as long as we need them to deal with your enquiry and any follow-up you ask for. We then delete them, from our email and from Netlify, unless we have to keep them for a legal reason. You can ask us to delete them sooner at any time.</p>
+
+<h2 id="updates">The monthly funding update</h2>
+<p>If you sign up for the monthly funding update, we receive your email address, your organisation if you give it, and which page you signed up on. We use them only to send you the update, with your consent, which you can withdraw at any time by replying to any update or emailing us. We don't sell them or use them for anything else.</p>
+<p>{OPERATOR} is the data controller. The sign-up is handled by Netlify, which hosts this website and keeps a copy in our Netlify account. Netlify may process data outside the UK; its own privacy policy explains how. We delete your details within a month of you unsubscribing.</p>
 
 <h2 id="cookies">Cookies and tracking</h2>
 <p>This site sets no cookies and runs no advertising. If we add visit counting, it will be cookie-free (such as Cloudflare Web Analytics, which records page views, the page you came from and your general location and device type) and never used on the analyser, and we will say so here first.</p>

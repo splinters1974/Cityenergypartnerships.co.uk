@@ -231,7 +231,7 @@ try {
   {
     const { context, page } = await newPage(browser);
     const before = pageErrors.length;
-    await page.getByRole('button', { name: 'Try it with sample data' }).click();
+    await page.getByRole('button', { name: 'One sample building' }).click();
     await page.getByText('Sample site (made-up data)').first().waitFor({ timeout: 30000 });
     const t = await text(page);
     check(!/Drag and drop HH meter files here/.test(t), 'sample data button loads a site and leaves the start screen');
