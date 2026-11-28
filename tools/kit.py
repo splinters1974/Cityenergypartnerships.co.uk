@@ -407,7 +407,7 @@ def layout(page):
 <nav class="site-nav" id="siteNav" aria-label="Main">
   <div class="nav-inner">
     <a href="index.html" class="nav-logo" aria-label="{NAME} home">
-      <picture><source type="image/webp" srcset="images/brand/cep-logo.webp?v={LOGO_VERSION}"><img src="images/brand/cep-logo.png?v={LOGO_VERSION}" width="394" height="132" alt=""></picture>
+      <picture><source type="image/webp" srcset="images/brand/cep-logo.webp?v={LOGO_VERSION}"><img src="images/brand/cep-logo.png?v={LOGO_VERSION}" width="410" height="132" alt=""></picture>
     </a>
     <ul class="nav-links" id="navLinks">
       {links}
@@ -425,7 +425,7 @@ def layout(page):
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <div class="footer-logo"><picture><source type="image/webp" srcset="images/brand/cep-logo-white.webp?v={LOGO_VERSION}"><img src="images/brand/cep-logo-white.png?v={LOGO_VERSION}" width="394" height="132" alt="{NAME}" loading="lazy"></picture></div>
+        <div class="footer-logo"><picture><source type="image/webp" srcset="images/brand/cep-logo-white.webp?v={LOGO_VERSION}"><img src="images/brand/cep-logo-white.png?v={LOGO_VERSION}" width="426" height="132" alt="{NAME}" loading="lazy"></picture></div>
         <p class="footer-desc">Free estate energy analysis and decarbonisation guides for UK councils, run by {OPERATOR}. The analyser runs in your browser, so your meter data never leaves your computer.</p>
         <div class="footer-contact-item">Email: <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></div>
       </div>

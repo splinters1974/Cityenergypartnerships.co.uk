@@ -1,6 +1,6 @@
 """Build every logo asset from the two supplied City Energy Partnerships PNGs.
 
-Sources (transparent, 900 x 300, used as supplied, no recolouring):
+Sources (transparent, about 2160 x 725, used as supplied, no recolouring):
   tools/brand/cep-logo-light.png   dark wordmark, for white and light backgrounds
   tools/brand/cep-logo-dark.png    white wordmark, for the navy footer and share card
 
@@ -31,7 +31,7 @@ ROOT = os.path.join(HERE, '..')
 SRC_LIGHT = os.path.join(HERE, 'brand', 'cep-logo-light.png')
 SRC_DARK = os.path.join(HERE, 'brand', 'cep-logo-dark.png')
 BRAND = os.path.join(ROOT, 'site', 'images', 'brand')
-MARK_RIGHT = 276            # the round mark ends before the divider line (source px)
+MARK_RIGHT = 725            # the round mark ends before the divider line (source px)
 
 
 def load(path, right=None):
