@@ -18,7 +18,8 @@ if (!origin) err('SITE_URL is empty in tools/kit.py: canonical links and the sit
 const cards = ['guides', 'get-your-data', 'reading-a-heatmap',
   'out-of-hours-electricity', 'base-load', 'supply-capacity', 'proving-savings', 'half-hourly-settlement', 'glossary',
   'how-it-works', 'faq', 'contact', 'decarbonisation-funding', 'council-estate-decarbonisation', 'energy-partnerships',
-  'delivery-models', 'heat-networks', 'solar-on-council-buildings', 'depots-and-fleet', 'building-types'];
+  'delivery-models', 'heat-networks', 'solar-on-council-buildings', 'depots-and-fleet', 'building-types',
+  'council-net-zero-targets', 'leisure-centres', 'civic-offices', 'libraries-and-community-buildings', 'council-housing'];
 const approved = [...cards.map((n) => `images/guides/${n}.jpg`),
   'images/photos/contact-photo.jpg', 'images/og-image.png'];
 
