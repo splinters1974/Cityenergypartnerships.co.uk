@@ -24,23 +24,23 @@ SRC = HERE / 'vendor' / 'solar-calculator.source.html'
 CSS_SRC = HERE / 'vendor' / 'solar-shared.source.css'
 FILE = 'solar-calculator.html'
 
-TITLE = 'Hospital solar calculator: size, cost and payback'
-DESC = ('Free solar calculator for NHS and private hospitals: draw roofs and car parks, use your half-hourly data, '
+TITLE = 'Council solar calculator: size, cost and payback'
+DESC = ('Free solar calculator for council buildings: draw roofs and car parks, use your half-hourly data, '
         'and see size, savings and payback, bought or on a PPA.')
-# Healthcare questions, shown on the page and marked up as FAQPage.
+# Council questions, shown on the page and marked up as FAQPage.
 FAQS = [
-    ('How should a hospital use the calculator?',
-     'Start in the <a href="analyser/">half-hourly analyser</a>. On a site\'s Solar tab, choose Size solar for this site, and the calculator opens with the share of '
-     'solar your site would use, measured from its own readings. Then draw the roofs and car parks on the map, check the postcode and enter your unit price.'),
-    ('What share of solar used on site should a hospital enter?',
-     'Measure it if you can. A 24-hour hospital often uses 90% or more of a well-sized system\'s output; clinics and offices closed at weekends are often 55 to 80%. '
+    ('How should a council use the calculator?',
+     'Start in the <a href="analyser/">half-hourly analyser</a>. On a building\'s Solar tab, choose Size solar for this site, and the calculator opens with the share of '
+     'solar that building would use, measured from its own readings. Then draw the roofs and car parks on the map, check the postcode and enter your unit price.'),
+    ('What share of solar used on site should we enter?',
+     'Measure it if you can. A leisure centre with a pool often uses 90% or more of a well-sized system\'s output; offices, libraries and schools closed at weekends or in holidays are often much lower. '
      'The calculator starts at 80% if you have no data.'),
     ('Can it cost solar car park canopies?',
      'Yes. Draw the car park as a carport area. Canopies are costed separately from roofs because the steel structure makes them dearer per kWp.'),
-    ('Should an NHS trust buy the system or use a PPA?',
+    ('Should a council buy the system or use a PPA?',
      'Buying gives the most value over 25 years; a power purchase agreement needs no capital. The calculator shows both side by side. Check with your finance team how a PPA would be accounted for before choosing. See <a href="paying-for-solar.html">paying for solar</a>.'),
     ('Do the figures include VAT?',
-     'No. Costs are shown before VAT. How much VAT can be recovered differs between NHS bodies and private companies, so confirm it with your finance team.'),
+     'No. Costs are shown before VAT. Confirm the VAT position with your finance team.'),
     ('How accurate are the results?',
      'They are a first estimate. Generation uses SAP 10.3 sunshine data for your postcode and a typical layout. Shading from plant, roof condition, structure and the DNO offer all come from a survey.'),
 ]
@@ -128,12 +128,12 @@ def build():
         rest = rest.replace('<body>', '<body>\n<a class="skip" href="#main">Skip to content</a>', 1)
 
     # Words and links
-    rest = must(rest, '<h1>Commercial solar calculator</h1>', '<h1>Solar calculator for healthcare sites</h1>')
+    rest = must(rest, '<h1>Commercial solar calculator</h1>', '<h1>Solar calculator for council buildings</h1>')
     rest = must(rest, '<p>Outline your roof, add your postcode and unit price.',
                 '<p>Best started from the <a href="analyser/">half-hourly analyser</a>, so the share of solar used on site comes from your own readings. Outline your roofs and car parks, add your postcode and unit price.')
     rest = must(rest, '<span>Calculator</span></nav>', '<span>Solar calculator</span></nav>')
     rest = must(rest, '<img src="images/brand/hhi-logo.png" width="370" height="132" alt="Half Hourly Insights">',
-                '<img src="images/brand/hei-logo.png" width="313" height="132" alt="Hospital Energy Insights">')
+                '<img src="images/brand/cep-logo.png" width="394" height="132" alt="City Energy Partnerships">')
     rest = must(rest, 'Your figures from Half Hourly Insights have arrived', 'Your figures from the half-hourly analyser have arrived')
     rest = must(rest, 'https://hhinsights.co.uk/analyser/" target="_blank" rel="noopener"', 'analyser/"', count=2)
     rest = must(rest, 'in Half Hourly Insights', 'in the analyser', count=2)
@@ -143,28 +143,28 @@ def build():
     rest = must(rest, 'Thank you for using the UK Solar Calculator.', f'Thank you for using the {kit.NAME} solar calculator.')
     rest = must(rest, 'https://uksolarcalculator.co.uk/how-it-works.html', kit.url('solar-calculator-method.html'))
     rest = must(rest, 'The Kinetic Energy Consulting Solar Calculator is designed to give commercial and industrial businesses',
-                f'The {kit.NAME} solar calculator, run by Kinetic Energy Consulting, is designed to give healthcare estates and other organisations')
+                f'The {kit.NAME} solar calculator, run by Kinetic Energy Consulting, is designed to give councils and other organisations')
     rest = must(rest, OLD_EMAIL, kit.CONTACT_EMAIL, count=5)
     rest = must(rest, '<img id="pdfLogoImg" src="images/brand/ukscalc-pdf-logo-v2.png" style="display:none" alt="">',
-                '<img id="pdfLogoImg" src="images/brand/hei-pdf-logo.png" width="800" height="200" style="display:none" alt="">')
+                '<img id="pdfLogoImg" src="images/brand/cep-pdf-logo.png" width="800" height="200" style="display:none" alt="">')
     # Links to the UK Solar Calculator's own guides go to this site's copies.
     for a, b in {'your-energy-data.html': 'solar.html', 'planning-and-grid.html': 'solar-planning-and-grid.html',
                  'funding.html': 'paying-for-solar.html', 'calculator.html': 'solar-calculator.html', 'how-it-works.html': 'solar-calculator-method.html',
                  'commercial-solar-cost.html': 'solar-cost.html', 'commercial-solar-payback.html': 'solar-payback.html',
-                 'commercial-solar-generation.html': 'solar-generation.html', 'nhs.html': 'solar-on-healthcare-estates.html'}.items():
+                 'commercial-solar-generation.html': 'solar-generation.html', 'nhs.html': 'solar-on-council-buildings.html'}.items():
         rest = re.sub(r'href="' + re.escape(a) + r'(#[^"]*)?"', lambda m, b=b: f'href="{b}{m.group(1) or ""}"', rest)
     # Leads go to the named contact only.
     rest = re.sub(r"(const LEAD_RECIPIENTS = \[\n)(.*?)(\n  \];)",
-                  lambda m: m.group(1) + f"    {{ email: '{kit.LEAD_EMAIL}', name: 'Hospital Energy Insights' }}," + m.group(3), rest, count=1, flags=re.S)
-    # Healthcare questions in place of the general ones.
+                  lambda m: m.group(1) + f"    {{ email: '{kit.LEAD_EMAIL}', name: 'City Energy Partnerships' }}," + m.group(3), rest, count=1, flags=re.S)
+    # Council questions in place of the general ones.
     faq_html = ''.join(f'<details><summary>{q}</summary><div class="faq-a"><p>{a}</p></div></details>\n' for q, a in FAQS)
     rest = re.sub(r'(<h2 id="calcFaqH">)Questions about the calculator(</h2>\n    <div class="faq">\n).*?(</div>\n    <p class="help")',
                   lambda m: m.group(1) + 'Questions from estates teams' + m.group(2) + faq_html + m.group(3), rest, count=1, flags=re.S)
     if 'Questions from estates teams' not in rest:
         raise SystemExit('build_calculator: FAQ block not found')
-    # Healthcare guidance on the share used on site (the 80% default itself is unchanged).
+    # Council guidance on the share used on site (the 80% default itself is unchanged).
     rest = rest.replace("80% suits most sites busy through the working week. Warehouses, farms and sites closed at weekends are often 40 to 70%. The rest is exported at 5p/kWh.",
-                        "80% suits most sites busy through the working week. Hospitals open around the clock often use 90% or more; clinics and admin buildings closed at weekends are often 55 to 80%. Best of all, measure it from your half-hourly data. The rest is exported at 5p/kWh.")
+                        "80% suits most sites busy through the working week. Leisure centres with pools often use 90% or more; offices, libraries and schools closed at weekends or in holidays are often much lower. Best of all, measure it from your half-hourly data. The rest is exported at 5p/kWh.")
 
     for a, b in COLOURS.items():
         rest = rest.replace(a, b).replace(a.lower(), b)
@@ -172,17 +172,17 @@ def build():
         rest = rest.replace(f'[{a}]', f'[{b}]').replace(f'({a})', f'({b})')
     out = kit.clean_links(head() + rest)
     for bad in ['uksolarcalculator.co.uk', 'UK Solar Calculator', 'hhinsights.co.uk/analyser']:
-        if bad in out.replace('hospitalenergy.co.uk', ''):
+        if bad in out.replace('cityenergypartnerships.co.uk', ''):
             raise SystemExit(f'build_calculator: {bad!r} is still in the calculator page')
     assert out.count('</body>') == 1, 'build_calculator: expected one </body>'
     out = out.replace('</body>', kit.ANALYTICS + '\n</body>')
     (SITE / FILE).write_text(out, encoding='utf-8')
 
     css = CSS_SRC.read_text(encoding='utf-8')
-    css += ('\n/* Hospital Energy Insights: skip link, as on the rest of the site */\n'
+    css += ('\n/* City Energy Partnerships: skip link, as on the rest of the site */\n'
             '.skip { position: absolute; left: -10000px; top: 8px; z-index: 2000; background: #fff; color: var(--ink); padding: 10px 16px; border-radius: 6px; font-weight: 600; }\n'
             '.skip:focus { left: 16px; }\n')
-    css = css.replace('UK Solar Calculator — Shared Styles', 'Hospital Energy Insights: solar calculator styles (from the UK Solar Calculator, recoloured)')
+    css = css.replace('UK Solar Calculator — Shared Styles', 'City Energy Partnerships: solar calculator styles (from the UK Solar Calculator, recoloured)')
     for a, b in COLOURS.items():
         css = css.replace(a, b).replace(a.lower(), b)
     (SITE / 'css' / 'solar.css').write_text(css, encoding='utf-8')

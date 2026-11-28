@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worked example: a council leisure centre</title>
+  <meta name="description" content="A year of half-hourly data from a made-up council leisure centre: base load, a plant fault, peaks against capacity, heat pump headroom and solar.">
+  <link rel="canonical" href="https://cityenergypartnerships.co.uk/example-leisure-centre-analysis">
+  <meta property="og:url" content="https://cityenergypartnerships.co.uk/example-leisure-centre-analysis">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Worked example: a council leisure centre">
+  <meta property="og:description" content="A year of half-hourly data from a made-up council leisure centre: base load, a plant fault, peaks against capacity, heat pump headroom and solar.">
+  <meta property="og:image" content="https://cityenergypartnerships.co.uk/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:site_name" content="City Energy Partnerships">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/brand/favicon-32.png?v=217dab89">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/brand/favicon-16.png?v=217dab89">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/brand/favicon-48.png?v=217dab89">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/brand/favicon-192.png?v=217dab89">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/brand/apple-touch-icon.png?v=217dab89">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#0F2E3A">
+  <link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/site.css?v=fcadcf6a">
+  <script>if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion')</script>
+  <script src="js/motion.js?v=53941134" defer></script>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.kinetic-energy.co.uk/#organization",
+   "name": "Kinetic Energy Consulting",
+   "url": "https://www.kinetic-energy.co.uk",
+   "email": "enquiries@cityenergypartnerships.co.uk",
+   "logo": "https://cityenergypartnerships.co.uk/images/kec-logo.svg",
+   "sameAs": [
+    "https://www.linkedin.com/company/kinetic-energy-consulting/"
+   ],
+   "areaServed": {
+    "@type": "Country",
+    "name": "United Kingdom"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "Sales",
+    "email": "enquiries@cityenergypartnerships.co.uk",
+    "areaServed": "GB"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://cityenergypartnerships.co.uk/#website",
+   "name": "City Energy Partnerships",
+   "inLanguage": "en-GB",
+   "description": "Free half-hourly estate energy analysis and decarbonisation guides for UK councils",
+   "image": "https://cityenergypartnerships.co.uk/images/brand/cep-logo.png",
+   "publisher": {
+    "@id": "https://www.kinetic-energy.co.uk/#organization"
+   },
+   "url": "https://cityenergypartnerships.co.uk/"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://cityenergypartnerships.co.uk/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Guides",
+     "item": "https://cityenergypartnerships.co.uk/guides"
+    },
+    {
+     "@type": "ListItem",
+     "position": 3,
+     "name": "Worked example",
+     "item": "https://cityenergypartnerships.co.uk/example-leisure-centre-analysis"
+    }
+   ]
+  },
+  {
+   "@type": "Person",
+   "@id": "https://cityenergypartnerships.co.uk/about#paul-johnston",
+   "name": "Paul Johnston",
+   "jobTitle": "Managing Director",
+   "worksFor": {
+    "@id": "https://www.kinetic-energy.co.uk/#organization"
+   },
+   "url": "https://cityenergypartnerships.co.uk/about",
+   "image": "https://cityenergypartnerships.co.uk/images/people/paul-johnston.jpg"
+  },
+  {
+   "@type": "Article",
+   "headline": "Worked example: a council leisure centre",
+   "description": "A year of half-hourly data from a made-up council leisure centre: base load, a plant fault, peaks against capacity, heat pump headroom and solar.",
+   "inLanguage": "en-GB",
+   "datePublished": "2026-11-28",
+   "dateModified": "2026-11-28",
+   "author": {
+    "@id": "https://cityenergypartnerships.co.uk/about#paul-johnston"
+   },
+   "publisher": {
+    "@id": "https://www.kinetic-energy.co.uk/#organization"
+   },
+   "isPartOf": {
+    "@id": "https://cityenergypartnerships.co.uk/#website"
+   },
+   "mainEntityOfPage": "https://cityenergypartnerships.co.uk/example-leisure-centre-analysis"
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Is this real data?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. We made up the leisure centre and its readings so we could show the method without using anyone's real data. Every figure is what the analyser reports for the example file."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Why is the base load so high?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Because pool filtration, circulation and the pool hall air handling run around the clock. Some of it has to; the question is how much, and whether it drops at night when the pool is covered."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can I run the same checks on my own leisure centres?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Ask your supplier or the operator for a year of half-hourly data for each meter, load it into the analyser, set the leisure preset and enter your agreed supply capacity. It runs in your browser and nothing is uploaded."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are these figures savings?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. They're what each pattern costs now at 25p/kWh. A saving depends on what you change, and should be confirmed from the meter data afterwards."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "Dataset",
+   "name": "Example half-hourly electricity data for a made-up council leisure centre",
+   "description": "A synthetic year (1 April 2024 to 31 March 2025) of half-hourly electricity import readings for an invented council leisure centre with a swimming pool, made to show the City Energy Partnerships analyser: one row per day, 48 half-hourly kWh readings. Not real data.",
+   "url": "https://cityenergypartnerships.co.uk/example-leisure-centre-analysis",
+   "isAccessibleForFree": true,
+   "creator": {
+    "@id": "https://www.kinetic-energy.co.uk/#organization"
+   },
+   "temporalCoverage": "2024-04-01/2025-03-31",
+   "spatialCoverage": "United Kingdom",
+   "variableMeasured": "Electricity imported, kWh per half hour",
+   "distribution": [
+    {
+     "@type": "DataDownload",
+     "encodingFormat": "text/csv",
+     "contentUrl": "https://cityenergypartnerships.co.uk/samples/example-leisure-centre.csv"
+    }
+   ]
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="site-nav" id="siteNav" aria-label="Main">
+  <div class="nav-inner">
+    <a href="./" class="nav-logo" aria-label="City Energy Partnerships home">
+      <picture><source type="image/webp" srcset="images/brand/cep-logo.webp?v=217dab89"><img src="images/brand/cep-logo.png?v=217dab89" width="394" height="132" alt=""></picture>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="./">Home</a></li><li><a href="how-it-works">How it works</a></li><li><a href="council-estate-decarbonisation">Decarbonisation</a></li><li><a href="energy-partnerships">Partnerships</a></li><li><a href="building-types">Building types</a></li><li><a href="guides" class="active" aria-current="page">Guides</a></li><li><a href="contact">Contact</a></li>
+      <li><a href="analyser/" class="nav-cta">Upload HH data</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<main id="main">
+<section class="page-hero">
+  <div class="page-hero-inner">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="./">Home</a> <span aria-hidden="true">/</span> <a href="guides">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Worked example</span></nav>
+    <span class="page-hero-kicker">Guide</span>
+    <h1 class="page-hero-title">Worked example: a council leisure centre, one year</h1>
+    <p class="page-hero-lead">We ran a year of half-hourly electricity data from a council leisure centre with a 25 metre pool through the analyser. The centre and its readings are made up, but every figure below is what the analyser reports for that file.</p>
+  </div>
+</section><div class="guide">
+  <article class="guide-main prose">
+<p class="byline">By <a href="about">Paul Johnston</a>, Managing Director, Kinetic Energy Consulting <span aria-hidden="true">·</span> Last updated <time datetime="2026-11-28">28 November 2026</time></p>
+<p class="answer">This leisure centre spends about £119,000 a year on load that never switches off, because pool pumps and pool hall air handling run around the clock. From September that load stepped up by about 18 kW when the pool hall plant stopped setting back at night. The supply has room for a 60 kW heat pump through the winter but not a 90 kW one, and the centre would use every unit from a solar system of up to about 180 kWp.</p>
+
+<div class="note"><strong>Made-up data.</strong> We invented this leisure centre so we could show the method without using anyone's real data. <a href="samples/example-leisure-centre.csv" download>Download the file</a> and load it into the <a href="analyser/">analyser</a> to follow along. Set it to the <strong>leisure centre or swimming pool</strong> preset and enter 250 kVA as the agreed supply capacity to match the figures here.</div>
+
+<h2 id="site">The building</h2>
+<p>A council-owned leisure centre with a 25 metre pool, a learner pool, a four-court sports hall, a gym and a cafe, on one half-hourly meter. It's open 06:00 to 22:30 on weekdays and 07:00 to 20:00 at weekends and on bank holidays, and busiest on weekday evenings. Pool filtration, circulation and the pool hall air handling run around the clock. Gym cooling adds load on summer afternoons.</p>
+
+<h2 id="headline">The headline figures</h2>
+<div class="table-wrap"><table><thead><tr><th>Measure</th><th class="num">Value</th><th>What it means</th></tr></thead><tbody>
+<tr><td>Electricity a year</td><td class="num">829,765 kWh</td><td>Scaled from 363 days of valid readings. The two clock-change days are held back.</td></tr>
+<tr><td>Energy cost a year</td><td class="num">£207,441</td><td>At a flat 25p/kWh, before standing and capacity charges</td></tr>
+<tr><td>Base load</td><td class="num">54.5 kW</td><td>The level demand rarely falls below across the whole year</td></tr>
+<tr><td>Share that is base load</td><td class="num">58%</td><td>About £119,000 a year of continuous load</td></tr>
+<tr><td>Used while closed</td><td class="num">26%</td><td>Of all electricity, overnight and before opening</td></tr>
+<tr><td>Busiest half hour</td><td class="num">155.3 kW</td><td>16 July 2024 at 18:00, in a hot spell</td></tr>
+</tbody></table></div>
+<p>A pool never really closes: water has to be filtered and the pool hall kept dry around the clock. So the questions that matter are what's in the base load, whether it's moving, and how much room is left on the connection for a heat pump.</p>
+
+<h2 id="base">Finding 1: base load stepped up in September and stayed up</h2>
+<p>The yearly base load of 54.5 kW hides a change. The base load by month chart shows it:</p>
+<div class="table-wrap"><table><thead><tr><th>Month</th><th class="num">Base load</th><th>Month</th><th class="num">Base load</th></tr></thead><tbody>
+<tr><td>Apr 2024</td><td class="num">55.9 kW</td><td>Oct 2024</td><td class="num">72.7 kW</td></tr>
+<tr><td>May 2024</td><td class="num">54.0 kW</td><td>Nov 2024</td><td class="num">74.3 kW</td></tr>
+<tr><td>Jun 2024</td><td class="num">52.8 kW</td><td>Dec 2024</td><td class="num">75.3 kW</td></tr>
+<tr><td>Jul 2024</td><td class="num">52.3 kW</td><td>Jan 2025</td><td class="num">76.4 kW</td></tr>
+<tr><td>Aug 2024</td><td class="num">52.5 kW</td><td>Feb 2025</td><td class="num">76.1 kW</td></tr>
+<tr><td>Sep 2024</td><td class="num">70.2 kW</td><td>Mar 2025</td><td class="num">74.4 kW</td></tr>
+</tbody></table></div>
+<p>Between August and September the base load rose by about 18 kW. The weather barely changes between those two months, so this isn't heating. Some of the later rise is seasonal, but a step that size in one month points to something that started running and didn't stop.</p>
+<p>The heatmap shows where: from 2 September, the hours the centre is closed are darker (higher demand), while opening hours look the same as before. In our made-up story, a controls change over the summer left the pool hall air handling at its daytime rate overnight, and the pool covers stopped going on at night, so the dehumidifiers worked harder. The analyser prices closed-hours use above its reference at about £12,400 a year.</p>
+<p>It doesn't show up as an unusual day, because each day only moves a little. That's why the monthly base load chart is worth checking on every pool.</p>
+
+<h2 id="capacity">Finding 2: summer sets the peak, winter sets the heat pump limit</h2>
+<p>The busiest half hours fell in the hot week of 15 to 19 July, on weekday evenings when the gym and sports hall were full and the cooling was working hardest. The peak of 155.3 kW is about 163 kVA at an assumed power factor of 0.95, which is 65% of the 250 kVA agreed capacity. Holding back a 10% margin leaves 225 kVA usable.</p>
+<p>The largest constant load that fits in every half hour of the year is about 58 kW. A pool heat pump runs mainly from October to April, so the analyser's headroom test lets you check a load in the heating months only:</p>
+<ul>
+<li><strong>A 60 kW heat pump, running around the clock from October to April, fits.</strong> The highest half hour with it added is about 215 kVA against 225 kVA usable. That's tight.</li>
+<li><strong>A 90 kW heat pump doesn't fit.</strong> It would go over the usable capacity in 923 half hours on 149 days, by up to 21 kVA, mostly on winter weekday evenings. That needs a capacity increase from the network operator, a smaller heat pump with a buffer, or controls that hold it back at peak times.</li>
+</ul>
+<p>This is the check to run before anyone designs a heat pump to replace the pool boilers. See <a href="supply-capacity">supply capacity and headroom</a> and <a href="leisure-centres">leisure centres and pools</a>.</p>
+
+<h2 id="solar">Finding 3: it would use every unit of a well-sized solar system</h2>
+<p>A leisure centre is open long hours seven days a week and the pool plant runs all day, so there's a lot of daytime demand to soak up solar. At UK average output (905 kWh per kWp a year), the analyser estimates:</p>
+<div class="table-wrap"><table><thead><tr><th>System size</th><th class="num">Output a year</th><th class="num">Used on site</th><th class="num">Share of centre's use</th></tr></thead><tbody>
+<tr><td>184 kWp</td><td class="num">164,919 kWh</td><td class="num">100%</td><td class="num">20%</td></tr>
+<tr><td>276 kWp</td><td class="num">247,378 kWh</td><td class="num">94%</td><td class="num">28%</td></tr>
+<tr><td>551 kWp</td><td class="num">494,756 kWh</td><td class="num">64%</td><td class="num">38%</td></tr>
+<tr><td>919 kWp</td><td class="num">824,683 kWh</td><td class="num">44%</td><td class="num">44%</td></tr>
+</tbody></table></div>
+<p>Up to about 180 kWp, the centre would use all of it. Few leisure centre roofs take much more than that, so the limit is usually space and roof condition, not demand. A car park canopy is often the way to add more. See <a href="solar-on-council-buildings">solar on council buildings</a>, then open the <a href="solar-calculator">solar calculator</a> from the analyser's Solar tab to cost a system.</p>
+
+<h2 id="next-steps">What we'd do next</h2>
+<ol>
+<li><strong>Take the base load step to the operator and the BMS contractor.</strong> Restore the pool hall night setback and the pool cover routine, then load the next three months of data to confirm the base load has dropped back (see <a href="proving-savings">proving a saving worked</a>).</li>
+<li><strong>Look for other continuous load.</strong> Even at 54.5 kW, base load is 58% of the bill. Check variable speed drives on pool pumps, filtration turnover rates at night, and lighting in the pool hall and car park.</li>
+<li><strong>Confirm the agreed capacity</strong> on the bill before anyone designs a heat pump, and get the 90 kW option priced with and without a capacity increase.</li>
+<li><strong>Size solar to the roof and car park you have.</strong> On this profile, all of it would be used on site.</li>
+<li><strong>Do the same for every building.</strong> A leisure centre like this is often the single biggest electricity user on a council estate. Load the rest of the estate to see where it ranks.</li>
+</ol>
+<h2 id="questions">Questions people ask</h2>
+<div class="faq"><details><summary>Is this real data?</summary><div class="faq-a"><p>No. We made up the leisure centre and its readings so we could show the method without using anyone's real data. Every figure is what the analyser reports for the example file.</p></div></details><details><summary>Why is the base load so high?</summary><div class="faq-a"><p>Because pool filtration, circulation and the pool hall air handling run around the clock. Some of it has to; the question is how much, and whether it drops at night when the pool is covered.</p></div></details><details><summary>Can I run the same checks on my own leisure centres?</summary><div class="faq-a"><p>Yes. Ask your supplier or the operator for a year of half-hourly data for each meter, load it into the analyser, set the leisure preset and enter your agreed supply capacity. It runs in your browser and nothing is uploaded.</p></div></details><details><summary>Are these figures savings?</summary><div class="faq-a"><p>No. They're what each pattern costs now at 25p/kWh. A saving depends on what you change, and should be confirmed from the meter data afterwards.</p></div></details></div><h2 id="next">Read next</h2>
+<div class="link-grid"><a class="link-card" href="leisure-centres"><h3>Leisure centres and pools</h3><p>What normal looks like, and what to check first.</p><span class="more">Read the guide</span></a><a class="link-card has-thumb" href="supply-capacity"><div class="card-thumb"><img src="images/guides/supply-capacity.jpg" srcset="images/guides/supply-capacity-600.jpg 600w, images/guides/supply-capacity.jpg 1200w" sizes="(max-width: 700px) 100vw, 400px" width="1200" height="630" alt="" loading="lazy"></div><h3>Supply capacity</h3><p>Headroom for heat pumps and EV charging.</p><span class="more">Read the guide</span></a><a class="link-card has-thumb" href="get-your-data"><div class="card-thumb"><img src="images/guides/get-your-data.jpg" srcset="images/guides/get-your-data-600.jpg 600w, images/guides/get-your-data.jpg 1200w" sizes="(max-width: 700px) 100vw, 400px" width="1200" height="630" alt="" loading="lazy"></div><h3>Get your own data</h3><p>What to ask your supplier for.</p><span class="more">Read the guide</span></a></div>
+  </article>
+  <aside class="guide-side">
+    <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ol><li><a href="#site">The building</a></li><li><a href="#headline">The headline figures</a></li><li><a href="#base">Base load stepped up in September</a></li><li><a href="#capacity">Peaks and heat pump headroom</a></li><li><a href="#solar">How much solar it would use</a></li><li><a href="#next-steps">What we'd do next</a></li><li><a href="#questions">Questions people ask</a></li></ol></nav>
+    <div class="side-cta"><strong>Try it on your own estate</strong><p>It's free, there's no sign-up, and your files stay on your computer.</p><a href="analyser/" class="btn">Open the analyser</a></div>
+    <div class="side-cta side-cta-alt"><strong>Planning a programme?</strong><p>We help councils turn estate data into a prioritised, fundable decarbonisation programme and choose the right delivery model.</p><a href="contact" class="btn">Book a call</a></div>
+  </aside>
+</div><section class="cta-strip">
+  <div class="cta-strip-inner">
+    <h2 class="cta-strip-title">Try it on your own estate</h2>
+    <div class="cta-strip-btns">
+      <a href="analyser/" class="btn btn-gold btn-lg">Upload HH data</a>
+      <a href="contact" class="btn btn-outline-white btn-lg">Book a call</a>
+    </div>
+    <p class="cta-strip-lead">It's free, there's no sign-up, and your files stay on your computer.</p>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo"><picture><source type="image/webp" srcset="images/brand/cep-logo-white.webp?v=217dab89"><img src="images/brand/cep-logo-white.png?v=217dab89" width="394" height="132" alt="City Energy Partnerships" loading="lazy"></picture></div>
+        <p class="footer-desc">Free estate energy analysis and decarbonisation guides for UK councils, run by Kinetic Energy Consulting. The analyser runs in your browser, so your meter data never leaves your computer.</p>
+        <div class="footer-contact-item">Email: <a href="mailto:enquiries@cityenergypartnerships.co.uk">enquiries@cityenergypartnerships.co.uk</a></div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Tools</div>
+        <ul><li><a href="analyser/">Analyse half-hourly data</a></li><li><a href="solar-calculator">Solar calculator</a></li><li><a href="how-it-works">How the analyser works</a></li><li><a href="solar-calculator-method">How the solar calculator works</a></li><li><a href="sample-report">Sample report</a></li><li><a href="downloads/half-hourly-insights-user-guide.pdf" download>User guide (PDF)</a></li><li><a href="faq">FAQ</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Decarbonisation</div>
+        <ul><li><a href="council-estate-decarbonisation">The council estate challenge</a></li><li><a href="council-net-zero-targets">Net zero targets</a></li><li><a href="decarbonisation-funding">Funding routes</a></li><li><a href="energy-partnerships">Long-term energy partnerships</a></li><li><a href="delivery-models">Delivery models compared</a></li><li><a href="heat-networks">Heat networks and zoning</a></li><li><a href="solar-on-council-buildings">Solar on council buildings</a></li><li><a href="building-types">Building types</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">About</div>
+        <ul><li><a href="about">About us</a></li><li><a href="contact">Talk to us</a></li><li><a href="guides">All guides</a></li><li><a href="glossary">Glossary</a></li><li><a href="privacy">Privacy</a></li><li><a href="terms">Terms of use</a></li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">&copy; 2026 Kinetic Energy Consulting</div>
+      <div class="footer-disclaimer">All analyser and calculator results are estimates based on the data you load and do not guarantee savings. Our guides are general information and are not financial, tax, legal, procurement or engineering advice. Independent: not affiliated with any council, government department or funding body.</div>
+    </div>
+  </div>
+</footer>
+<script>
+  document.getElementById('navToggle').addEventListener('click', function (e) {
+    var open = document.getElementById('siteNav').classList.toggle('nav-mobile-open');
+    e.currentTarget.setAttribute('aria-expanded', open ? 'true' : 'false');
+    e.currentTarget.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+</script>
+
+</body>
+</html>

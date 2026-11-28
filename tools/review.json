@@ -3,33 +3,41 @@
   "last_reviewed": "2026-11-22",
   "every_months": 12
  },
- "acute-hospitals.html": {
-  "last_reviewed": "2026-11-22",
-  "every_months": 12
- },
- "ambulance-stations-and-fleet.html": {
-  "last_reviewed": "2026-11-22",
-  "every_months": 12
- },
  "base-load.html": {
   "last_reviewed": "2026-11-22",
   "every_months": 6
  },
- "community-and-mental-health.html": {
-  "last_reviewed": "2026-11-22",
-  "every_months": 12
+ "civic-offices.html": {
+  "last_reviewed": "2026-11-28",
+  "every_months": 6
+ },
+ "council-estate-decarbonisation.html": {
+  "last_reviewed": "2026-11-28",
+  "every_months": 6
+ },
+ "council-housing.html": {
+  "last_reviewed": "2026-11-28",
+  "every_months": 6
+ },
+ "council-net-zero-targets.html": {
+  "last_reviewed": "2026-11-28",
+  "every_months": 6
  },
  "decarbonisation-funding.html": {
-  "last_reviewed": "2026-11-22",
+  "last_reviewed": "2026-11-28",
   "every_months": 6
  },
- "estates-returns-and-benchmarking.html": {
-  "last_reviewed": "2026-11-22",
+ "delivery-models.html": {
+  "last_reviewed": "2026-11-28",
   "every_months": 6
  },
- "example-hospital-analysis.html": {
-  "last_reviewed": "2026-11-22",
-  "every_months": 12
+ "depots-and-fleet.html": {
+  "last_reviewed": "2026-11-28",
+  "every_months": 6
+ },
+ "energy-partnerships.html": {
+  "last_reviewed": "2026-11-28",
+  "every_months": 6
  },
  "faq.html": {
   "last_reviewed": "2026-11-22",
@@ -43,40 +51,20 @@
   "last_reviewed": "2026-11-22",
   "every_months": 12
  },
- "health-centres-and-clinics.html": {
-  "last_reviewed": "2026-11-22",
-  "every_months": 12
- },
- "healthcare-estates-decarbonisation.html": {
-  "last_reviewed": "2026-11-22",
+ "heat-networks.html": {
+  "last_reviewed": "2026-11-28",
   "every_months": 6
- },
- "heat-decarbonisation.html": {
-  "last_reviewed": "2026-11-22",
-  "every_months": 6
- },
- "hospital-electrical-capacity.html": {
-  "last_reviewed": "2026-11-22",
-  "every_months": 6
- },
- "hospital-energy-efficiency.html": {
-  "last_reviewed": "2026-11-22",
-  "every_months": 12
  },
  "how-it-works.html": {
   "last_reviewed": "2026-11-22",
   "every_months": 12
  },
- "moving-away-from-chp.html": {
-  "last_reviewed": "2026-11-22",
+ "leisure-centres.html": {
+  "last_reviewed": "2026-11-28",
   "every_months": 6
  },
- "nhs-estates-energy-facts.html": {
-  "last_reviewed": "2026-11-22",
-  "every_months": 6
- },
- "nhs-net-zero-targets.html": {
-  "last_reviewed": "2026-11-22",
+ "libraries-and-community-buildings.html": {
+  "last_reviewed": "2026-11-28",
   "every_months": 6
  },
  "out-of-hours-electricity.html": {
@@ -84,11 +72,7 @@
   "every_months": 12
  },
  "paying-for-solar.html": {
-  "last_reviewed": "2026-11-22",
-  "every_months": 6
- },
- "private-hospitals.html": {
-  "last_reviewed": "2026-11-22",
+  "last_reviewed": "2026-11-28",
   "every_months": 6
  },
  "proving-savings.html": {
@@ -103,21 +87,29 @@
   "last_reviewed": "2026-11-22",
   "every_months": 12
  },
- "solar-on-healthcare-estates.html": {
-  "last_reviewed": "2026-11-22",
+ "schools.html": {
+  "last_reviewed": "2026-11-28",
+  "every_months": 6
+ },
+ "solar-on-council-buildings.html": {
+  "last_reviewed": "2026-11-28",
   "every_months": 6
  },
  "solar-payback.html": {
-  "last_reviewed": "2026-11-22",
+  "last_reviewed": "2026-11-28",
   "every_months": 6
  },
  "solar-planning-and-grid.html": {
-  "last_reviewed": "2026-11-22",
+  "last_reviewed": "2026-11-28",
   "every_months": 6
  },
  "solar.html": {
   "last_reviewed": "2026-11-22",
   "every_months": 12
+ },
+ "street-lighting.html": {
+  "last_reviewed": "2026-11-28",
+  "every_months": 6
  },
  "supply-capacity.html": {
   "last_reviewed": "2026-11-22",

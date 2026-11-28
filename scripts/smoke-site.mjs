@@ -18,7 +18,7 @@ const PORT = 8765;
 const base = `http://127.0.0.1:${PORT}/`;
 const out = 'site-screenshots';
 // Clean addresses, as the live host serves them (/guides serves guides.html).
-const pages = ['', 'guides', 'sectors', 'sample-report', 'contact', 'how-it-works', 'about', 'business-electricity-price', 'solar', 'analyser/'];
+const pages = ['', 'guides', 'building-types', 'council-estate-decarbonisation', 'sample-report', 'contact', 'how-it-works', 'about', 'business-electricity-price', 'solar', 'analyser/'];
 const views = [{ label: 'desktop', width: 1366, height: 900 }, { label: 'mobile', width: 390, height: 844, mobile: true }];
 const errors = [];
 const passed = [];
@@ -81,7 +81,7 @@ try {
 
       if (route === 'analyser/') {
         await page.waitForSelector('input[type=file]', { state: 'attached', timeout: 20000 });
-        check(/Hospital Energy Insights/.test(await page.title()), `${tag}: analyser title`);
+        check(/City Energy Partnerships/.test(await page.title()), `${tag}: analyser title`);
         check(await page.locator('input[type=file]').count() > 0, `${tag}: upload control present`);
       } else {
         const imgs = await imageReport(page);

@@ -1,5 +1,48 @@
-# Holding page only until the full site is reviewed and merged.
-# The full site lives in site/ and is switched on by changing publish to "site".
+# Netlify: publish the static site in site/. No build step; the pages and
+# the analyser are committed as finished files (see README).
 [build]
-  publish = "holding"
+  publish = "site"
   command = ""
+
+# One address for the site: cityenergypartnerships.co.uk. The www address sends
+# visitors and search engines there with a permanent redirect.
+[[redirects]]
+  from = "https://www.cityenergypartnerships.co.uk/*"
+  to = "https://cityenergypartnerships.co.uk/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.cityenergypartnerships.co.uk/*"
+  to = "https://cityenergypartnerships.co.uk/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/sectors*"
+  to = "/building-types"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

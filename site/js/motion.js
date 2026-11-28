@@ -1,4 +1,4 @@
-/* Hospital Energy Insights: gentle motion.
+/* City Energy Partnerships: gentle motion.
    Elements drop in as they scroll into view; hero photos drift with the scroll.
    Does nothing if the visitor has asked for reduced motion (the "motion" class
    on <html> is only added when motion is allowed and the browser supports it). */

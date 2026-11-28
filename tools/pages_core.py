@@ -109,7 +109,7 @@ PAGES['index.html'] = ('Council estate energy analysis and decarbonisation | Cit
     <div>
       <span class="section-kicker">The partnership approach</span>
       <h2 class="section-title">Treat the estate as one programme, with one partner</h2>
-      <p class="section-lead">The councils making the fastest progress stopped running decarbonisation as a list of separate projects. They bundle buildings into a pipeline, bring in long-term private finance and delivery capacity through a partnership, and keep control through clear governance and shared targets.</p>
+      <p class="section-lead">A growing number of councils have stopped running decarbonisation as a list of separate projects. They bundle buildings into a pipeline, bring in long-term private finance and delivery capacity through a partnership, and keep control through clear governance and shared targets.</p>
       <ul class="ticks">
         <li><strong>One pipeline</strong>: every building assessed and prioritised from measured data</li>
         <li><strong>Blended money</strong>: grants where they exist, borrowing and partner finance for the rest</li>

@@ -6,7 +6,7 @@ grid, and paying for solar. The article text is kept in tools/content/solar/
 from that site so the two stay consistent, with links pointed at this site.
 
 The text was written by the same team for commercial and public sector sites
-generally. Healthcare notes are added at the top of each page here. When the
+generally. Council notes are added at the top of each page here. When the
 UK Solar Calculator updates a guide, replace the fragment and rebuild.
 """
 import json
@@ -20,17 +20,17 @@ DIR = Path(__file__).resolve().parent / 'content' / 'solar'
 META = json.loads((DIR / 'meta.json').read_text(encoding='utf-8'))
 
 NOTES = {
-    'solar-calculator-method': 'This is the method behind this site\'s <a href="solar-calculator.html">solar calculator</a>. The one input that matters most for a hospital is the share of solar used on site: rather than the 80% default, measure it from your own half-hourly data in the <a href="analyser/">analyser</a> and pass it across.',
-    'solar-cost': 'Hospital roofs often carry plant, flues and access routes, and car park canopies cost more per kWp because of the steelwork. Both are reflected in the per-kWp benchmarks below. Survey costs, structural work and any grid reinforcement are extra.',
-    'solar-generation': 'Generation depends on where you are and how the panels face, not on the type of building. What changes for a hospital is how much of that generation it uses, which you can measure from half-hourly data.',
+    'solar-calculator-method': 'This is the method behind this site\'s <a href="solar-calculator.html">solar calculator</a>. The one input that matters most for a council building is the share of solar used on site: rather than the 80% default, measure it from your own half-hourly data in the <a href="analyser/">analyser</a> and pass it across.',
+    'solar-cost': 'Council roofs often carry plant and access routes, older roofs may need repair first, and car park canopies cost more per kWp because of the steelwork. Both are reflected in the per-kWp benchmarks below. Survey costs, structural work and any grid reinforcement are extra.',
+    'solar-generation': 'Generation depends on where you are and how the panels face, not on the type of building. What changes between a leisure centre and a school is how much of that generation it uses, which you can measure from half-hourly data.',
 }
 TITLES = {
     'solar-calculator-method': ('How the solar calculator works: method and assumptions', 'How the solar calculator works'),
-    'solar-cost': ('How much does solar cost for hospitals and large sites?', 'What solar costs'),
+    'solar-cost': ('How much does solar cost for council buildings and large sites?', 'What solar costs'),
     'solar-generation': ('How much electricity will solar panels generate?', 'How much solar generates'),
 }
 
-# Rewritten for healthcare in pages_solarhealth.py; the rest keep a canonical
+# Rewritten for councils in pages_solarhealth.py; the rest keep a canonical
 # link to the UK Solar Calculator original (kit.CANONICAL_ELSEWHERE).
 REWRITTEN = {'solar-payback', 'solar-planning-and-grid', 'paying-for-solar'}  # no longer in meta.json
 
@@ -42,9 +42,9 @@ for name, m in META.items():
     title, short = TITLES[name]
     art = (DIR / f'{name}.html').read_text(encoding='utf-8')
     side = (DIR / f'{name}.side.html').read_text(encoding='utf-8')
-    side += ('\n    <div class="side-cta"><strong>Start with your half-hourly data</strong><p>The analyser measures how much solar each site '
+    side += ('\n    <div class="side-cta"><strong>Start with your half-hourly data</strong><p>The analyser measures how much solar each building '
              'would use, then opens the calculator with your figures.</p><a href="analyser/" class="btn">Upload HH data</a></div>')
-    note = f'<div class="note"><strong>For healthcare sites.</strong> {NOTES[name]}</div>\n'
+    note = f'<div class="note"><strong>For council buildings.</strong> {NOTES[name]}</div>\n'
     # The note goes after the opening answer paragraph.
     m_ans = re.search(r'(<p class="answer">.*?</p>)', art, re.S)
     art = art.replace(m_ans.group(1), m_ans.group(1) + '\n' + note, 1) if m_ans else note + art
@@ -61,6 +61,6 @@ for name, m in META.items():
   </aside>
 </div>'''
             + cta('See the numbers for your site', 'Start with your half-hourly data, then size the system in the solar calculator.'))
-    PAGES.append(Page(file, f'{title} | Hospital Energy Insights', m['description'], body, crumbs=crumbs,
+    PAGES.append(Page(file, f'{title} | City Energy Partnerships', m['description'], body, crumbs=crumbs,
                       faqs=[(q, a) for q, a in m['faqs']], article=True, section='Guides',
                       summary=strip_tags(m['description'])))
