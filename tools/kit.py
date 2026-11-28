@@ -87,6 +87,7 @@ NAV = [
     ('energy-partnerships.html', 'Partnerships'),
     ('building-types.html', 'Building types'),
     ('guides.html', 'Guides'),
+    ('faq.html', 'Q&amp;A'),
     ('contact.html', 'Contact'),
 ]
 # Pages that belong under a nav item, so it stays highlighted on them.
@@ -432,7 +433,7 @@ def layout(page):
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Tools</div>
-        <ul><li><a href="analyser/">Analyse half-hourly data</a></li><li><a href="solar-calculator.html">Solar calculator</a></li><li><a href="how-it-works.html">How the analyser works</a></li><li><a href="solar-calculator-method.html">How the solar calculator works</a></li><li><a href="sample-report.html">Sample report</a></li><li><a href="{GUIDE_PDF}" download>User guide (PDF)</a></li><li><a href="faq.html">FAQ</a></li></ul>
+        <ul><li><a href="analyser/">Analyse half-hourly data</a></li><li><a href="solar-calculator.html">Solar calculator</a></li><li><a href="how-it-works.html">How the analyser works</a></li><li><a href="solar-calculator-method.html">How the solar calculator works</a></li><li><a href="sample-report.html">Sample report</a></li><li><a href="{GUIDE_PDF}" download>User guide (PDF)</a></li><li><a href="faq.html">Questions and answers</a></li></ul>
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Decarbonisation</div>

@@ -7,6 +7,10 @@
   "last_reviewed": "2026-11-22",
   "every_months": 6
  },
+ "building-types.html": {
+  "every_months": 6,
+  "last_reviewed": "2026-11-28"
+ },
  "civic-offices.html": {
   "last_reviewed": "2026-11-28",
   "every_months": 6
@@ -40,7 +44,7 @@
   "every_months": 6
  },
  "faq.html": {
-  "last_reviewed": "2026-11-22",
+  "last_reviewed": "2026-11-28",
   "every_months": 12
  },
  "funding-tracker.html": {
@@ -62,6 +66,10 @@
  "how-it-works.html": {
   "last_reviewed": "2026-11-22",
   "every_months": 12
+ },
+ "index.html": {
+  "every_months": 6,
+  "last_reviewed": "2026-11-28"
  },
  "leisure-centres.html": {
   "last_reviewed": "2026-11-28",
