@@ -11,8 +11,8 @@ funding change quickly, so REVIEW EVERY SIX MONTHS, and straight away when a
 funding round opens or closes. CHECKED is when the sources were last read.
 
 Nothing here is government guidance. Pages link to the published sources.
-No page names a specific council partnership as a model or client: public
-examples are cited only as evidence that the approach exists.
+Public partnership examples (Bristol City Leap, Coventry, Brighton & Hove,
+Oldham, Hull) use published sources only. Vary the order they appear in.
 """
 from kit import long_date, photo
 from pages_guides import GUIDES, HOME, TYPES, guide_page
@@ -66,6 +66,16 @@ S = {
             'https://www.coventry.gov.uk/strategic-energy-partnership-1/strategic-energy-partnership-business-plan-summary-2024/print'),
     'bh': ('Brighton & Hove City Council: Strategic Energy Partnership for Net Zero',
            'https://www.brighton-hove.gov.uk/net-zero/strategic-energy-partnership-net-zero'),
+    'bcl': ('Bristol City Leap', 'https://www.bristolcityleap.co.uk/'),
+    'bccleap': ('Bristol City Council: The energy service and Bristol City Leap',
+                'https://www.bristol.gov.uk/council/policies-plans-and-strategies/energy-and-environment/the-energy-service'),
+    'bclaward': ('Business Wire: Bristol City Leap award announcement (October 2024)', 'https://www.businesswire.com/news/home/20241023949039/en'),
+    'bclvatt': ('Vattenfall: Vattenfall and Ameresco to develop low and zero-carbon heat networks in Bristol (2022)',
+                'https://group.vattenfall.com/press-and-media/pressreleases/2022/vattenfall-and-ameresco-to-develop-extensive-low-and-zero-carbon-heat-network-in-the-city-of-bristol/'),
+    'bclamrc': ('Ameresco: Bristol City Leap, UK', 'https://www.ameresco.com/portfolio-item/bristol-city-leap-uk/'),
+    'refit5amrc': ('Ameresco: secures position on RE:FIT 5 framework', 'https://www.ameresco.com/ameresco-secures-position-on-refit-5-framework-uk/'),
+    'refit5sse': ('SSE Energy Solutions: RE:FIT 5, turning public sector decarbonisation into action',
+                  'https://www.sseenergysolutions.co.uk/re-fit-5-turning-public-sector-decarbonisation-into-action'),
     'oldham': ('Oldham Council: search for a partner to deliver its Green New Deal programme (30 March 2026)',
                'https://www.oldham.gov.uk/news/article/2915/oldham_council_launches_search_for_partner_to_deliver_56bn_green_new_deal_programme'),
     'spsf': ('Sport England: Swimming Pool Support Fund', 'https://sportengland.org/guidance-and-support/facilities-and-planning/swimming-pool-support-fund'),
@@ -100,7 +110,7 @@ TOPIC = ('Decarbonisation', 'council-estate-decarbonisation.html')
 PAGES = []
 
 # ── THE HUB ────────────────────────────────────────────────────────────
-r = Refs('psds', 'lpp', 'gbe1', 'nwf', 'refit', 'hnzresp', 'ghg26', 'lse', 'lgaleis')
+r = Refs('psds', 'lpp', 'gbe1', 'nwf', 'refit', 'hnzresp', 'ghg26', 'lse', 'lgaleis', 'cov', 'bccleap')
 PAGES.append(guide_page(
   'council-estate-decarbonisation.html',
   'Decarbonising a council estate: the challenge and where to start',
@@ -141,7 +151,7 @@ PAGES.append(guide_page(
 
 <h2 id="programme">Why one programme beats 200 projects</h2>
 {photo('diagram-estate-programme', 'Libraries, community halls and leisure centres grouped into a single delivery programme, giving greater value, consistent standards, simpler delivery, lower running cost and reduced emissions')}
-<p>A single building rarely justifies the cost of a feasibility study, a procurement and a contract. A programme does. Bundling lets strong paybacks (lighting, controls, solar) carry harder measures (heat pumps, fabric). It gives a lender or partner a pipeline worth pricing. And it means your team procures once and manages one relationship, not dozens. Frameworks like RE:FIT, energy performance contracts and long-term partnerships all exist to make that possible.{r('refit')} The National Wealth Fund also lends to local authorities for strategically important projects.{r('nwf')}</p>
+<p>A single building rarely justifies the cost of a feasibility study, a procurement and a contract. A programme does. Bundling lets strong paybacks (lighting, controls, solar) carry harder measures (heat pumps, fabric). It gives a lender or partner a pipeline worth pricing. And it means your team procures once and manages one relationship, not dozens. Frameworks like RE:FIT, energy performance contracts and long-term partnerships all exist to make that possible.{r('refit')} Some councils have gone furthest with a single long-term partner: Coventry City Council with its 15-year Strategic Energy Partnership,{r('cov')} and Bristol City Council with Bristol City Leap, its 20-year partnership with Ameresco and Vattenfall Heat UK.{r('bccleap')} The National Wealth Fund also lends to local authorities for strategically important projects.{r('nwf')}</p>
 {r.block()}''',
   [('why', "Why it matters even if net zero isn't the headline"), ('pressures', 'Five pressures at once'), ('order', 'A practical order to work in'),
    ('programme', 'Why one programme beats 200 projects'), ('sources', 'Sources')],
@@ -158,7 +168,7 @@ PAGES.append(guide_page(
   crumbs=[HOME, TOPIC], section='Guides'))
 
 # ── LONG-TERM ENERGY PARTNERSHIPS ──────────────────────────────────────
-r = Refs('cov', 'bh', 'oldham', 'refit', 'lp', 'nwf')
+r = Refs('bccleap', 'bclaward', 'bclvatt', 'bcl', 'cov', 'bh', 'oldham', 'refit', 'lp', 'refit5amrc', 'refit5sse', 'nwf')
 PAGES.append(guide_page(
   'energy-partnerships.html',
   'Long-term energy partnerships for councils: how they work',
@@ -171,7 +181,7 @@ PAGES.append(guide_page(
 
 <h2 id="what">What it is</h2>
 <p>Instead of procuring each project, the council procures a partner once, with a shared business plan and a pipeline of opportunities. Projects are then developed and contracted under that umbrella as they become viable. Scope typically covers some or all of: council building retrofit, solar and storage, heat networks, EV charging, street lighting, domestic retrofit and community energy.</p>
-<p>The model is spreading. Coventry City Council runs a 15-year Strategic Energy Partnership with a private energy company.{r('cov')} Brighton & Hove City Council has been exploring a Strategic Energy Partnership through market engagement,{r('bh')} and Oldham Council launched a search for a long-term Strategic Energy Partner for its Green New Deal in March 2026.{r('oldham')}</p>
+<p>The model is spreading. In January 2023 Bristol City Council entered Bristol City Leap, a 20-year strategic partnership with Ameresco and Vattenfall Heat UK.{r('bccleap')} It aims to attract £1 billion of investment over the partnership's life, with at least £424 million committed by 2027.{r('bclaward')} Vattenfall Heat UK took on the council's existing heat networks and plans new ones serving the equivalent of around 90,000 homes,{r('bclvatt')} and the partnership also covers renewables, domestic retrofit, business decarbonisation and EV charging.{r('bcl')} Coventry City Council runs a 15-year Strategic Energy Partnership with a private energy company.{r('cov')} Brighton & Hove City Council has been exploring a Strategic Energy Partnership through market engagement,{r('bh')} and Oldham Council launched a search for a long-term Strategic Energy Partner for its Green New Deal in March 2026.{r('oldham')}</p>
 
 <h2 id="good">What it's good at</h2>
 <ul>
@@ -193,7 +203,7 @@ PAGES.append(guide_page(
 </ul>
 
 <h2 id="compare">Partnership or framework?</h2>
-<p>A framework such as RE:FIT gives you a pre-procured route to an energy services company for a defined package of buildings, with guaranteed savings.{r('refit')} Outside London, Local Partnerships looks after RE:FIT 5 and helps councils use it.{r('lp')} A partnership goes further: a wider scope, a longer horizon and a shared plan to originate new projects. Many councils start with a framework call-off for their buildings and move to a partnership when the pipeline is big enough. See <a href="delivery-models.html">delivery models compared</a>.</p>
+<p>A framework such as RE:FIT gives you a pre-procured route to an energy services company for a defined package of buildings, with guaranteed savings.{r('refit')} Providers on RE:FIT 5 include SSE Energy Solutions and Ameresco.{r('refit5sse', 'refit5amrc')} Outside London, Local Partnerships looks after RE:FIT 5 and helps councils use it.{r('lp')} A partnership goes further: a wider scope, a longer horizon and a shared plan to originate new projects. Many councils start with a framework call-off for their buildings and move to a partnership when the pipeline is big enough. See <a href="delivery-models.html">delivery models compared</a>.</p>
 
 <h2 id="ready">Signs you're ready</h2>
 <ul>
@@ -209,7 +219,9 @@ PAGES.append(guide_page(
   [('What is a strategic energy partnership?',
     'A long-term contract, often 10 to 20 years, in which a council appoints one private partner to develop, finance and deliver energy and decarbonisation projects across its estate and area, under a shared business plan.'),
    ('How long do council energy partnerships last?',
-    'Typically 10 to 20 years. Coventry\'s Strategic Energy Partnership, for example, runs for 15 years.'),
+    'Typically 10 to 20 years. Coventry\'s Strategic Energy Partnership runs for 15 years; Bristol City Leap, between Bristol City Council, Ameresco and Vattenfall Heat UK, runs for 20.'),
+   ('What is Bristol City Leap?',
+    'A 20-year strategic partnership that Bristol City Council entered in January 2023 with Ameresco and Vattenfall Heat UK. It aims to attract £1 billion of investment over its life, with at least £424 million committed by 2027, across heat networks, renewables, energy efficiency and EV charging.'),
    ('What is the biggest risk in an energy partnership?',
     'A pipeline that exists on paper but not in practice. Test the opportunities with measured data and realistic prices before signing, and agree what happens to projects the partner declines.')],
   [('delivery-models.html', 'Delivery models compared', 'Projects, frameworks, EPCs, PPAs and partnerships side by side.'),
@@ -219,7 +231,7 @@ PAGES.append(guide_page(
   crumbs=[HOME, ('Partnerships', 'energy-partnerships.html')], section='Guides'))
 
 # ── DELIVERY MODELS ────────────────────────────────────────────────────
-r = Refs('refit', 'lp', 'refiteir', 'psds4', 'nwfoffer')
+r = Refs('refit', 'lp', 'refiteir', 'refit5amrc', 'refit5sse', 'psds4', 'nwfoffer', 'oldham', 'cov', 'bccleap')
 PAGES.append(guide_page(
   'delivery-models.html',
   'Council decarbonisation delivery models compared',
@@ -235,14 +247,16 @@ PAGES.append(guide_page(
 <tr><td>Framework call-off</td><td>A defined package, procured quickly</td><td>Council, grant or borrowing</td><td>Depends on the contract</td><td>Check the framework's scope and fees fit your package</td></tr>
 <tr><td>Energy performance contract (for example RE:FIT)</td><td>Multi-building retrofit with guaranteed savings</td><td>Council or borrowing, repaid from savings</td><td>Contractor, for the guaranteed savings</td><td>Measurement and verification has to be robust</td></tr>
 <tr><td>Power purchase agreement (PPA)</td><td>Solar on buildings that use their output</td><td>Third-party funder</td><td>Funder, for generation</td><td>Long terms; price, end-of-term and roof access clauses</td></tr>
-<tr><td>Long-term strategic partnership</td><td>A big pipeline across estate and area</td><td>Mix: partner, council, lenders, grants</td><td>Shared, project by project</td><td>Governance, a real pipeline and client-side capacity</td></tr>
+<tr><td>Long-term strategic partnership (for example Oldham's planned partner, Coventry, Bristol City Leap)</td><td>A big pipeline across estate and area</td><td>Mix: partner, council, lenders, grants</td><td>Shared, project by project</td><td>Governance, a real pipeline and client-side capacity</td></tr>
 </tbody></table></div>
 
 <h2 id="refit">Energy performance contracts and RE:FIT</h2>
-<p>In an energy performance contract, an energy services company designs and installs a package of measures and guarantees the savings. If the savings fall short, the contractor makes up the difference. RE:FIT is the national framework for this in the UK public sector. RE:FIT 5 runs from 2026 to 2030.{r('refit')} Outside Greater London, Local Partnerships is the custodian and helps councils procure a partner through it.{r('lp')} RE:FIT is a procurement route, not a fund: it doesn't allocate money to projects.{r('refiteir')}</p>
+<p>In an energy performance contract, an energy services company designs and installs a package of measures and guarantees the savings. If the savings fall short, the contractor makes up the difference. RE:FIT is the national framework for this in the UK public sector. RE:FIT 5 runs from 2026 to 2030.{r('refit')} Outside Greater London, Local Partnerships is the custodian and helps councils procure a partner through it.{r('lp')} RE:FIT is a procurement route, not a fund: it doesn't allocate money to projects.{r('refiteir')} Appointed providers include Ameresco and SSE Energy Solutions, among others.{r('refit5amrc', 'refit5sse')}</p>
 
 <h2 id="ppa">Power purchase agreements</h2>
 <p>A funder owns and maintains a solar system on your roof or land, and you buy the electricity it generates at an agreed price for a long term. It needs no capital, but it only works when the building uses most of what the system generates. That's why measuring the share you'd use from half-hourly data matters. See <a href="solar.html">sizing solar from half-hourly data</a> and <a href="paying-for-solar.html">paying for solar</a>.</p>
+
+<p>Examples of the partnership model include Oldham Council's search for a Strategic Energy Partner,{r('oldham')} Coventry's 15-year partnership{r('cov')} and Bristol City Leap, Bristol City Council's 20-year partnership with Ameresco and Vattenfall Heat UK.{r('bccleap')} See <a href="energy-partnerships.html">long-term energy partnerships</a>.</p>
 
 <h2 id="value">Judging value</h2>
 <p>Whichever route you use, compare options on cost per tonne of carbon saved over a project's life, alongside payback. For reference, PSDS Phase 4 capped grant at £510 per tonne of CO₂e saved over a project's life.{r('psds4')} For borrowing, the National Wealth Fund offers local authorities lending at gilts plus 40 basis points for strategically important projects.{r('nwfoffer')}</p>
@@ -261,7 +275,7 @@ PAGES.append(guide_page(
   crumbs=[HOME, ('Partnerships', 'energy-partnerships.html'), ('Delivery models compared', 'delivery-models.html')], section='Guides'))
 
 # ── FUNDING ────────────────────────────────────────────────────────────
-r = Refs('psds', 'psds4', 'lpp', 'lpplaunch', 'gbefund', 'gbemayor', 'gbe1', 'nwf', 'nwfoffer', 'nwfhull', 'lnz', 'spsf', 'scotdev', 'walesloan')
+r = Refs('psds', 'psds4', 'lpp', 'lpplaunch', 'gbefund', 'gbemayor', 'gbe1', 'nwf', 'nwfoffer', 'nwfhull', 'bclaward', 'cov', 'lnz', 'spsf', 'scotdev', 'walesloan')
 PAGES.append(guide_page(
   'decarbonisation-funding.html',
   'Decarbonisation funding for councils after PSDS',
@@ -282,7 +296,7 @@ PAGES.append(guide_page(
 <p>Many council schemes that save energy can repay borrowing from the savings. As well as the Public Works Loan Board, the National Wealth Fund has £4 billion of lending capacity for local authorities across the UK, aimed at complex, strategically important projects.{r('nwf')} It offers lending at gilts plus 40 basis points, alongside advisory support.{r('nwfoffer')} It has backed council heat networks, such as Hull's city centre scheme.{r('nwfhull')}</p>
 
 <h2 id="private">Private finance</h2>
-<p>Power purchase agreements fund solar without capital. Energy performance contracts guarantee savings that can service borrowing. Long-term partners can bring their own finance and investors. See <a href="delivery-models.html">delivery models compared</a>.</p>
+<p>Power purchase agreements fund solar without capital. Energy performance contracts guarantee savings that can service borrowing. Long-term partners can bring their own finance and investors: Bristol City Leap, Bristol City Council's partnership with Ameresco and Vattenfall Heat UK, aims to attract £1 billion of investment over 20 years,{r('bclaward')} and Coventry's 15-year Strategic Energy Partnership works on a similar principle.{r('cov')} See <a href="delivery-models.html">delivery models compared</a>.</p>
 
 <h2 id="support">Free support</h2>
 <p>In England, the Local Net Zero Hubs help councils develop projects and attract investment, and the Local Net Zero Accelerator Programme supports councils to bring in private finance.{r('lnz')}</p>
@@ -355,7 +369,7 @@ PAGES.append(guide_page(
   crumbs=[HOME, TOPIC, ('Net zero targets', 'council-net-zero-targets.html')], section='Guides'))
 
 # ── HEAT NETWORKS ──────────────────────────────────────────────────────
-r = Refs('hnz', 'hnzresp', 'hnzdeck', 'hnzflyer', 'nwfhull')
+r = Refs('hnz', 'hnzresp', 'hnzdeck', 'hnzflyer', 'nwfhull', 'bclvatt')
 PAGES.append(guide_page(
   'heat-networks.html',
   'Heat networks and heat network zoning: what it means for councils',
@@ -375,7 +389,7 @@ PAGES.append(guide_page(
 <p>Certain types of buildings in zones may be required to connect within defined timescales.{r('hnzflyer')} Large public buildings with steady heat demand, such as civic offices, leisure centres and schools, are typical anchor loads. If your buildings are in a likely zone, plan boiler replacements with a connection in mind, rather than putting in new gas plant that will be stranded.</p>
 
 <h2 id="role">The council role</h2>
-<p>Under zoning, local authorities take on structured delivery and oversight of zones, supported by national funding and standards. Councils that both coordinate a zone and want to bid to develop it need to separate those roles in their governance. Finance is available: the National Wealth Fund has lent to council heat networks such as Hull's city centre scheme.{r('nwfhull')}</p>
+<p>Under zoning, local authorities take on structured delivery and oversight of zones, supported by national funding and standards. Councils that both coordinate a zone and want to bid to develop it need to separate those roles in their governance. Finance and partners are available. The National Wealth Fund has lent to council heat networks such as Hull's city centre scheme.{r('nwfhull')} In Bristol, Vattenfall Heat UK took on the council's existing heat networks through Bristol City Leap, the council's partnership with Ameresco, and plans new networks serving the equivalent of around 90,000 homes.{r('bclvatt')}</p>
 
 <h2 id="prepare">How to prepare</h2>
 <ul>
@@ -621,7 +635,7 @@ PAGES.append(type_page(
    ('building-types.html', 'All building types', 'Back to the list.')],
   'Council street lighting energy: LED conversion, dimming, central management systems and unmetered supply inventories.'))
 
-r = Refs('hnzdeck')
+r = Refs('hnzdeck', 'bcl')
 PAGES.append(type_page(
   'council-housing.html', 'Council housing',
   'Council housing retrofit: how it fits an estate programme',
@@ -642,7 +656,7 @@ PAGES.append(type_page(
 <ul>
 <li><strong>Heat networks:</strong> estates of flats can share a network with civic buildings and schools.</li>
 <li><strong>Communal supplies:</strong> blocks' landlord supplies, lifts and lighting are often on business meters, which the analyser can read.</li>
-<li><strong>Procurement:</strong> one partner or framework can cover housing and corporate buildings, with joint social value.</li>
+<li><strong>Procurement:</strong> one partner or framework can cover housing and corporate buildings, with joint social value. Bristol City Leap, for example, includes social housing and domestic energy support alongside heat networks and business decarbonisation.{r('bcl')}</li>
 </ul>''',
   [('differs', 'How it differs'), ('links', 'Where it links with the corporate estate')],
   [('Can the analyser be used for council homes?',
