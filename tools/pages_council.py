@@ -582,110 +582,359 @@ PAGES.append(type_page(
   'Energy in council leisure centres and pools: base load from pool plant, covers, heat recovery, solar, operator contracts and the Swimming Pool Support Fund.',
   refs=r))
 
+S.update({
+    'dec': ("GOV.UK: Check a public building's Display Energy Certificate", 'https://www.gov.uk/check-energy-performance-public-building'),
+    'tm46': ('Department of Energy and Climate Change: Benchmark heat demand paper (uses CIBSE TM46 benchmarks)',
+             'https://assets.publishing.service.gov.uk/media/5a7e1520e5274a2e8ab45b9e/EED_regs_-_benchmark_heat_demand_paper_-_261114_.pdf'),
+    'hillingdon': ('Salix Finance: Crane lifts 10 tonnes of heat pumps onto a grade two listed building (Hillingdon Civic Centre)',
+                   'https://www.salixfinance.co.uk/news/10-tonnes-heat-pumps-lifted-grade-two-listed-roof'),
+    'plymouth': ('Plymouth City Council: Carbon saving energy upgrade to public buildings', 'https://www.plymouth.gov.uk/carbon-saving-energy-upgrade-public-buildings'),
+    'bclheat': ('The Energyst: Bristol City Leap heat pumps for Belbrook, Ridingleaze House and Symes House', 'https://theenergyst.com/?p=27322'),
+    'bclsolar': ('West of England Mayoral Combined Authority: Bristol City Leap to install solar panels across key public and community buildings (April 2026)',
+                 'https://www.westofengland-ca.gov.uk/news/bristol-city-leap-to-install-solar-panels-across-key-public-and-community-buildings/'),
+    'redcar': ('Solar Energy UK: Redcar & Cleveland Borough Council case study', 'https://solarenergyuk.org/wp-content/uploads/2025/03/Redcar-Cleveland-Borough-Council.pdf'),
+    'southwark': ("Southwark Council: Green improvements cut council's gas reliance by more than one-fifth",
+                  'https://services.southwark.gov.uk/news/2022/mar/green-improvements-cut-council-s-gas-reliance-by-more-than-one-fifth'),
+    'swiss': ('DCMS Libraries blog: Swiss Cottage Library, low carbon retrofit using the Public Sector Decarbonisation Scheme',
+              'https://dcmslibraries.blog.gov.uk/2023/03/24/swiss-cottage-library-low-carbon-retrofit-using-public-sector-decarbonisation-scheme'),
+    'redditch': ('Local Government Association: Community building energy efficiency, Redditch Borough Council',
+                 'https://www.local.gov.uk/case-studies/community-building-energy-efficiency-redditch-borough-council-midlands-net-zero-hub'),
+    'trinity': ('Welsh Government: Trinity Chapel, Blaenau Gwent, low carbon heat retrofit',
+                'https://www.gov.wales/trinity-chapel-blaenau-gwent-low-carbon-heat-retrofit-community-learning-hub'),
+    'bradcat': ('Bradford Council: Community asset transfer handover checklist', 'https://www.bradford.gov.uk/media/6225/cat-handover-checklist.pdf'),
+    'hgv': ('GOV.UK: Response to the consultation on when to phase out the sale of new, non-zero emission HGVs',
+            'https://www.gov.uk/government/consultations/heavy-goods-vehicles-ending-the-sale-of-new-non-zero-emission-models/outcome/outcome-and-response-to-the-consultation-on-when-to-phase-out-the-sale-of-new-non-zero-emission-hgvs'),
+    'adur': ('Adur & Worthing Councils: Electric waste collection trucks set to be rolled out (February 2025)', 'https://adur-worthing.gov.uk/news/pr25-016.html'),
+    'westminster': ('Fleet News: Westminster council burns rubbish it collects to power electric fleet',
+                    'https://www.fleetnews.co.uk/features/westminster-council-burns-rubbish-it-collects-to-power-electric-fleet'),
+    'maidstone': ('Maidstone Borough Council: Green fleet', 'https://climatechange.maidstone.gov.uk/home/at-the-council/transport/green-fleet'),
+    'hunts': ('Huntingdonshire District Council: Fleet renewal and infrastructure improvement strategy report',
+              'https://democracy.huntingdonshire.gov.uk/moderngov/documents/s143533/6.%20Fleet%20Renewal%20and%20Infrastructure%20Improvement%20Strategy%20Report.pdf'),
+    'brightonfleet': ('Brighton and Hove News: Depot needs power supply boost before council buys more electric bin lorries (May 2025)',
+                      'https://www.brightonandhovenews.org/2025/05/27/depot-needs-power-supply-boost-before-council-buys-more-electric-bin-lorries/'),
+    'wakefield': ('Yorkshire Evening Post: Council bin lorries to be replaced with new diesel fleet after electric trial',
+                  'https://www.yorkshireeveningpost.co.uk/news/politics/council/council-bin-lorries-to-be-replaced-with-new-diesel-fleet-after-electric-trial-failure-7432224'),
+    'novuna': ('Fleet News: Getting your depot strategy right for fleet electrification (opinion)',
+               'https://www.fleetnews.co.uk/news/opinion-getting-your-depot-strategy-right-for-fleet-electrification'),
+    'banes': ('Bath & North East Somerset Council: Council trials electric recycling vehicle charged by solar energy', 'https://newsroom.bathnes.gov.uk/node/33078'),
+    'dcs': ('Find a grant: Depot Charging Scheme', 'https://find-government-grants.service.gov.uk/grants/depot-charging-scheme-1'),
+    'dcsdevon': ('Devon County Council funding news: Depot Charging Scheme', 'https://www.devon.gov.uk/fundingnews/?p=5539'),
+    'oxon': ('Oxfordshire County Council: Carbon neutral by 2030', 'https://www.oxfordshire.gov.uk/residents/environment-and-planning/energy-and-climate-change/net-zero-2030'),
+    'plymlight': ('Plymouth City Council: Corporate carbon reduction plan, roads and street furniture',
+                  'https://www.plymouth.gov.uk/climateemergency/corporatecarbonreductionplan/roadsandstreetfurniture'),
+    'swindon': ('Swindon Borough Council: Upgraded LED street lights result in at least 60 per cent reduction in energy usage (July 2022)',
+                'https://www.swindon.gov.uk/news/article/790/upgraded_led_street_lights_across_swindon_results_in_at_least_60_per_cent_reduction_in_energy_usage'),
+    'skdc': ('South Kesteven District Council: LED upgrade will light the way towards energy saving target (2023)',
+             'https://www.southkesteven.gov.uk/news/2023/led-upgrade-will-light-way-towards-energy-saving-target'),
+    'hereford': ("Herefordshire Council: LED street lights case study (updated April 2025)", 'https://www.herefordshire.gov.uk/downloads/file/27389/led-streetlights-case-study-updated-april-2025'),
+    'cambs': ('Cambridgeshire County Council: Street light replacement programme',
+              'https://www.cambridgeshire.gov.uk/residents/travel-roads-and-parking/roads-and-pathways/streetlighting/street-light-replacement-programme'),
+    'elexonums': ('Elexon: Unmetered supplies', 'https://elexon.co.uk/operational/unmetered-supplies'),
+    'elexonled': ('Elexon: Generic LED charge codes and variable power switch regimes, guidance for customers',
+                  'https://www.elexon.co.uk/guidance-note/generic-led-customer-guidance/'),
+    'elexoncms': ('Elexon: A guide to unmetered supplies under the BSC', 'https://www.elexon.co.uk/guidance-note/operational-information-document/'),
+    'covlight': ('Coventry City Council: Street lighting briefing note to scrutiny (October 2025)',
+                 'https://edemocracy.coventry.gov.uk/documents/s65330/Briefing%20Note%20Street%20Lighting.pdf'),
+    'leics': ('Leicestershire County Council: Streetlight dimming trial delivers £540k savings', 'https://www.leicestershire.gov.uk/news/streetlight-dimming-trial-delivers-ps540k-savings'),
+    'lincs': ('Lincolnshire County Council: Street lighting changes saving taxpayers £2.5m a year',
+              'https://www.lincolnshire.gov.uk/news/article/208/street-lighting-changes-saving-taxpayers-2-5m-a-year'),
+    'lancslight': ('Local Government Association: Lancashire County Council, low carbon street lighting', 'https://lb.local.gov.uk/node/8266305'),
+    'staffs': ('Staffordshire County Council: New LED streetlights will save county £1.2 million a year (July 2025)',
+               'https://www.staffordshire.gov.uk/Newsroom/Articles/2025/07-July/New-LED-streetlights-will-save-county-1.2-million-a-year.aspx'),
+})
+
+# ── CIVIC OFFICES ──────────────────────────────────────────────────────
+r = Refs('dec', 'tm46', 'hillingdon', 'plymouth', 'bclheat', 'hnzresp')
 PAGES.append(type_page(
   'civic-offices.html', 'Civic offices',
   'Civic office and town hall energy: cutting waste after hybrid working',
-  'Many civic offices are now busy two or three days a week but heated, lit and cooled for five. Half-hourly data shows the gap between how a building is used and how it is run.',
-  'Energy in council civic offices and town halls: hybrid working, out-of-hours use, server rooms, heating controls, heat pump headroom and solar fit.',
-  '''
-<p class="answer">Civic offices typically waste most while empty: evenings, weekends and quiet hybrid working days. Plant still runs to a five-day timetable, and server rooms and chillers run around the clock. Fix controls and timetables first, then size heat pumps and solar to the smaller load that's left.</p>
+  "Plenty of civic offices are busy two or three days a week but still heated, lit and cooled for five. Here's how to find the gap in the data, close it, and decide what to do about heat.",
+  'Energy in council civic offices and town halls: hybrid working, out-of-hours use, server rooms, which office to keep, heat pumps in listed buildings, and solar.',
+  f'''
+<p class="answer">Most civic offices waste their energy while they're empty, not while they're busy. Since hybrid working, many are full two or three days a week but still run to a five-day timetable, and server rooms and comms cupboards run all year round. Fix the timetables and the always-on loads first, decide which buildings you're keeping, then size heat pumps and solar for the smaller load that's left.</p>
 
-<h2 id="look">What to look for in the data</h2>
+<h2 id="where">Where the energy goes</h2>
+<p>In an older town hall or civic centre, gas for heating is usually the biggest single use. Electricity goes on lighting, IT, ventilation, cooling for meeting rooms and server rooms, and lifts. As a yardstick, the typical benchmark used for general offices on Display Energy Certificates is 120 kWh of heating fuel per square metre a year.{r('tm46')}</p>
+<p>You probably already have one comparison to hand. Any council building over 250 square metres that the public visits often must have a Display Energy Certificate (DEC), and for buildings over 1,000 square metres it's renewed every year.{r('dec')} The DEC tells you how a building compares with others. Half-hourly data tells you why, and when the energy is being used.</p>
+
+<h2 id="data">What the half-hourly data shows</h2>
 <ul>
-<li><strong>Weekday pattern.</strong> If Monday and Friday look like Wednesday, plant isn't following occupancy.</li>
-<li><strong>Weekend load.</strong> Anything above base load at weekends is worth a walk round.</li>
-<li><strong>Base load.</strong> Server rooms, comms cupboards and always-on cooling are often the biggest part. Moving servers to the cloud or a data centre can cut it sharply.</li>
+<li><strong>The five-day timetable on a three-day building.</strong> Put a quiet Friday next to a busy Wednesday. If they look the same, the plant is following the clock, not the people.</li>
+<li><strong>Early starts.</strong> Heating and ventilation that start at 5am for staff arriving at 9 are common, especially after a building management system has been "temporarily" changed and never set back.</li>
+<li><strong>Weekends.</strong> Anything well above the overnight level on a Saturday or Sunday is worth a walk round. Usually it's a floor of lights, a kitchen, or air handling that was never switched to a weekend schedule.</li>
+<li><strong>A high night-time floor.</strong> Server rooms, comms cupboards, chillers, security and vending all add up. If the building draws a lot at 3am, start there.</li>
+<li><strong>Evening meetings.</strong> Council and committee meetings run into the evening. Enter them as opening hours in the analyser so they're not counted as waste, then check the whole building isn't being heated for one chamber.</li>
+<li><strong>Summer peaks.</strong> Cooling on hot afternoons can set the year's highest demand, which matters when you check headroom for a heat pump.</li>
 </ul>
 
-<h2 id="rationalise">Rationalising the estate</h2>
-<p>Many councils are consolidating offices. Data helps decide which building to keep: the one with lower base load, more headroom and better roof for solar is cheaper to decarbonise.</p>
+<h2 id="fix">What to fix first</h2>
+<ol>
+<li><strong>Match plant to occupancy.</strong> Set heating, ventilation and lighting by floor or zone, to the days and hours each one is actually used. On quiet days, put people on fewer floors and set the rest back.</li>
+<li><strong>Deal with the server room.</strong> If IT has moved services to the cloud or a data centre, what's left in the building may be a small rack in a room cooled for a large one. Ask IT what still needs to be there and what temperature it needs.</li>
+<li><strong>Lighting controls.</strong> Presence detection in meeting rooms, toilets and stairwells, and LED where it isn't already.</li>
+<li><strong>Night and weekend walk rounds.</strong> One visit with the half-hourly chart in hand usually finds more than a desk-based audit.</li>
+</ol>
+<p>None of this needs capital, and it shrinks everything you'll buy later. A heat pump sized after the waste is cut is smaller and cheaper than one sized to last year's gas bill.</p>
 
-<h2 id="heat">Heat</h2>
-<p>Civic offices are often anchor loads for heat networks. Check whether yours is in a likely zone before replacing boilers. See <a href="heat-networks.html">heat networks and zoning</a>.</p>''',
-  [('look', 'What to look for in the data'), ('rationalise', 'Rationalising the estate'), ('heat', 'Heat')],
+<h2 id="keep">Which office to keep</h2>
+<p>Many councils are consolidating offices. Energy should be part of that decision, not an afterthought. Compare the candidates on:</p>
+<ul>
+<li>energy per square metre and base load, from measured data</li>
+<li>headroom on the electricity supply for a heat pump</li>
+<li>roof space and orientation for solar</li>
+<li>whether the building sits in a likely heat network zone</li>
+<li>condition and remaining life of the boilers</li>
+</ul>
+<p>The building that's cheapest to decarbonise isn't always the one people expect. A newer office with full air conditioning can use more electricity than an older one with opening windows.</p>
+
+<h2 id="heat">Heat pumps, listed buildings and heat networks</h2>
+<p>Being listed doesn't rule out a heat pump. Hillingdon Council is replacing the four main gas boilers at its Grade II listed civic centre in Uxbridge with 30 air source heat pumps, funded through the Public Sector Decarbonisation Scheme, and retrofitted the roof so it could carry them.{r('hillingdon')} In Plymouth, a high temperature heat pump at the Guildhall will be extended through a small heat network to the Council House, with solar on the Council House to help power it.{r('plymouth')}</p>
+<p>Two checks come before any design:</p>
+<ul>
+<li><strong>Emitters.</strong> Radiators sized for 80°C water may need upgrading, or a high temperature heat pump, which costs more to run.</li>
+<li><strong>Headroom.</strong> A heat pump adds most to demand in the coldest weeks. The analyser's headroom check tests a proposed heat pump against your agreed supply capacity before anyone draws a scheme.</li>
+</ul>
+<p>Civic offices are often anchor loads for heat networks, and buildings in a zone may be required to connect once zoning starts.{r('hnzresp')} Check before replacing boilers like for like. See <a href="heat-networks.html">heat networks and zoning</a>.</p>
+
+<h2 id="solar">Solar</h2>
+<p>Offices use most of their power on weekday daytimes, which suits solar. Weekends and bank holidays export, so size to weekday demand rather than to the whole roof, and run the numbers in the <a href="solar-calculator.html">solar calculator</a> using the share the analyser says you'd use on site.</p>
+
+<h2 id="examples">Programmes that include offices</h2>
+<p>Offices rarely go it alone. Bristol City Leap, Bristol City Council's partnership with Ameresco and Vattenfall Heat UK, is fitting air source heat pumps at three council buildings, including Ridingleaze House and Symes House, as part of work on the council's corporate estate.{r('bclheat')} Hillingdon and Plymouth both treated their civic buildings as part of wider decarbonisation programmes. See <a href="council-estate-decarbonisation.html">why one programme beats 200 projects</a>.</p>
+
+<h2 id="mistakes">Common mistakes</h2>
+<ul>
+<li>Replacing failed boilers like for like because there was no plan ready.</li>
+<li>Sizing a heat pump to old gas use before fixing timetables and waste.</li>
+<li>Moving staff out of a floor without changing what the plant does there.</li>
+<li>Forgetting that the DEC and the half-hourly data should tell the same story. If they don't, find out why.</li>
+</ul>''',
+  [('where', 'Where the energy goes'), ('data', 'What the data shows'), ('fix', 'What to fix first'), ('keep', 'Which office to keep'),
+   ('heat', 'Heat pumps and heat networks'), ('solar', 'Solar'), ('examples', 'Programmes that include offices'), ('mistakes', 'Common mistakes')],
   [('How can councils cut office energy use with hybrid working?',
-    'Match heating, ventilation and lighting timetables to the days and floors actually used, close floors on quiet days, and tackle always-on loads such as server rooms.')],
+    'Match heating, ventilation and lighting to the floors and days actually used, put people on fewer floors on quiet days, and set the rest back. Then deal with always-on loads such as server rooms. Half-hourly data shows whether quiet days really use less.'),
+   ('Can a listed town hall have a heat pump?',
+    'Often, yes. Hillingdon Council is replacing the gas boilers at its Grade II listed civic centre with 30 air source heat pumps. The usual hurdles are radiator sizes, roof or plant space, and electricity supply capacity, not listing on its own.'),
+   ('Do council offices need a Display Energy Certificate?',
+    'In England and Wales, yes, if the building is over 250 square metres, occupied by a public authority and often visited by the public. For buildings over 1,000 square metres it lasts a year; smaller ones last 10 years. Scotland uses an Energy Performance Certificate instead.')],
   [('out-of-hours-electricity.html', 'Out-of-hours electricity', 'Measuring use while closed.'),
-   ('heat-networks.html', 'Heat networks and zoning', 'Offices as anchor loads.'),
-   ('building-types.html', 'All building types', 'Back to the list.')],
-  'Energy in council civic offices and town halls: hybrid working, out-of-hours use, server rooms, controls, heat and solar.'))
+   ('supply-capacity.html', 'Supply capacity and headroom', 'Will a heat pump fit on your connection?'),
+   ('heat-networks.html', 'Heat networks and zoning', 'Offices as anchor loads.')],
+  'Energy in council civic offices and town halls: hybrid working, out-of-hours use, server rooms, choosing which office to keep, heat pumps in listed buildings and solar.',
+  refs=r))
 
+# ── LIBRARIES AND COMMUNITY BUILDINGS ─────────────────────────────────
+r = Refs('dec', 'redditch', 'bradcat', 'southwark', 'redcar', 'bclsolar', 'swiss', 'trinity', 'gbemayor')
 PAGES.append(type_page(
   'libraries-and-community-buildings.html', 'Libraries and community buildings',
-  'Libraries and community buildings: energy in small sites',
-  "Libraries, community centres and halls are small one by one but numerous, and they're often the oldest buildings on the estate. They're best tackled as a package.",
-  'Energy in council libraries, community centres and halls: opening hours, heating controls, old fabric, bundling small sites and funding.',
+  'Libraries and community buildings: decarbonising the small sites',
+  "Libraries, community centres and halls are small one by one, but there are lots of them and they're often the oldest buildings on the estate. They get done when they're packaged together, not when each waits its turn.",
+  'Energy in council libraries, community centres and halls: heating that follows bookings, poor controls, asset transfers, and how councils have packaged small sites.',
   f'''
-<p class="answer">Small community buildings rarely justify a project on their own, but together they can be a big share of an estate's buildings and heating. Most savings come from heating controls matched to opening hours. Bundle them into a programme alongside larger buildings so they get done.</p>
+<p class="answer">Taken one at a time, libraries, community centres and halls rarely justify a project. Taken together, they're often a large share of an estate's buildings and many of its oldest boilers. Most of the saving comes from heating that follows opening hours and bookings. The councils that have got them done bundled them into one programme, often alongside bigger buildings.</p>
 
-<h2 id="look">What to look for</h2>
+<h2 id="different">Why small sites are different</h2>
 <ul>
-<li><strong>Heating outside opening hours.</strong> Many small sites have basic timeclocks set once and forgotten.</li>
-<li><strong>Bookings.</strong> Community halls let in the evening need heating then, and not otherwise. Smart controls linked to bookings can help.</li>
-<li><strong>Data.</strong> Smaller sites may not have half-hourly meters. Smart meter data or supplier exports can fill the gap.</li>
+<li><strong>Short, irregular hours.</strong> A library might open three days a week. A hall might be booked two evenings and a Saturday morning.</li>
+<li><strong>Old buildings.</strong> Victorian libraries, converted chapels and 1960s halls, with solid walls, high ceilings and old boilers.</li>
+<li><strong>Little data.</strong> Many are too small for half-hourly business meters, though smart meters or supplier exports can fill the gap.</li>
+<li><strong>Many hands.</strong> Some are run by the council, some by trusts, volunteers or town and parish councils, and some have been transferred altogether.</li>
 </ul>
+<p>Libraries and community centres over 250 square metres that the public visits often still need a Display Energy Certificate.{r('dec')}</p>
+
+<h2 id="data">What the data shows</h2>
+<ul>
+<li><strong>Heating on far longer than the doors are open.</strong> A timeclock set to 7am to 10pm, seven days a week, for a library open 10 till 5 on three days is common.</li>
+<li><strong>Booking spikes.</strong> Evening lets show up clearly. Heating should come on for them, and only for them.</li>
+<li><strong>Electric heaters and water heaters left on.</strong> In small buildings, a few portable heaters or an immersion heater running all weekend can be most of the bill. Our <a href="example-council-estate-analysis.html">worked estate example</a> shows a community centre where almost two thirds of the cost came from this.</li>
+<li><strong>Frost protection set too high.</strong> Set to stop pipes freezing, not to keep an empty building comfortable.</li>
+</ul>
+<p>When Redditch Borough Council reviewed its community buildings, it found meters and controls often weren't working or were badly set, which made good housekeeping a quick win. It then secured £1.2 million through Salix for fabric, controls and a heat pump.{r('redditch')}</p>
+
+<h2 id="fix">What to fix, in order</h2>
+<ol>
+<li><strong>Controls that follow use.</strong> Timeclocks matched to real opening hours, and in halls, heating linked to the booking system so it comes on before a booking and goes off after.</li>
+<li><strong>Zones.</strong> Heat the room that's in use, not the whole building. Thermostatic radiator valves and simple zoning do a lot in halls.</li>
+<li><strong>Draughts and roofs.</strong> Draught-proofing and loft insulation are cheap and reduce the size of any heat pump.</li>
+<li><strong>LED lighting.</strong> Libraries are lit for long daytime hours.</li>
+<li><strong>Heat pumps where the building has a future.</strong> Air source heat pumps suit many small sites once the fabric is sorted, but check radiator sizes and the electricity supply.</li>
+<li><strong>Solar where there's daytime use.</strong> Libraries open in the day use their output well. Halls used mainly in the evening use much less of it, unless a battery is added.</li>
+</ol>
 {photo('diagram-smart-heating', 'Chart comparing a fixed heating schedule running all day with heating matched to two community hall bookings', 'Illustrative profiles, not measured data.')}
 
-<h2 id="package">Package them</h2>
-<p>Group small buildings by type and plant, and procure the work once, through a framework, an energy performance contract or a partnership. See <a href="delivery-models.html">delivery models compared</a>. Great British Energy funding for mayoral authorities has included solar on libraries and community centres. See <a href="decarbonisation-funding.html">funding routes</a>.</p>''',
-  [('look', 'What to look for'), ('package', 'Package them')],
+<h2 id="future">Decide which buildings have a future</h2>
+<p>Don't put a heat pump into a building you'll dispose of next year. Line decarbonisation up with your library strategy and asset review.</p>
+<p>Community asset transfers need particular care. When a building is transferred, the new owner takes on the utilities and agrees its own energy contracts.{r('bradcat')} A hall handed over with a 25-year-old gas boiler and no controls becomes a community group's problem. Either fix the basics before transfer, or agree up front who pays when the boiler fails.</p>
+
+<h2 id="package">How councils have packaged them</h2>
+<ul>
+<li><strong>Southwark</strong> fitted air source heat pumps, solar panels and better insulation at 14 libraries and community centres in its first phase, then committed £5.42 million more for its community buildings.{r('southwark')}</li>
+<li><strong>Redcar and Cleveland</strong> combined 300 kWp of solar with heat pumps across seven community buildings, including Grangetown Library and Skelton Civic Centre, funded through the Public Sector Decarbonisation Scheme.{r('redcar')}</li>
+<li><strong>Bristol City Leap</strong>, Bristol City Council's partnership with Ameresco and Vattenfall Heat UK, is installing about 143 kWp of solar on five public and community buildings, including Stockwood Children's Centre and the M Shed museum. It's funded by a Mayoral Renewables Fund grant and the council's revolving energy efficiency fund.{r('bclsolar')}</li>
+<li><strong>Camden</strong> used the Public Sector Decarbonisation Scheme to retrofit Swiss Cottage Library, its largest library.{r('swiss')}</li>
+<li><strong>Blaenau Gwent</strong> turned the 1877 Trinity Chapel into a decarbonised library and adult education centre, with help from the Welsh Government Energy Service.{r('trinity')}</li>
+</ul>
+<p>Mayoral authorities have also had Great British Energy funding for solar, batteries and EV chargers on public buildings, including libraries and community centres.{r('gbemayor')} Check the <a href="funding-tracker.html">funding tracker</a> for what's open now.</p>
+
+<h2 id="procure">Buying the work</h2>
+<p>Group sites by type and plant, and procure once: through a framework, an energy performance contract or a long-term partner. A contractor will price 20 similar halls far better than 20 separate jobs. See <a href="delivery-models.html">delivery models compared</a>.</p>''',
+  [('different', 'Why small sites are different'), ('data', 'What the data shows'), ('fix', 'What to fix, in order'),
+   ('future', 'Decide which buildings have a future'), ('package', 'How councils have packaged them'), ('procure', 'Buying the work')],
   [('How do councils decarbonise small community buildings?',
-    'By bundling them into a programme with larger buildings, starting with heating controls matched to opening hours and bookings, then fabric and heat pumps where buildings will stay in use.')],
+    'By bundling them into one programme, often with larger buildings. Start with heating controls that follow opening hours and bookings, then draught-proofing and insulation, then heat pumps and solar where the building will stay in use.'),
+   ('Is solar worth it on a community hall?',
+    'It depends when the hall is used. Libraries and centres open in the daytime use most of their solar output. Halls used mainly in the evening use much less, so the case is weaker without a battery.'),
+   ('What happens to energy when a building is transferred to the community?',
+    'The new owner takes on the utilities and its own energy contracts, and any old plant. Fix the basics before transfer, or agree in advance who pays when the boiler fails.')],
   [('delivery-models.html', 'Delivery models compared', 'Ways to procure small sites together.'),
    ('get-your-data.html', 'Getting your data', 'Including smart meter data for smaller sites.'),
-   ('building-types.html', 'All building types', 'Back to the list.')],
-  'Energy in council libraries, community centres and halls: opening hours, heating controls, bundling small sites and funding.'))
+   ('example-council-estate-analysis.html', 'Worked example: a council estate', 'Small sites ranked alongside big ones.')],
+  'Energy in council libraries, community centres and halls: controls linked to bookings, asset transfers, and how councils have packaged small sites into programmes.',
+  refs=r))
 
+# ── DEPOTS AND FLEET ───────────────────────────────────────────────────
+r = Refs('adur', 'hgv', 'maidstone', 'westminster', 'brightonfleet', 'wakefield', 'novuna', 'hunts', 'banes', 'dcs', 'dcsdevon')
 PAGES.append(type_page(
   'depots-and-fleet.html', 'Depots and fleet',
-  'Depot energy and fleet electrification: planning for EV charging',
-  'Depots are where fleet electrification lands, and charging refuse vehicles and vans overnight can need more power than the site has. Plan the connection before buying the vehicles.',
-  'Energy in council depots: fleet electrification, overnight EV charging and supply capacity, solar and batteries, and planning ahead for connection upgrades.',
-  '''
-<p class="answer">The biggest energy question at a depot is whether the electricity supply can charge an electric fleet overnight. Check headroom against the agreed supply capacity before committing to vehicles, because a connection upgrade can take longer than a vehicle order. Solar and batteries can help, and depots use most of their solar output on weekdays.</p>
+  'Council depots and fleet electrification: getting the power right',
+  "Depots are where fleet electrification lands. Charging bin lorries and vans overnight can need more power than the site has, and a connection upgrade can take longer than the vehicles. Here's how to size it properly.",
+  'Council depot energy and fleet electrification: phase-out dates, sizing overnight charging, supply capacity and upgrades, managed charging, solar, batteries and the Depot Charging Scheme.',
+  f'''
+<p class="answer">The question that decides a depot's future is whether its electricity supply can charge an electric fleet overnight. Answer it before ordering vehicles: a connection upgrade can take longer than the vehicles do. Sized from real duty cycles with managed charging, the power needed is often far less than the first estimate.</p>
 
-<h2 id="look">What to look for in the data</h2>
+<h2 id="why">Why depots matter now</h2>
+<p>Fleet is often one of a council's biggest sources of emissions. At Adur and Worthing it's over 45%, including its diesel refuse lorries.{r('adur')} Government has set phase-out dates: new non-zero-emission HGVs of 26 tonnes or less from 2035, and all new HGVs from 2040.{r('hgv')} Refuse lorries are typically 26-tonne vehicles,{r('maidstone')} so a council replacing its refuse fleet over the next few years may be buying its last diesel ones.</p>
+
+<h2 id="energy">What a depot uses today</h2>
+<p>Before any charging, a depot's own load comes from workshops, compressors, wash bays, lighting and heating for large sheds, plus offices and welfare facilities. Half-hourly data typically shows:</p>
 <ul>
-<li><strong>Night-time headroom.</strong> Charging usually happens overnight, when depot demand is lowest. The analyser's headroom check tests a new load against your agreed capacity.</li>
-<li><strong>Peaks.</strong> Workshops, compressors and wash bays set daytime peaks.</li>
-<li><strong>Weekend use.</strong> Lighting and heating in empty workshops.</li>
+<li>an early-morning rise as crews start, often before 6am</li>
+<li>daytime peaks from workshops and wash bays</li>
+<li>a low, steady night-time level, which is the space charging will have to fit into</li>
+<li>weekend heating and lighting in empty workshops, which is pure waste</li>
 </ul>
 
-<h2 id="charging">Charging the fleet</h2>
-<p>Managed (smart) charging spreads vehicle charging through the night to stay under the supply limit. Batteries can store cheap or solar power for daytime top-ups. Where neither is enough, start the connection upgrade early. See <a href="supply-capacity.html">supply capacity and headroom</a>.</p>''',
-  [('look', 'What to look for in the data'), ('charging', 'Charging the fleet')],
-  [('Can a council depot charge an electric fleet on its existing supply?',
-    'Sometimes. It depends on the headroom between the depot\'s peak demand and its agreed supply capacity at night, when charging happens. Managed charging and batteries can stretch it, but large fleets often need an upgrade.')],
-  [('supply-capacity.html', 'Supply capacity and headroom', 'Testing new loads against capacity.'),
-   ('solar-on-council-buildings.html', 'Solar on council buildings', 'Depots usually use their output well.'),
-   ('building-types.html', 'All building types', 'Back to the list.')],
-  'Energy in council depots: fleet electrification, overnight charging against supply capacity, solar and batteries.'))
+<h2 id="sizing">Sizing overnight charging</h2>
+<p>Work it out from the vehicles' real use, not their battery size:</p>
+<ol>
+<li><strong>Energy per shift.</strong> Telematics tell you how far each vehicle goes and how hard it works. That gives the energy each one needs back overnight.</li>
+<li><strong>Time parked.</strong> How many hours each vehicle is at the depot, and when.</li>
+<li><strong>Average power.</strong> Total energy divided by the hours available.</li>
+<li><strong>Headroom.</strong> Compare that with the gap between the depot's night-time demand and its agreed supply capacity.</li>
+</ol>
+<div class="note"><strong>An illustration, with round numbers.</strong> Twenty vehicles each needing 150 kWh back, parked for 10 hours, need 3,000 kWh in total: an average of 300 kW. Plug them all in at once on 22 kW chargers and the peak is 440 kW. Managed charging, which staggers and throttles the chargers, keeps it close to 300 kW plus the depot's own night load. The difference can decide whether you need a new substation.</div>
+<p>One fleet adviser describes a depot that was told it needed a 2 MW connection, but after analysing the vehicles' trace data and dwell times could run on about 400 kVA.{r('novuna')} Real council figures show the range. Maidstone found it needs about 600 kVA to run an entirely electric fleet by 2030.{r('maidstone')} Huntingdonshire approved around £600,000 to upgrade its depot to 800 to 850 kVA as the first phase of its fleet plan.{r('hunts')}</p>
+<p>The analyser's headroom check tests a proposed new load against your agreed capacity, using your measured half-hourly demand. See <a href="supply-capacity.html">supply capacity and headroom</a>.</p>
 
+<h2 id="experience">What councils have learned</h2>
+<ul>
+<li><strong>Westminster</strong> put £20 million into 45 electric refuse lorries. A private wire from the energy-from-waste plant lets its depot charge 54 vehicles at once with smart charging, avoiding some of the more expensive grid work.{r('westminster')}</li>
+<li><strong>Brighton and Hove</strong> has 87 electric vehicles, including 12 electric refuse lorries, and its depot now needs a bigger power supply before it can charge more.{r('brightonfleet')}</li>
+<li><strong>Wakefield</strong> went back to diesel after an electric refuse lorry trial. Not having enough charging at some depots was one of the issues raised.{r('wakefield')}</li>
+<li><strong>Bath and North East Somerset</strong> is trialling an electric recycling lorry charged from solar panels at its Keynsham recycling hub.{r('banes')}</li>
+</ul>
+<p>The lesson is the same each time. The vehicles are the easy part. The power is what takes planning.</p>
+
+<h2 id="solar">Solar and batteries</h2>
+<p>Depots often have large roofs and yards for solar canopies. But most of the fleet is out during the day, so solar mainly serves workshops and offices, and a battery is needed to move daytime solar into evening and overnight charging. A battery can also trim the charging peak so it fits under the supply limit for longer, buying time before an upgrade.</p>
+
+<h2 id="funding">Funding</h2>
+<p>The government's Depot Charging Scheme part-funds charging at fleet depots for zero emission HGVs, vans and coaches.{r('dcs')} It has £170 million over 2026 to 2030.{r('dcsdevon')} It's aimed mainly at road freight and coach operators, so check whether council fleets qualify in the current round. See the <a href="funding-tracker.html">funding tracker</a>.</p>
+
+<h2 id="steps">A practical order</h2>
+<ol>
+<li>Pull a year of half-hourly data for the depot and telematics for the fleet.</li>
+<li>Work out overnight energy needs vehicle by vehicle.</li>
+<li>Test the charging load against your agreed capacity, with and without managed charging.</li>
+<li>If an upgrade is needed, ask the network operator early. Lead times are long.</li>
+<li>Phase vehicles with the replacement cycle, starting with the shortest, most predictable rounds.</li>
+<li>Add solar and a battery where they ease the peak or cut the cost of charging.</li>
+</ol>''',
+  [('why', 'Why depots matter now'), ('energy', 'What a depot uses today'), ('sizing', 'Sizing overnight charging'),
+   ('experience', 'What councils have learned'), ('solar', 'Solar and batteries'), ('funding', 'Funding'), ('steps', 'A practical order')],
+  [("Can a council depot charge an electric fleet on its existing supply?",
+    "Sometimes. It depends on the headroom between the depot's night-time demand and its agreed supply capacity, and on how much energy the vehicles really need back each night. Managed charging and batteries stretch it, but bigger fleets often need an upgrade, which should be requested early."),
+   ('When do councils have to stop buying diesel bin lorries?',
+    'Government has set a phase-out of new non-zero-emission HGVs of 26 tonnes or less from 2035, and of all new HGVs from 2040. Bin lorries are typically 26-tonne vehicles.'),
+   ('How much power does an electric refuse fleet need?',
+    "It varies widely with the number of vehicles, how far they go and how long they're parked. Real council figures range from about 600 kVA for a whole district fleet to much more for large urban fleets. Work it out from telematics and dwell times, not battery sizes.")],
+  [('supply-capacity.html', 'Supply capacity and headroom', 'Testing new loads against capacity.'),
+   ('solar-on-council-buildings.html', 'Solar on council buildings', 'Depots and canopies.'),
+   ('funding-tracker.html', 'Funding tracker', "What's open now, including fleet funding.")],
+  'Council depots and fleet electrification: phase-out dates, sizing overnight charging from duty cycles, supply capacity and upgrades, solar, batteries and funding.',
+  refs=r))
+
+# ── STREET LIGHTING ────────────────────────────────────────────────────
+r = Refs('oxon', 'plymlight', 'swindon', 'skdc', 'hereford', 'cambs', 'elexonums', 'elexonled', 'elexoncms', 'covlight', 'leics', 'lincs', 'lancslight', 'staffs')
 PAGES.append(type_page(
   'street-lighting.html', 'Street lighting',
-  'Street lighting energy: LED conversion and what comes next',
-  "Street lighting is often one of a council's biggest single electricity loads. Many councils have converted to LED; the next savings come from dimming, part-night lighting and central management.",
-  'Council street lighting energy: LED conversion, dimming and part-night lighting, central management systems, unmetered supplies and funding.',
-  '''
-<p class="answer">For many councils, street lighting is one of the biggest electricity loads they pay for. Converting to LED cuts it sharply, and most councils have converted some or all of their lights. The next savings come from dimming, part-night lighting and central management systems that control each light remotely.</p>
+  'Council street lighting: LED, dimming and the unmetered inventory',
+  "For many councils, street lighting is the single biggest electricity user. LED conversion cuts it by half or more. After that, the savings come from dimming, central management and keeping the unmetered inventory accurate.",
+  'Council street lighting energy: how big it is, LED results, dimming and part-night lighting, central management systems, and why the unmetered supply inventory matters.',
+  f'''
+<p class="answer">In county and unitary councils that run highway lighting, street lights are often the single biggest electricity use, and sometimes a quarter to a third of the council's own emissions. Converting to LED typically cuts their energy by half or more. Once that's done, the next savings come from dimming, part-night lighting and central management. Throughout, the unmetered supply inventory has to be kept up to date, or the council keeps paying for energy it no longer uses.</p>
 
-<h2 id="meter">How it's billed</h2>
-<p>Street lights are usually unmetered supplies, billed on an agreed inventory of lights and their switching regime rather than a meter. Keeping the inventory accurate after LED conversion and dimming matters: if the inventory isn't updated, the council can keep paying for energy it no longer uses.</p>
-
-<h2 id="next">After LED</h2>
+<h2 id="size">How big it is</h2>
+<p>It depends on what the council looks after:</p>
 <ul>
-<li><strong>Dimming</strong> at quiet times, set by road type and safety assessment.</li>
-<li><strong>Central management systems</strong> to control and monitor each light, report faults and prove the energy actually used.</li>
-<li><strong>Columns as infrastructure</strong> for EV charging, sensors or small cells, which changes the business case.</li>
+<li>In Oxfordshire, street lighting is about 32% of the county council's operational emissions.{r('oxon')}</li>
+<li>In Plymouth, street lighting and road furniture are about a quarter of the city council's emissions.{r('plymlight')}</li>
+<li>In Swindon, before conversion, street lights were more than half of the council's electricity-related emissions.{r('swindon')}</li>
+<li>In South Kesteven, a district council with fewer lights, street lighting is still its biggest electricity use but nearly 5% of its total emissions.{r('skdc')}</li>
 </ul>
-<p>Street lighting often sits outside the property team, so bring it into the same programme to make sure it's counted.</p>''',
-  [('meter', "How it's billed"), ('next', 'After LED')],
+<p>Street lighting often sits with highways rather than property, so make sure it's in the same baseline, targets and programme as the buildings.</p>
+
+<h2 id="billing">How it's billed: the unmetered supply</h2>
+<p>Most street lights have no meter. They're billed as an unmetered supply: an agreed inventory of every light, each with a charge code for its power and a switch regime for when it's on. Elexon, which runs electricity settlement, publishes good practice on managing these inventories, endorsed by the lighting and highways professional bodies.{r('elexonums')}</p>
+<p>That has two consequences:</p>
+<ul>
+<li><strong>The inventory is your meter.</strong> If LED conversions, dimming or removed columns aren't reflected in it, you keep paying for the old load. Since 2016, generic LED charge codes and variable power switch regimes have let LED lights and their dimming regimes be reflected in billing.{r('elexonled')}</li>
+<li><strong>Central management systems can act as the meter.</strong> A central management system (CMS) controls lights individually and records when each is on and how bright. Its data can be used in settlement in place of fixed assumptions.{r('elexoncms')}</li>
+</ul>
+<p>Half-hourly analysis doesn't apply to unmetered lights. This site's analyser reads metered buildings, so treat street lighting as a separate line in the programme.</p>
+
+<h2 id="led">What LED conversion delivers</h2>
+<ul>
+<li>Swindon converted 26,000 lights and cut their energy use by at least 60%, saving about £800,000 a year.{r('swindon')}</li>
+<li>Herefordshire's street lighting used 4.7 million kWh in 2011/12 with sodium lamps and 1.6 million kWh in 2023/24 with LEDs.{r('hereford')}</li>
+<li>Cambridgeshire's programme is due to finish in late 2026 at a cost of £13.2 million, aiming to save £1.5 million a year.{r('cambs')}</li>
+<li>Staffordshire's first invest-to-save phase upgraded 47,955 lights and saves £2.2 million a year. A further 15,000 are next.{r('staffs')}</li>
+</ul>
+<p>Most councils have converted much of their stock. What's often left are the awkward ones: heritage columns, illuminated signs and bollards, and lights on roads due for redesign.</p>
+
+<h2 id="after">After LED: dimming, part-night and central management</h2>
+<p>Councils have taken different routes, and the trade-offs are real:</p>
+<ul>
+<li><strong>Part-night lighting</strong> switches lights off in the small hours. Lincolnshire's combination of LED and switching off between midnight and dawn saves £2.5 million a year and 6,200 tonnes of CO₂.{r('lincs')}</li>
+<li><strong>Dimming</strong> keeps lights on at lower output. Leicestershire dimmed most lights to 30% between 8pm and 7am in an 18-month trial and saved more than £540,000.{r('leics')} Coventry now runs main roads at 70%, dropping to 50% at 10pm and 30% at midnight. That has let it switch lights back on all night and still recover the £700,000 it had been saving from part-night lighting.{r('covlight')}</li>
+<li><strong>Keeping lights on.</strong> Lancashire used the savings from LED and dimming to keep all its street lights on through the night, unlike many councils.{r('lancslight')}</li>
+</ul>
+<p>Whichever route you choose, base it on a risk assessment by road type and talk to the police and residents. A central management system makes all of this easier: regimes can be changed without a site visit, faults report themselves, and the energy actually used can feed settlement.</p>
+
+<h2 id="infrastructure">Columns as infrastructure</h2>
+<p>A lighting column has power, height and a position on the street. That makes it a candidate for EV charging, air quality sensors or small mobile network cells, which can change the business case for replacing old columns. Plan these uses before a replacement programme, not after.</p>
+
+<h2 id="programme">Where it fits in the programme</h2>
+<ol>
+<li>Confirm the inventory matches what's on the street, and that LED and dimming are reflected in it.</li>
+<li>Finish the awkward last few per cent of LED conversion.</li>
+<li>Set dimming and part-night regimes by road type, and consider central management if you don't have it.</li>
+<li>Report street lighting in the same baseline and targets as buildings and fleet.</li>
+</ol>
+<p>Most councils have funded LED from their own borrowing on an invest-to-save basis, because the savings repay it quickly. See <a href="decarbonisation-funding.html">funding routes</a>.</p>''',
+  [('size', 'How big it is'), ('billing', "How it's billed"), ('led', 'What LED delivers'), ('after', 'Dimming, part-night and CMS'),
+   ('infrastructure', 'Columns as infrastructure'), ('programme', 'Where it fits')],
   [('Is street lighting metered?',
-    'Usually not. Most street lights are unmetered supplies, billed from an agreed inventory and switching regime, so the inventory must be updated after LED conversion and dimming.')],
+    "Usually not. Most street lights are unmetered supplies, billed from an agreed inventory of lights, charge codes and switch regimes. If the inventory isn't updated after LED conversion and dimming, the council keeps paying for energy it no longer uses."),
+   ('How much does LED street lighting save?',
+    'Typically half or more of the energy. Swindon cut its street lighting energy by at least 60% after converting 26,000 lights, and Herefordshire went from 4.7 million kWh a year to 1.6 million.'),
+   ('Is dimming better than switching street lights off at night?',
+    'It depends on local priorities. Part-night lighting saves more, but dimming keeps roads lit. Coventry now dims main roads in stages through the night instead of switching off, and still makes the savings it needed. Base the choice on a risk assessment by road type.')],
   [('council-net-zero-targets.html', 'Council net zero targets', 'Street lighting in own-estate targets.'),
    ('council-estate-decarbonisation.html', 'The council estate challenge', 'Bringing everything into one programme.'),
-   ('building-types.html', 'All building types', 'Back to the list.')],
-  'Council street lighting energy: LED conversion, dimming, central management systems and unmetered supply inventories.'))
+   ('depots-and-fleet.html', 'Depots and fleet', 'The other big non-building load.')],
+  'Council street lighting: share of council emissions, LED results, dimming and part-night lighting, central management systems and the unmetered supply inventory.',
+  refs=r))
 
 r = Refs('hnzdeck', 'bcl')
 PAGES.append(type_page(
@@ -720,24 +969,65 @@ PAGES.append(type_page(
   refs=r))
 
 # ── BUILDING TYPES INDEX ───────────────────────────────────────────────
-from kit import Page, page_hero, link_card, cta  # noqa: E402
 
 _TYPES = [
     ('schools.html', 'Schools', 'Out-of-hours and holiday use, term-time solar, academies.'),
     ('leisure-centres.html', 'Leisure centres', 'Pool plant base load, covers, heat recovery and solar.'),
-    ('civic-offices.html', 'Civic offices', 'Hybrid working, server rooms and controls.'),
-    ('libraries-and-community-buildings.html', 'Libraries and community buildings', 'Small sites, bundled into a programme.'),
-    ('depots-and-fleet.html', 'Depots and fleet', 'EV charging against supply capacity.'),
-    ('street-lighting.html', 'Street lighting', 'LED, dimming and unmetered supplies.'),
+    ('civic-offices.html', 'Civic offices', 'Hybrid working, server rooms, listed buildings and which office to keep.'),
+    ('libraries-and-community-buildings.html', 'Libraries and community buildings', 'Heating that follows bookings, asset transfers, packaging small sites.'),
+    ('depots-and-fleet.html', 'Depots and fleet', 'Sizing overnight charging against supply capacity.'),
+    ('street-lighting.html', 'Street lighting', 'LED, dimming and the unmetered inventory.'),
     ('council-housing.html', 'Council housing', 'How housing retrofit links with the estate.'),
 ]
-PAGES.append(Page(
-  'building-types.html', 'Council building types: energy guides for each part of the estate',
-  'Energy guides for each type of council building: schools, leisure centres, civic offices, libraries, depots, street lighting and council housing.',
-  page_hero('Building types', 'Every part of the estate', 'Each type of council building uses energy differently, and each has its own quick wins. Pick a building type to see what to look for in the data.',
-            crumbs=[HOME, TYPES], image='building-types')
-  + '<section class="section"><div class="section-inner"><div class="link-grid">'
-  + ''.join(link_card(f, t, d, 'Read more') for f, t, d in _TYPES)
-  + '</div></div></section>'
-  + cta('Check your whole estate', 'Load every meter at once and the analyser ranks the buildings, so you know which to look at first.'),
-  crumbs=[HOME, TYPES], summary='Energy guides for each type of council building.', section='Building types'))
+r = Refs('dec')
+PAGES.append(guide_page(
+  'building-types.html',
+  'Council building types: how each part of the estate uses energy',
+  'Every part of the estate',
+  'Each type of council building uses energy differently, wastes it differently and needs a different first move. Start with the type you have most of, or the one costing most.',
+  'How each type of council building uses energy: schools, leisure centres, offices, libraries, depots, street lighting and housing compared, with where to start.',
+  f'''
+<p class="answer">A council estate isn't one kind of building. Pools waste energy through plant that never stops, offices through timetables that ignore hybrid working, schools and halls through heating left on while they're empty, and depots face a power question as the fleet goes electric. Compare like with like, fix the waste that's specific to each type, then plan heat pumps, solar and charging building by building.</p>
+
+<ul class="type-list">{''.join(f'<li><a href="{f}">{t}</a>: {d[0].lower() + d[1:]}</li>' for f, t, d in _TYPES)}</ul>
+
+<h2 id="compare">How the types compare</h2>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>When it's used</th><th>Where the waste usually is</th><th>First move</th><th>Watch for</th></tr></thead><tbody>
+<tr><td><a href="leisure-centres.html">Leisure centres</a></td><td>Long days, seven days a week</td><td>Pool plant and air handling that never set back</td><td>Night setback, pool covers</td><td>Who pays the bill under the operator contract</td></tr>
+<tr><td><a href="civic-offices.html">Civic offices</a></td><td>Weekdays, busy two or three days</td><td>Five-day timetables, server rooms</td><td>Match plant to the floors and days used</td><td>Which offices you're keeping</td></tr>
+<tr><td><a href="schools.html">Schools</a></td><td>Term-time days, evening lets</td><td>Holidays, weekends, early starts</td><td>Holiday and weekend schedules</td><td>Academies decide for themselves</td></tr>
+<tr><td><a href="libraries-and-community-buildings.html">Libraries and halls</a></td><td>Short or irregular hours</td><td>Heating on far longer than the doors are open</td><td>Controls linked to opening hours and bookings</td><td>Buildings due for disposal or transfer</td></tr>
+<tr><td><a href="depots-and-fleet.html">Depots</a></td><td>Early starts, weekdays</td><td>Weekend heating and lighting in empty sheds</td><td>Measure night-time headroom</td><td>Connection lead times for fleet charging</td></tr>
+<tr><td><a href="street-lighting.html">Street lighting</a></td><td>Dusk to dawn</td><td>Old lamps and out-of-date inventories</td><td>Finish LED, check the inventory</td><td>It's billed without a meter</td></tr>
+<tr><td><a href="council-housing.html">Council housing</a></td><td>All the time</td><td>Fabric, old heating, communal supplies</td><td>Link to heat networks and shared procurement</td><td>Separate funding and residents in situ</td></tr>
+</tbody></table></div>
+
+<h2 id="likewithlike">Compare like with like</h2>
+<p>A pool will always use more per square metre than a library, so ranking the whole estate on one number sends you to the wrong buildings. Compare buildings of the same type with each other, on measures that show waste rather than size:</p>
+<ul>
+<li><strong>Base load</strong>: what the building draws when it should be at its quietest.</li>
+<li><strong>Out-of-hours use</strong>: energy used while it's closed, above that base load.</li>
+<li><strong>Peak against capacity</strong>: how much room the supply has for a heat pump or chargers.</li>
+<li><strong>Solar fit</strong>: how much of a solar system's output the building would use itself.</li>
+</ul>
+<p>The analyser reports all four for every metered building at once, with presets for each building type so opening hours are realistic. Display Energy Certificates, which council buildings over 250 square metres open to the public must have in England and Wales,{r('dec')} give a yearly benchmark by type to sit alongside them.</p>
+
+<h2 id="start">Where to start across the estate</h2>
+<ol>
+<li><strong>Rank within each type</strong> to find the worst performers, which usually have fixable controls problems.</li>
+<li><strong>Rank across types by cost</strong> to see where the money is. Leisure centres and the largest offices often lead.</li>
+<li><strong>Group the quick wins</strong> into one package of controls and timetable work, whatever the building type.</li>
+<li><strong>Plan the capital work by type</strong>, because heat pumps, solar and charging each suit different buildings.</li>
+</ol>
+<p>See a <a href="example-council-estate-analysis.html">twelve-building estate worked through</a>, or <a href="analyser/#sample-estate">open it in the analyser</a>.</p>
+{r.block()}''',
+  [('compare', 'How the types compare'), ('likewithlike', 'Compare like with like'), ('start', 'Where to start across the estate'), ('sources', 'Sources')],
+  [('Which council buildings use the most energy?',
+    'Usually leisure centres with pools, because pool plant runs around the clock. Large civic offices and secondary schools are often next. In councils that run highway lighting, street lighting is often the single biggest electricity use.'),
+   ('How should councils compare buildings of different types?',
+    'Compare like with like. Rank schools against schools and offices against offices on base load, out-of-hours use, peak against capacity and solar fit, rather than ranking the whole estate on energy per square metre.')],
+  [('council-estate-decarbonisation.html', 'The council estate challenge', 'Why one programme beats 200 projects.'),
+   ('example-council-estate-analysis.html', 'Worked example: a council estate', 'Twelve buildings ranked.'),
+   ('faq.html', 'Questions and answers', 'Answers on buildings, funding and delivery.')],
+  'How each type of council building uses and wastes energy, compared, with where to start across a mixed estate.',
+  crumbs=[HOME, TYPES], section='Building types'))

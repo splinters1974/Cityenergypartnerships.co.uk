@@ -50,14 +50,9 @@ CONTACT_EMAIL = 'enquiries@cityenergypartnerships.co.uk'  # forwarded by Porkbun
 SOLAR_URL = 'solar-calculator.html'
 SOLAR_SITE = 'https://uksolarcalculator.co.uk/'
 HHI_SITE = 'https://hhinsights.co.uk/'
-# Named author for the guides (byline and Article schema). Biography on about.html.
-AUTHOR_NAME = 'Paul Johnston'
-AUTHOR_ROLE = 'Managing Director, Kinetic Energy Consulting'
-AUTHOR_PHOTO = 'images/people/paul-johnston.jpg'
-# Verified public profiles, used as schema.org sameAs so search engines and AI
-# tools can connect the site to the real company and person. Add only addresses
-# you have checked, for example 'https://www.linkedin.com/in/...'.
-AUTHOR_SAME_AS = []
+# The guides are credited to the company, not a named person (owner's decision,
+# 29 Nov 2026): byline and Article schema author both point at the Organization.
+AUTHOR_NAME = OPERATOR
 ORG_SAME_AS = ['https://www.linkedin.com/company/kinetic-energy-consulting/']  # confirmed by the owner, 22 Nov 2026
 
 # Pages kept here for the journey but written first for a sister site. Their
@@ -87,6 +82,7 @@ NAV = [
     ('energy-partnerships.html', 'Partnerships'),
     ('building-types.html', 'Building types'),
     ('guides.html', 'Guides'),
+    ('faq.html', 'Q&amp;A'),
     ('contact.html', 'Contact'),
 ]
 # Pages that belong under a nav item, so it stays highlighted on them.
@@ -163,12 +159,6 @@ APP = {
                     'Out-of-hours use priced at your rates', 'Base load', 'Unusual days', 'Savings scenarios', 'PDF and Excel reports'],
     'provider': {'@id': ORG_ID},
 }
-PERSON_ID = f'{url("about.html")}#paul-johnston'
-PERSON = {
-    '@type': 'Person', '@id': PERSON_ID, 'name': AUTHOR_NAME, 'jobTitle': 'Managing Director',
-    'worksFor': {'@id': ORG_ID}, 'url': url('about.html'), 'image': url(AUTHOR_PHOTO),
-    **({'sameAs': AUTHOR_SAME_AS} if AUTHOR_SAME_AS else {}),
-}
 if SITE_URL:
     WEBSITE['url'] = url('index.html')
     WEBSITE['@id'] = f'{SITE_URL}/#website'
@@ -185,13 +175,11 @@ def jsonld(page):
         graph.append({'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'name': label, 'item': url(href)}
             for i, (label, href) in enumerate(page.crumbs)]})
-    if page.article or page.file == 'about.html':
-        graph.append(PERSON)
     if page.article:
         graph.append({'@type': 'Article', 'headline': page.title.split(' | ')[0], 'description': page.description,
                       **({'image': url(guide_card(page.file))} if guide_card(page.file) else {}),
                       'inLanguage': 'en-GB', 'datePublished': page_dates(page.file)[0], 'dateModified': page_dates(page.file)[1],
-                      'author': {'@id': PERSON_ID}, 'publisher': {'@id': ORG_ID},
+                      'author': {'@id': ORG_ID}, 'publisher': {'@id': ORG_ID},
                       'isPartOf': {'@id': WEBSITE['@id']}, **({'mainEntityOfPage': canonical_url(page.file)} if SITE_URL else {})})
     if page.faqs:
         graph.append({'@type': 'FAQPage', 'mainEntity': [
@@ -329,7 +317,7 @@ def related(links):
 def updated_line():
     # Filled in by layout() with the page's own date, so the date itself is not
     # part of the content fingerprint that decides when the date changes.
-    return (f'<p class="byline">By <a href="about.html">{AUTHOR_NAME}</a>, {AUTHOR_ROLE}'
+    return (f'<p class="byline">By <a href="about.html#guides">{AUTHOR_NAME}</a>'
             f' <span aria-hidden="true">·</span> Last updated {UPDATED_MARK}</p>')
 
 
@@ -432,7 +420,7 @@ def layout(page):
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Tools</div>
-        <ul><li><a href="analyser/">Analyse half-hourly data</a></li><li><a href="solar-calculator.html">Solar calculator</a></li><li><a href="how-it-works.html">How the analyser works</a></li><li><a href="solar-calculator-method.html">How the solar calculator works</a></li><li><a href="sample-report.html">Sample report</a></li><li><a href="{GUIDE_PDF}" download>User guide (PDF)</a></li><li><a href="faq.html">FAQ</a></li></ul>
+        <ul><li><a href="analyser/">Analyse half-hourly data</a></li><li><a href="solar-calculator.html">Solar calculator</a></li><li><a href="how-it-works.html">How the analyser works</a></li><li><a href="solar-calculator-method.html">How the solar calculator works</a></li><li><a href="sample-report.html">Sample report</a></li><li><a href="{GUIDE_PDF}" download>User guide (PDF)</a></li><li><a href="faq.html">Questions and answers</a></li></ul>
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Decarbonisation</div>

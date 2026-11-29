@@ -27,6 +27,22 @@ def _card(f, title, text, more='Read the guide'):
     return link_card(f, title, text, more)
 
 
+HOME_FAQ = [
+  ('What is City Energy Partnerships?',
+   'A free half-hourly energy analyser and a set of sourced guides for UK councils decarbonising their own buildings. Load a year of readings for every metered building and it ranks them side by side, so you know where to start.'),
+  ('Is it really free, and is our data uploaded?',
+   'It is free, with no account. Nothing is uploaded: the analysis runs in your web browser and the meter files stay on your computer.'),
+  ('What do we need to get started?',
+   'One half-hourly file per electricity meter, ideally twelve months, from your supplier, energy bureau or buying organisation. Chrome or Edge on a laptop or desktop. <a href="get-your-data.html">How to get the data</a>.'),
+  ('Which buildings should we look at first?',
+   'Usually leisure centres and the largest offices, because that is where the money is, then the worst performers within each building type. The analyser ranks them for you. <a href="building-types.html">Building types compared</a>.'),
+  ('Is there still grant funding for council buildings?',
+   'Less than there was. The Public Sector Decarbonisation Scheme is not taking new projects in England, so councils now combine smaller grants with borrowing and partner finance. The <a href="funding-tracker.html">funding tracker</a> shows what is open this month.'),
+  ('Can you help us deliver a programme?',
+   'Yes. <a href="contact.html">Book a free 30-minute estate review</a> to talk through priorities, business cases, funding and delivery models, from a framework call-off to a long-term partnership.'),
+]
+
+
 PAGES['index.html'] = ('Council estate energy analysis and decarbonisation | City Energy Partnerships',
   'Free tools for UK councils: analyse half-hourly data for every building on the estate, rank schools, leisure centres and offices, check heat pump headroom and plan decarbonisation.',
   f"""<div class="hero-wrap">
@@ -57,6 +73,12 @@ PAGES['index.html'] = ('Council estate energy analysis and decarbonisation | Cit
   </div>
 </section>
 </div>
+
+<section class="section home-answer">
+  <div class="section-inner" style="max-width:900px">
+    <p class="answer">City Energy Partnerships is a free half-hourly energy analyser and a set of sourced guides for UK councils. Load a year of readings for every metered building and it ranks your schools, leisure centres, offices, libraries and depots side by side, by base load, out-of-hours use, headroom for heat pumps and how much solar each would use. It all runs in your browser, so meter data never leaves your computer.</p>
+  </div>
+</section>
 
 <section class="section">
   <div class="section-inner">
@@ -173,6 +195,16 @@ PAGES['index.html'] = ('Council estate energy analysis and decarbonisation | Cit
       <div><h3>Your data</h3><ul><li><a href="get-your-data.html">Getting your half-hourly data</a></li><li><a href="base-load.html">Base load</a></li><li><a href="supply-capacity.html">Supply capacity and kVA</a></li><li><a href="reading-a-heatmap.html">Reading a heatmap</a></li><li><a href="non-energy-charges.html">Non-energy charges</a></li><li><a href="glossary.html">Glossary</a></li></ul></div>
     </div>
     <p style="margin-top:24px"><a href="guides.html" class="btn btn-outline">All guides</a></p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-inner" style="max-width:860px">
+    <h2 class="section-title" id="questions">Questions councils ask</h2>
+    <div class="faq" style="margin-top:24px">
+      {''.join(f'<details><summary>{q}</summary><div class="faq-a"><p>{a}</p></div></details>' for q, a in HOME_FAQ)}
+    </div>
+    <p style="margin-top:24px"><a href="faq.html" class="btn btn-outline">More questions and answers</a></p>
   </div>
 </section>
 
@@ -299,47 +331,126 @@ PAGES['get-your-data.html'] = ('How councils get half-hourly electricity data fo
     ('base-load.html', 'Base load', 'The part of the bill that never switches off.')]), '''    <nav class="toc" aria-label="On this page"><div class="toc-title">On this page</div><ol><li><a href="#who">Who holds it</a></li><li><a href="#which">Which meters</a></li><li><a href="#ask">What to ask for</a></li><li><a href="#right">Your right to the data</a></li><li><a href="#formats">Formats</a></li><li><a href="#ig">Information governance</a></li><li><a href="#no-data">No half-hourly meter</a></li></ol></nav>''')
   + cta('Got your files?', 'Load them now. It takes about a minute and the data stays on your computer.'))
 
-# ── FAQ ─────────────────────────────────────────────────────────────────
+# ── Q&A ─────────────────────────────────────────────────────────────────
+# The Q&A area. Each answer is short and links to the guide where the figures
+# are sourced, so check the linked guide when a figure changes. Funding answers
+# change fastest: review them with the funding tracker each month.
 FAQ = [
-  ('About the tools', [
+  ('start', 'Getting started', [
+    ('Where should a council start decarbonising its estate?',
+     'With the half-hourly data it already has for its larger buildings. Rank every metered building, fix the waste that costs nothing to fix, check which supplies have room for heat pumps, add solar where buildings use their own output, and plan heat pumps before boilers fail. Then package the work into one programme. See <a href="council-estate-decarbonisation.html">the council estate challenge</a>.'),
+    ('Do we need a net zero target for any of this to be worth it?',
+     'No. Cutting waste, generating electricity on your own roofs and replacing failing boilers with cheaper-to-run heat save money whatever the council\'s climate policy. See <a href="council-net-zero-targets.html">council net zero targets</a>.'),
+    ('What data do we need?',
+     'One half-hourly file per electricity meter, ideally twelve months. Most councils can get it from their supplier, energy bureau or buying organisation, and leisure operators and PFI providers often hold it for their sites. See <a href="get-your-data.html">getting your data</a>.'),
+    ('Should we fix waste first or go straight to new kit?',
+     'Fix waste first. Timetables, controls and always-on loads cost little to sort, and every kilowatt you cut makes the heat pump, the solar system and any supply upgrade smaller and cheaper.'),
+    ('How long does a first look at the estate take?',
+     'Loading the files takes minutes, and you\'ll have a first ranking the same day. Confirming each building\'s opening hours and closures takes longer, but it\'s what turns a rough list into one you can act on.'),
+  ]),
+  ('analyser', 'The analyser and your data', [
     ('Who is City Energy Partnerships for?', 'Energy, property, estates, climate and capital programme teams in UK councils and combined authorities: district, county, unitary, metropolitan and London borough councils, and Scottish and Welsh councils too. Finance teams use the reports as well.'),
     ('Is it a government service?', 'No. It is independent, run by Kinetic Energy Consulting, and not part of or endorsed by any government department, council or funding body. The guides summarise published policy and link to the originals.'),
     ('What does it cost?', f'Nothing. There is no fee, no account and no limit on buildings. If you want help taking the results further, <a href="contact.html">get in touch</a>, but there is no obligation. A <a href="{GUIDE_PDF}" download>user guide</a> (PDF) is free too.'),
     ('What do I need to run it?', 'Chrome or Edge on a laptop or desktop, and one half-hourly file per meter. Nothing to install. The charts need a big screen, so it is not built for phones.'),
-    ('Can I keep my work and come back to it?', 'Yes. Save a project file to your computer. It holds the readings and every setting, so store it as you would the original meter data.'),
-  ]),
-  ('Council buildings', [
-    ('Can it handle a whole council estate?', 'Yes. Load every half-hourly meter at once, set each building\'s type in one step, and the analyser ranks them side by side.'),
-    ('How do we deal with school term dates?', 'Set schools to the school preset, then add the holidays as dated closures. Holiday weeks are often where the biggest out-of-hours waste shows up.'),
-    ('Our leisure centres are run by an operator. Can we still use it?', 'Yes, if you can get the meter data. Many operators hold the supply contract, so ask them. The findings are useful in contract reviews and energy cost-sharing discussions.'),
-    ('Can it find a ventilation or heating setback that has stopped working?', 'Often, yes. A failed setback shows as a step up in base load by month and darker nights and weekends on the heatmap. The <a href="example-leisure-centre-analysis.html">worked example</a> shows one.'),
-    ('What about buildings without a half-hourly meter?', 'Smaller libraries, community centres and public toilets are often on non-half-hourly meters. Ask the supplier whether a smart meter can provide half-hourly data, or start with the larger buildings, which usually account for most of the consumption.'),
-    ('Does it cover street lighting?', 'Not directly. Most street lighting is an unmetered supply, billed from an inventory rather than a meter. See <a href="street-lighting.html">street lighting</a>.'),
-  ]),
-  ('Data and information governance', [
     ('Is any data uploaded?', 'No. Everything runs in your web browser and the files are read on your own computer. Nothing is sent to us or anyone else, and once the page has loaded you can work offline. The <a href="privacy.html">privacy notice</a> has the detail.'),
     ('Will our information governance team approve it?', 'Half-hourly electricity data records energy, not people, so it holds no personal information, and the files never leave your computer. Share the <a href="privacy.html">privacy notice</a> if they want to review it.'),
     ('What happens to gaps and errors in our files?', 'The analyser checks before it reports. Missing readings are left out, never counted as zero; zero days, clock-change days and duplicates are held back for you to decide on.'),
-    ('What reaches the solar calculator?', 'Only a summary: annual use, the share of solar the building would use at a dozen sizes, and the postcode if you entered one. It travels after the # in the web address, which browsers never send to a server.'),
+    ('What about buildings without a half-hourly meter?', 'Smaller libraries, community centres and public toilets are often on non-half-hourly meters. Ask the supplier whether a smart meter can provide half-hourly data, or start with the larger buildings, which usually account for most of the consumption.'),
+    ('Can I keep my work and come back to it?', 'Yes. Save a project file to your computer. It holds the readings and every setting, so store it as you would the original meter data.'),
+    ('Can I try it without our own data?', 'Yes. <a href="analyser/#sample-estate">Open the sample council estate</a>: twelve made-up buildings that behave like real ones. The <a href="example-council-estate-analysis.html">worked example</a> walks through what it shows.'),
   ]),
-  ('Using the results', [
-    ('Are the costs savings?', 'No. They are what a pattern costs now at your rates. A saving depends on what you change, and should be confirmed from the meter data afterwards. See <a href="proving-savings.html">proving a saving worked</a>.'),
+  ('buildings', 'Council buildings', [
+    ('Which council buildings use the most energy?', 'Usually leisure centres with pools, because pool plant runs around the clock. Large civic offices and secondary schools are often next. In councils that run highway lighting, street lighting is often the single biggest electricity use. See <a href="building-types.html">building types compared</a>.'),
+    ('Can it handle a whole council estate?', 'Yes. Load every half-hourly meter at once, set each building\'s type in one step, and the analyser ranks them side by side.'),
+    ('How do we deal with school term dates?', 'Set schools to the school preset, then add the holidays as dated closures. Holiday weeks are often where the biggest out-of-hours waste shows up. See <a href="schools.html">schools</a>.'),
+    ('Our leisure centres are run by an operator. Can we still use it?', 'Yes, if you can get the meter data. Many operators hold the supply contract, so ask them. The findings are useful in contract reviews and energy cost-sharing discussions. See <a href="leisure-centres.html">leisure centres</a>.'),
+    ('Can it find a heating or ventilation setback that has stopped working?', 'Often, yes. A failed setback shows as a step up in base load by month, and darker nights and weekends on the heatmap. The <a href="example-leisure-centre-analysis.html">leisure centre example</a> shows one.'),
+    ('How do we cut office energy now staff work hybrid?', 'Match heating, ventilation and lighting to the floors and days actually used, put people on fewer floors on quiet days, and deal with always-on loads like server rooms. See <a href="civic-offices.html">civic offices</a>.'),
+    ('How do we tackle lots of small community buildings?', 'Bundle them. Start with heating controls that follow opening hours and bookings, then draught-proofing and insulation, then heat pumps and solar where the building has a future. See <a href="libraries-and-community-buildings.html">libraries and community buildings</a>.'),
+    ('Does it cover street lighting?', 'Not directly. Most street lights are unmetered supplies, billed from an inventory of lights and switching regimes rather than a meter. Keeping that inventory up to date after LED and dimming is a saving in itself. See <a href="street-lighting.html">street lighting</a>.'),
+  ]),
+  ('heat', 'Heat pumps and heat networks', [
+    ('Can our building take a heat pump?', 'Three things decide it: whether the electricity supply has room for the extra winter load, whether the radiators can heat the building at lower water temperatures, and how leaky the building is. The analyser answers the first from your data. See <a href="supply-capacity.html">supply capacity and headroom</a>.'),
+    ('Can the analyser size a heat pump?', 'It answers the electrical half: whether the supply can take the heat pump\'s load through the heating months. Sizing the heat side needs heat data and a designer.'),
+    ('Can a listed building have a heat pump?', 'Often, yes. Hillingdon Council is replacing the four main gas boilers at its Grade II listed civic centre with 30 air source heat pumps. Listing affects where plant goes and how it looks, but rarely rules it out. See <a href="civic-offices.html">civic offices</a>.'),
+    ('What is heat network zoning, and does it affect council buildings?', 'Zoning will identify areas of England where heat networks are the lowest-cost low carbon heat. Some buildings in a zone may have to connect, and council buildings are often the anchor loads. See <a href="heat-networks.html">heat networks and zoning</a>.'),
+    ('Our gas boiler has failed. Should we replace it like for like?', 'Try not to, but have a plan before it happens. Check whether the building is in a likely heat network zone and whether its supply could take a heat pump. If a gas boiler is unavoidable as a stopgap, size it for the waste you\'ve already cut.'),
+  ]),
+  ('solar', 'Solar', [
+    ('Which council buildings suit solar?', 'Buildings that use power when the sun shines: leisure centres, depots on weekdays, offices and libraries open in the daytime. Schools need careful sizing because they\'re empty for much of the summer. See <a href="solar-on-council-buildings.html">solar on council buildings</a>.'),
+    ('How big should a council solar system be?', 'Big enough that the building uses most of what it makes, which is usually smaller than the whole roof. The analyser measures the share each building would use at different sizes, and the <a href="solar-calculator.html">solar calculator</a> works out cost and payback.'),
+    ('Can we have solar without capital?', 'Yes, through a power purchase agreement: a provider funds and owns the panels and sells you the power at an agreed price. You save less than owning outright, but spend nothing upfront. See <a href="delivery-models.html">delivery models compared</a>.'),
+    ('Is solar worth it on a community hall?', 'It depends when the hall is used. Halls used mainly in the evening use little of their own solar output unless a battery is added. Libraries and centres open in the day do much better.'),
+  ]),
+  ('funding', 'Funding', [
+    ('Is the Public Sector Decarbonisation Scheme still open?', 'Not for new projects in England. Projects already awarded remain funded, and Phase 4 runs until 31 March 2028. See <a href="decarbonisation-funding.html">funding routes</a>.'),
+    ('What funding can we apply for right now?', 'It changes month to month. The <a href="funding-tracker.html">funding tracker</a> lists what\'s open, recently closed and expected across England, Scotland and Wales, checked every month.'),
+    ('What is the Local Power Plan?', 'A plan from Great British Energy and the UK government, published in February 2026 and backed by up to £1 billion over the Spending Review period, to fund local and community clean energy through grants and loans. Councils are key partners.'),
+    ('Does the National Wealth Fund lend to councils?', 'Yes. It has £4 billion of lending capacity for local authorities across the UK for strategically important projects, at gilts plus 40 basis points, alongside advisory support.'),
+    ('Is there funding for depot charging?', 'The government\'s Depot Charging Scheme part-funds charging at fleet depots, with £170 million over 2026 to 2030. It\'s aimed mainly at road freight and coaches, so check whether council fleets qualify. See <a href="depots-and-fleet.html">depots and fleet</a>.'),
+    ('How do we get ready for the next funding round?', 'Know which buildings you\'d put forward before the window opens, with measured data, costs and headroom checks done. Rounds are often short and reward councils that are ready.'),
+  ]),
+  ('delivery', 'Delivery, procurement and partnerships', [
+    ('What is a long-term energy partnership?', 'A contract, often 10 to 20 years, in which a council appoints one private partner to develop, finance and deliver energy and decarbonisation projects across its estate and area, under a shared business plan. See <a href="energy-partnerships.html">long-term energy partnerships</a>.'),
+    ('Which councils have energy partnerships?', 'Coventry City Council has a 15-year Strategic Energy Partnership. Bristol City Council entered Bristol City Leap, a 20-year partnership with Ameresco and Vattenfall Heat UK, in January 2023. Oldham Council launched a search for a strategic energy partner in March 2026.'),
+    ('Should we use a framework or a partnership?', 'A framework such as RE:FIT 5 gives you a pre-procured route to an energy services company for a defined package of buildings, with guaranteed savings. Providers on it include SSE Energy Solutions and Ameresco. A partnership covers more, for longer. Many councils start with a framework. See <a href="delivery-models.html">delivery models compared</a>.'),
+    ('What is an energy performance contract?', 'A contract in which the provider designs and installs measures and guarantees the energy savings they\'ll deliver. If the savings fall short, the provider makes up the difference. RE:FIT is the main public sector framework for them.'),
+    ('What is the biggest risk in an energy partnership?', 'A pipeline that exists on paper but not in practice. Test the opportunities with measured data and realistic prices before signing, and agree what happens to projects the partner declines.'),
+    ('Can we use the results in a procurement?', 'Yes. Measured data for each building is what bidders need to price a programme, and it cuts the risk allowance they add when they have to guess.'),
+  ]),
+  ('nations', 'Scotland and Wales', [
+    ('What is an LHEES?', 'A Local Heat and Energy Efficiency Strategy. Every Scottish council must publish one with a delivery plan and update them at least every five years. See <a href="scotland-council-decarbonisation.html">Scotland</a>.'),
+    ('Do Scottish public buildings have to stop using gas by 2038?', 'It has been proposed but isn\'t yet law. The Scottish Government consulted on requiring buildings owned by Scottish public authorities to use clean heating by the end of 2038, and plans to bring its heat in buildings bill forward during 2026 to 2027.'),
+    ('Can Scottish or Welsh councils use PSDS?', 'No. The Public Sector Decarbonisation Scheme covered England. Scottish councils use Scottish Government schemes run by Salix, and Welsh councils use the Wales Funding Programme and Ymestyn.'),
+    ('Does the Welsh public sector have to be net zero by 2030?', 'It\'s a collective ambition set by the Welsh Government, not a legal target for each body. In November 2026 Audit Wales reported that it is unlikely to be met. See <a href="wales-council-decarbonisation.html">Wales</a>.'),
+    ('What is Ymestyn?', 'A Welsh Government grant, supported by Great British Energy, for ready-to-build renewable projects with paybacks over 10 years. It\'s open to public bodies and community enterprises, but not to projects developed with commercial companies.'),
+  ]),
+  ('results', 'Using the results', [
+    ('Are the costs in the report savings?', 'No. They are what a pattern costs now at your rates. A saving depends on what you change, and should be confirmed from the meter data afterwards. See <a href="proving-savings.html">proving a saving worked</a>.'),
     ('How far can we trust a finding?', 'Each one has an impact rating and a separate confidence rating, with the evidence and calculation behind it. Confirm the calendar for each building and confidence goes up.'),
-    ('Can it size a heat pump?', 'It answers the electrical half: whether the supply can take the heat pump\'s load through the heating months. Sizing the heat side needs heat data and a designer. See <a href="supply-capacity.html">supply capacity and headroom</a>.'),
-    ('Can we use the results in a procurement or partnership?', 'Yes. Measured data for each building is exactly what bidders need to price a programme, and it reduces the risk allowance they add when they have to guess. See <a href="energy-partnerships.html">energy partnerships</a>.'),
     ('How do we share results with members or a funder?', 'Download a PDF or Excel report for a building or the whole estate, or create a password-protected dashboard containing only the buildings you choose.'),
+    ('Can someone help us turn the results into a programme?', 'Yes. <a href="contact.html">Book a free 30-minute estate review</a> to talk through priorities, business cases, funding and how to deliver it.'),
   ]),
 ]
-PAGES['faq.html'] = ('Questions and answers | City Energy Partnerships',
-  'Common questions from council teams about the free estate analyser and guides: whole estates, schools, leisure operators, information governance and what the results mean.',
-  page_hero('FAQ', 'Questions from council teams', 'If yours isn\'t here, <a href="contact.html">ask us</a>.', image='faq') +
-  '<section class="section"><div class="section-inner" style="max-width:820px">'
-  '<p class="answer">City Energy Partnerships gives UK councils a free half-hourly estate energy analyser, a solar calculator and sourced guides to decarbonising the council estate and delivering it through long-term partnerships. '
-  'You load one Excel or CSV file per meter, ideally a year of readings; the analysis happens in your browser and nothing is uploaded.</p>' +
-  ''.join(f'<h2 class="faq-group">{g}</h2><div class="faq">' + ''.join(
+
+PAGES['faq.html'] = ('Questions and answers on council decarbonisation | City Energy Partnerships',
+  'Plain answers for council teams: where to start, data, buildings, heat pumps, solar, funding, partnerships, Scotland and Wales, and the free estate analyser.',
+  page_hero('Q&amp;A', 'Questions and answers', 'Straight answers to what council energy, estates and climate teams ask us. Each links to the guide with the detail and sources. If yours isn\'t here, <a href="contact.html">ask us</a>.', image='faq') +
+  '<section class="section"><div class="section-inner" style="max-width:860px">'
+  '<p class="answer">The quickest route to a lower-carbon council estate starts with data you probably already have: half-hourly readings for your larger buildings. '
+  'Rank the buildings, fix the waste, check which supplies can take heat pumps, and package the rest into one programme you can fund and deliver. '
+  'The answers below cover each step, and the free analyser does the ranking in your browser.</p>'
+  '<div class="qa-tools"><label for="qa-search" class="qa-label">Search the answers</label>'
+  '<input id="qa-search" type="search" placeholder="For example: heat pump, PSDS, schools" autocomplete="off">'
+  '<p class="qa-count" aria-live="polite"></p></div>'
+  '<nav class="qa-topics" aria-label="Topics">' + ''.join(f'<a href="#{gid}">{g}</a>' for gid, g, _ in FAQ) + '</nav>' +
+  ''.join(f'<h2 class="faq-group" id="{gid}">{g}</h2><div class="faq">' + ''.join(
       f'<details><summary>{q}</summary><div class="faq-a"><p>{a}</p></div></details>' for q, a in items) + '</div>'
-          for g, items in FAQ) +
-  '</div></section>' + cta('Still have a question?', 'Try the analyser with the example leisure centre file, or book a call.'))
+          for gid, g, items in FAQ) +
+  '''<p class="qa-none" hidden>No answers match. Try another word, or <a href="contact.html">ask us</a>.</p>
+</div></section>
+<script>
+(() => {
+  const box = document.getElementById('qa-search'), count = document.querySelector('.qa-count'), none = document.querySelector('.qa-none');
+  const items = [...document.querySelectorAll('.faq details')];
+  box.addEventListener('input', () => {
+    const q = box.value.trim().toLowerCase();
+    let shown = 0;
+    items.forEach((d) => {
+      const hit = !q || d.textContent.toLowerCase().includes(q);
+      d.hidden = !hit; if (hit) shown++;
+      d.open = !!q && hit;
+    });
+    document.querySelectorAll('.faq').forEach((g) => {
+      const any = [...g.querySelectorAll('details')].some((d) => !d.hidden);
+      g.hidden = !any; g.previousElementSibling.hidden = !any;
+    });
+    count.textContent = q ? `${shown} answer${shown === 1 ? '' : 's'} found` : '';
+    none.hidden = shown > 0;
+  });
+})();
+</script>''' + cta('Still have a question?', 'Try the analyser with the sample council estate, or book a free 30-minute estate review.'))
 
 # ── CONTACT ─────────────────────────────────────────────────────────────
 PAGES['contact.html'] = ('Book a call | City Energy Partnerships',
@@ -571,7 +682,7 @@ PAGES['about.html'] = ('About City Energy Partnerships and Paul Johnston',
             f'An independent site for council energy, property and climate teams, run by {OPERATOR}.',
             crumbs=[HOME, ('About', 'about.html')]) +
   f'''<section class="section"><div class="section-inner about">
-<p class="answer">City Energy Partnerships gives UK councils three free things: a half-hourly estate energy analyser that runs in the browser, a solar calculator fed by the measured profile, and guides to decarbonising the council estate and delivering it at scale, each sourced and dated. It's run by {OPERATOR}; Paul Johnston, its Managing Director, writes and reviews the guides. It is independent and not part of, or endorsed by, any council, government department or funding body.</p>
+<p class="answer">City Energy Partnerships gives UK councils three free things: a half-hourly estate energy analyser that runs in the browser, a solar calculator fed by the measured profile, and guides to decarbonising the council estate and delivering it at scale, each sourced and dated. It's run by {OPERATOR}, whose team writes, sources and reviews the guides. It is independent and not part of, or endorsed by, any council, government department or funding body.</p>
 
 <div class="about-person" id="paul-johnston">
   <img src="images/people/paul-johnston.jpg" width="480" height="600" alt="Paul Johnston, Managing Director of {OPERATOR}" loading="lazy">
@@ -591,10 +702,14 @@ PAGES['about.html'] = ('About City Energy Partnerships and Paul Johnston',
 <h2 id="paid">Why it's free, and how we're paid</h2>
 <p>The tools and guides cost nothing and need no sign-up. {OPERATOR} is paid when a council asks for help beyond them, for example with estate prioritisation, business cases, funding applications, choosing a delivery model, or market engagement and procurement. Using the site never commits you to that. Because the analysis runs in your browser, we only see your data if you choose to send it.</p>
 
+<h2 id="guides">Who writes the guides</h2>
+<p>The guides are written, sourced and reviewed by the {OPERATOR} team, and credited to the company rather than to one person. Each one shows the date it was last checked and lists its sources, so you can check any figure against the original.</p>
+
 <h2 id="standards">How we keep the guides accurate</h2>
 <ul>
+<li><strong>Funding checked monthly.</strong> The <a href="funding-tracker.html">funding tracker</a> is re-checked against every source each month.</li>
 <li><strong>Primary sources.</strong> Figures cite GOV.UK, Great British Energy, Salix, the devolved governments, Ofgem or the organisation concerned, with the date we checked.</li>
-<li><strong>A review cycle.</strong> Funding and policy pages are reviewed every six months and straight away when a scheme opens or closes. Prices and rates are reviewed every April.</li>
+<li><strong>A review cycle.</strong> Other funding and policy pages are reviewed every six months and straight away when a scheme opens or closes. Prices and rates are reviewed every April.</li>
 <li><strong>Tested examples.</strong> The worked example leisure centre is made up, and says so, but every figure on its page is checked against the analyser by automated tests.</li>
 <li><strong>Costs, not promises.</strong> We show what a pattern costs now, not a guaranteed saving, and say where findings overlap.</li>
 <li><strong>Corrections.</strong> If something is wrong or out of date, <a href="contact.html">tell us</a> and we'll fix it and update the date.</li>
@@ -611,15 +726,15 @@ def core_pages():
     """The pages above, with breadcrumbs, schema and llms.txt lines."""
     home = ('Home', 'index.html')
     meta = {
-        'index.html': dict(schema=[APP], section='Core pages',
+        'index.html': dict(schema=[APP], faqs=HOME_FAQ, section='Core pages',
                            summary='Free half-hourly estate analyser for UK councils: upload HH data for every building, rank schools, leisure centres, offices, libraries and depots by base load and out-of-hours use, check heat pump headroom, size solar, and plan decarbonisation as one programme; analysis runs in the browser.'),
         'how-it-works.html': dict(crumbs=[home, ('How it works', 'how-it-works.html')], article=True, section='Core pages',
                                   summary='The method in full: reading files, data checks, building type presets (civic office default, school, leisure, library, depot, 24-hour), base load (5th percentile), closed-hours excess, costs, annualisation, findings, capacity and headroom, solar hand-off, and limits.'),
         'get-your-data.html': dict(crumbs=[home, ('Guides', 'guides.html'), ('Getting your half-hourly data', 'get-your-data.html')],
                                    article=True, faqs=GET_DATA_FAQS, section='Guides',
                                    summary='Who holds half-hourly data in a council (supplier, energy bureau, buying organisation, leisure operators, schools, PFI providers), what to ask for and the file layouts the analyser reads.'),
-        'faq.html': dict(crumbs=[home, ('FAQ', 'faq.html')], faqs=[qa for _, items in FAQ for qa in items], section='Core pages',
-                         summary='Who it is for, independence, whole estates, schools and term dates, leisure operators, unmetered street lighting, information governance, the solar hand-off, heat pumps and using results in procurement.'),
+        'faq.html': dict(crumbs=[home, ('Questions and answers', 'faq.html')], faqs=[qa for _, _, items in FAQ for qa in items], section='Core pages',
+                         summary='Over 50 plain answers for council teams: where to start, data and information governance, building types, heat pumps and heat network zoning, solar, funding after PSDS, frameworks and partnerships, Scotland and Wales, and using the results.'),
         'contact.html': dict(crumbs=[home, ('Contact', 'contact.html')], section='Core pages',
                              summary=f'Book a call with {OPERATOR} about estate prioritisation, business cases, funding and delivery models.'),
         'thanks.html': dict(noindex=True),
@@ -629,7 +744,7 @@ def core_pages():
                                    summary='A sample report for a made-up council leisure centre: 830 MWh a year, 58% base load, a September base load step from 52.5 kW to 70.2 kW, room for a 60 kW heat pump on a 250 kVA supply but not 90 kW, and all of a 184 kWp solar system used on site.'),
         '404.html': dict(noindex=True),
         'about.html': dict(crumbs=[home, ('About', 'about.html')], section='Core pages',
-                           summary=f'Who runs the site ({OPERATOR}, Managing Director Paul Johnston), why the analyser is free, and how the guides are sourced and checked.'),
+                           summary=f'Who runs the site ({OPERATOR}), why the analyser is free, and how the guides are written, sourced and checked.'),
     }
     out = []
     for file, (title, desc, body, *extra) in PAGES.items():

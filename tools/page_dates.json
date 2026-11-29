@@ -6,28 +6,28 @@
  },
  "about.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "d4e6670f32f5a870"
+  "modified": "2026-11-29",
+  "fingerprint": "7289b085666aa65b"
  },
  "base-load.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "66085c5715e85c36"
+  "modified": "2026-11-29",
+  "fingerprint": "1952a6de6385d072"
  },
  "building-types.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "3fb3394a2c6d5d21"
+  "modified": "2026-11-29",
+  "fingerprint": "6cc2dca675e9c425"
  },
  "business-electricity-price.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "cd8ce6ba5d72c069"
+  "modified": "2026-11-29",
+  "fingerprint": "c2feaeddd89f961f"
  },
  "civic-offices.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "a663a6d1c7b620d7"
+  "modified": "2026-11-29",
+  "fingerprint": "3b48b515b958d7e6"
  },
  "contact.html": {
   "published": "2026-11-18",
@@ -36,78 +36,78 @@
  },
  "council-estate-decarbonisation.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "57556649307429bc"
+  "modified": "2026-11-29",
+  "fingerprint": "cc32a5bcee07defe"
  },
  "council-housing.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "58596db2ebd7787b"
+  "modified": "2026-11-29",
+  "fingerprint": "4c36fa6cac4f4f7d"
  },
  "council-net-zero-targets.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "91fabc0baa1947da"
+  "modified": "2026-11-29",
+  "fingerprint": "75d347721edcb274"
  },
  "decarbonisation-funding.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "e8989df28a425cbc"
+  "modified": "2026-11-29",
+  "fingerprint": "57ef3e6daa14b929"
  },
  "delivery-models.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "97449331f729f153"
+  "modified": "2026-11-29",
+  "fingerprint": "167964c7b41f9a7a"
  },
  "depots-and-fleet.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "670c326add0f5890"
+  "modified": "2026-11-29",
+  "fingerprint": "1d565ff766028fc9"
  },
  "electricity-benchmarks.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "50743da48e7e7600"
+  "modified": "2026-11-29",
+  "fingerprint": "ba6ee192fef135dd"
  },
  "electricity-prices-ten-years.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "52fa07b336cc21e1"
+  "modified": "2026-11-29",
+  "fingerprint": "15f9468535dbfa17"
  },
  "energy-partnerships.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "06e551ca84c2ceef"
+  "modified": "2026-11-29",
+  "fingerprint": "7d75835f9152d6e1"
  },
  "example-council-estate-analysis.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "b6be894141eef95b"
+  "modified": "2026-11-29",
+  "fingerprint": "e728d53b69b48d7d"
  },
  "example-leisure-centre-analysis.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "fa69fddcced6ab34"
+  "modified": "2026-11-29",
+  "fingerprint": "7e1eb20395ad0531"
  },
  "faq.html": {
   "published": "2026-11-18",
   "modified": "2026-11-28",
-  "fingerprint": "1d6970a5b69d994e"
+  "fingerprint": "4b59a4a780b03aae"
  },
  "funding-tracker.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "0a647261e1c44bb4"
+  "modified": "2026-11-29",
+  "fingerprint": "8f08077c553bd87f"
  },
  "get-your-data.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "36bdcff51a67a2da"
+  "modified": "2026-11-29",
+  "fingerprint": "531e40f143e5f333"
  },
  "glossary.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "9eeed527234c62f2"
+  "modified": "2026-11-29",
+  "fingerprint": "e848f3b56f8354eb"
  },
  "guides.html": {
   "published": "2026-11-18",
@@ -116,83 +116,83 @@
  },
  "half-hourly-data-british-gas.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "ae8ac07f193fd06d"
+  "modified": "2026-11-29",
+  "fingerprint": "ea9cbefaf8209668"
  },
  "half-hourly-data-edf.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "616ff001e5570922"
+  "modified": "2026-11-29",
+  "fingerprint": "b9065e18cee8d686"
  },
  "half-hourly-data-eon-next.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "9e0db3fd548b638a"
+  "modified": "2026-11-29",
+  "fingerprint": "551adc101bf5fb14"
  },
  "half-hourly-data-npower-business-solutions.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "ab28995819116588"
+  "modified": "2026-11-29",
+  "fingerprint": "25e90058a5884e61"
  },
  "half-hourly-data-totalenergies.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "e5503ef865f7b574"
+  "modified": "2026-11-29",
+  "fingerprint": "6d17c875921557b8"
  },
  "half-hourly-settlement.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "935ce39d2927e36c"
+  "modified": "2026-11-29",
+  "fingerprint": "0c52354a8614bae6"
  },
  "heat-networks.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "f49da4d7fe8b0cb8"
+  "modified": "2026-11-29",
+  "fingerprint": "1d9fa9eaa905d783"
  },
  "how-it-works.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "e4567fed243f90f1"
+  "modified": "2026-11-29",
+  "fingerprint": "c9cf57c5728c8259"
  },
  "index.html": {
   "published": "2026-11-18",
   "modified": "2026-11-28",
-  "fingerprint": "f0a8303e41fea221"
+  "fingerprint": "8f6746eff96743bc"
  },
  "leisure-centres.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "016650bb918fa2b2"
+  "modified": "2026-11-29",
+  "fingerprint": "785dfadf48bbb2b7"
  },
  "libraries-and-community-buildings.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "9b41f00769b88a2c"
+  "modified": "2026-11-29",
+  "fingerprint": "41beea786f6d2909"
  },
  "mpan-profile-class.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "81b36b9fa0cf673a"
+  "modified": "2026-11-29",
+  "fingerprint": "28258879ea096746"
  },
  "non-energy-charges.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "1c58aff9cad9a868"
+  "modified": "2026-11-29",
+  "fingerprint": "1447e7aaac0712e7"
  },
  "non-energy-costs-outlook.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "c45573a4e4c1727a"
+  "modified": "2026-11-29",
+  "fingerprint": "1123276cfbc1a49c"
  },
  "out-of-hours-electricity.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "abc69fd57353253c"
+  "modified": "2026-11-29",
+  "fingerprint": "09e3d4d4542fa1d4"
  },
  "paying-for-solar.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "943245a0ba2a2ac0"
+  "modified": "2026-11-29",
+  "fingerprint": "1c12d1f2c7406cd8"
  },
  "privacy.html": {
   "published": "2026-11-18",
@@ -201,13 +201,13 @@
  },
  "proving-savings.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "8b3878aee2a73ea8"
+  "modified": "2026-11-29",
+  "fingerprint": "aa6f44c81c6b122f"
  },
  "reading-a-heatmap.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "daf9e97480b4339b"
+  "modified": "2026-11-29",
+  "fingerprint": "cf847b0d336dae77"
  },
  "sample-report.html": {
   "published": "2026-11-18",
@@ -216,13 +216,13 @@
  },
  "schools.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "72b7f7ebfe32cc17"
+  "modified": "2026-11-29",
+  "fingerprint": "f71928c80275c157"
  },
  "scotland-council-decarbonisation.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "ca2a6c60c2d216eb"
+  "modified": "2026-11-29",
+  "fingerprint": "fd110afa137f5353"
  },
  "solar-calculator-method.html": {
   "published": "2026-11-18",
@@ -241,33 +241,33 @@
  },
  "solar-on-council-buildings.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "4ba51b50b58758cd"
+  "modified": "2026-11-29",
+  "fingerprint": "feea9a9e12d05735"
  },
  "solar-payback.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "58c0c0578e866ddc"
+  "modified": "2026-11-29",
+  "fingerprint": "b90930cea90f408d"
  },
  "solar-planning-and-grid.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "fa539da861d6a1c8"
+  "modified": "2026-11-29",
+  "fingerprint": "e1da6e36b6be0ab9"
  },
  "solar.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "ada66f0c7ee7ee70"
+  "modified": "2026-11-29",
+  "fingerprint": "90c06c44fa215b4e"
  },
  "street-lighting.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "202424f797edc98f"
+  "modified": "2026-11-29",
+  "fingerprint": "329f6aa572982648"
  },
  "supply-capacity.html": {
   "published": "2026-11-18",
-  "modified": "2026-11-28",
-  "fingerprint": "6866b26b9450a888"
+  "modified": "2026-11-29",
+  "fingerprint": "bb34bfa8c60f6012"
  },
  "terms.html": {
   "published": "2026-11-18",
@@ -281,7 +281,7 @@
  },
  "wales-council-decarbonisation.html": {
   "published": "2026-11-28",
-  "modified": "2026-11-28",
-  "fingerprint": "dcd0d0ba6f1d91fb"
+  "modified": "2026-11-29",
+  "fingerprint": "775e26ec16aca2ae"
  }
 }
