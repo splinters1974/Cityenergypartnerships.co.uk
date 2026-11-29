@@ -682,7 +682,7 @@ PAGES['about.html'] = ('About City Energy Partnerships and Paul Johnston',
             f'An independent site for council energy, property and climate teams, run by {OPERATOR}.',
             crumbs=[HOME, ('About', 'about.html')]) +
   f'''<section class="section"><div class="section-inner about">
-<p class="answer">City Energy Partnerships gives UK councils three free things: a half-hourly estate energy analyser that runs in the browser, a solar calculator fed by the measured profile, and guides to decarbonising the council estate and delivering it at scale, each sourced and dated. It's run by {OPERATOR}; Paul Johnston, its Managing Director, writes and reviews the guides. It is independent and not part of, or endorsed by, any council, government department or funding body.</p>
+<p class="answer">City Energy Partnerships gives UK councils three free things: a half-hourly estate energy analyser that runs in the browser, a solar calculator fed by the measured profile, and guides to decarbonising the council estate and delivering it at scale, each sourced and dated. It's run by {OPERATOR}, whose team writes, sources and reviews the guides. It is independent and not part of, or endorsed by, any council, government department or funding body.</p>
 
 <div class="about-person" id="paul-johnston">
   <img src="images/people/paul-johnston.jpg" width="480" height="600" alt="Paul Johnston, Managing Director of {OPERATOR}" loading="lazy">
@@ -702,10 +702,14 @@ PAGES['about.html'] = ('About City Energy Partnerships and Paul Johnston',
 <h2 id="paid">Why it's free, and how we're paid</h2>
 <p>The tools and guides cost nothing and need no sign-up. {OPERATOR} is paid when a council asks for help beyond them, for example with estate prioritisation, business cases, funding applications, choosing a delivery model, or market engagement and procurement. Using the site never commits you to that. Because the analysis runs in your browser, we only see your data if you choose to send it.</p>
 
+<h2 id="guides">Who writes the guides</h2>
+<p>The guides are written, sourced and reviewed by the {OPERATOR} team, and credited to the company rather than to one person. Each one shows the date it was last checked and lists its sources, so you can check any figure against the original.</p>
+
 <h2 id="standards">How we keep the guides accurate</h2>
 <ul>
+<li><strong>Funding checked monthly.</strong> The <a href="funding-tracker.html">funding tracker</a> is re-checked against every source each month.</li>
 <li><strong>Primary sources.</strong> Figures cite GOV.UK, Great British Energy, Salix, the devolved governments, Ofgem or the organisation concerned, with the date we checked.</li>
-<li><strong>A review cycle.</strong> Funding and policy pages are reviewed every six months and straight away when a scheme opens or closes. Prices and rates are reviewed every April.</li>
+<li><strong>A review cycle.</strong> Other funding and policy pages are reviewed every six months and straight away when a scheme opens or closes. Prices and rates are reviewed every April.</li>
 <li><strong>Tested examples.</strong> The worked example leisure centre is made up, and says so, but every figure on its page is checked against the analyser by automated tests.</li>
 <li><strong>Costs, not promises.</strong> We show what a pattern costs now, not a guaranteed saving, and say where findings overlap.</li>
 <li><strong>Corrections.</strong> If something is wrong or out of date, <a href="contact.html">tell us</a> and we'll fix it and update the date.</li>
@@ -740,7 +744,7 @@ def core_pages():
                                    summary='A sample report for a made-up council leisure centre: 830 MWh a year, 58% base load, a September base load step from 52.5 kW to 70.2 kW, room for a 60 kW heat pump on a 250 kVA supply but not 90 kW, and all of a 184 kWp solar system used on site.'),
         '404.html': dict(noindex=True),
         'about.html': dict(crumbs=[home, ('About', 'about.html')], section='Core pages',
-                           summary=f'Who runs the site ({OPERATOR}, Managing Director Paul Johnston), why the analyser is free, and how the guides are sourced and checked.'),
+                           summary=f'Who runs the site ({OPERATOR}), why the analyser is free, and how the guides are written, sourced and checked.'),
     }
     out = []
     for file, (title, desc, body, *extra) in PAGES.items():

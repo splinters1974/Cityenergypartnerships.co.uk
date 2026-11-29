@@ -22,7 +22,7 @@ Method in brief: base load is the 5th percentile of valid half-hourly demand; ou
 - [Council decarbonisation questions and answers](https://cityenergypartnerships.co.uk/faq): Over 50 plain answers for council teams: where to start, data and information governance, building types, heat pumps and heat network zoning, solar, funding after PSDS, frameworks and partnerships, Scotland and Wales, and using the results.
 - [Book a call](https://cityenergypartnerships.co.uk/contact): Book a call with Kinetic Energy Consulting about estate prioritisation, business cases, funding and delivery models.
 - [Sample council estate energy report](https://cityenergypartnerships.co.uk/sample-report): A sample report for a made-up council leisure centre: 830 MWh a year, 58% base load, a September base load step from 52.5 kW to 70.2 kW, room for a 60 kW heat pump on a 250 kVA supply but not 90 kW, and all of a 184 kWp solar system used on site.
-- [About City Energy Partnerships and Paul Johnston](https://cityenergypartnerships.co.uk/about): Who runs the site (Kinetic Energy Consulting, Managing Director Paul Johnston), why the analyser is free, and how the guides are sourced and checked.
+- [About City Energy Partnerships and Paul Johnston](https://cityenergypartnerships.co.uk/about): Who runs the site (Kinetic Energy Consulting), why the analyser is free, and how the guides are written, sourced and checked.
 - [Council solar sizing from half-hourly data](https://cityenergypartnerships.co.uk/solar): Sizing solar for council buildings from half-hourly data: why the share used on site decides value, how leisure centres, depots, offices and schools differ, and how the analyser passes the figure to the solar calculator.
 
 ## Guides
