@@ -77,7 +77,7 @@ def canonical_url(file):
 
 NAV = [
     ('index.html', 'Home'),
-    ('how-it-works.html', 'How it works'),
+    ('tools.html', 'Tools'),
     ('council-estate-decarbonisation.html', 'Decarbonisation'),
     ('energy-partnerships.html', 'Partnerships'),
     ('building-types.html', 'Building types'),
@@ -89,6 +89,7 @@ NAV = [
 NAV_PARENT = {f: 'building-types.html' for f in ['schools.html', 'leisure-centres.html', 'civic-offices.html',
               'libraries-and-community-buildings.html', 'depots-and-fleet.html', 'street-lighting.html', 'council-housing.html']}
 NAV_PARENT.update({'delivery-models.html': 'energy-partnerships.html'})
+NAV_PARENT.update({f: 'tools.html' for f in ['how-it-works.html', 'solar-calculator.html', 'sample-report.html', 'solar-calculator-method.html']})
 
 
 def clean(path):
@@ -420,7 +421,7 @@ def layout(page):
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Tools</div>
-        <ul><li><a href="analyser/">Analyse half-hourly data</a></li><li><a href="solar-calculator.html">Solar calculator</a></li><li><a href="how-it-works.html">How the analyser works</a></li><li><a href="solar-calculator-method.html">How the solar calculator works</a></li><li><a href="sample-report.html">Sample report</a></li><li><a href="{GUIDE_PDF}" download>User guide (PDF)</a></li><li><a href="faq.html">Questions and answers</a></li></ul>
+        <ul><li><a href="analyser/">Analyse half-hourly data</a></li><li><a href="solar-calculator.html">Solar calculator</a></li><li><a href="how-it-works.html">How the analyser works</a></li><li><a href="solar-calculator-method.html">How the solar calculator works</a></li><li><a href="sample-report.html">Sample report</a></li><li><a href="{GUIDE_PDF}" download>User guide (PDF)</a></li><li><a href="faq.html">Questions and answers</a></li><li><a href="tools.html">All tools and sister sites</a></li></ul>
       </div>
       <div class="footer-col">
         <div class="footer-col-title">Decarbonisation</div>
