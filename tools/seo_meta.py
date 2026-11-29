@@ -7,6 +7,8 @@ Check with: python3 tools/build_pages.py (it warns about any page outside the li
 from kit import CANONICAL_ELSEWHERE
 
 SEO = {
+    'tools.html': ('Free council energy tools: estate analyser, solar and funding',
+        'Free tools for councils: half-hourly estate analyser, solar calculator and funding tracker, plus sister sites for solar estimates, HH data and NHS estates.'),
     'index.html': ('City Energy Partnerships: council estate energy tools',
                   'Free tools for UK councils: analyse half-hourly data for every building, rank schools, leisure centres and offices, and plan decarbonisation.'),
     'council-estate-decarbonisation.html': ('Decarbonising a council estate: where to start',

@@ -24,6 +24,7 @@ from pages_solar import PAGES as SOLAR_PAGES
 from pages_council import PAGES as COUNCIL_PAGES
 from pages_tracker import PAGES as TRACKER_PAGES
 from pages_nations import PAGES as NATION_PAGES
+from pages_tools import PAGES as TOOLS_PAGES
 from pages_solarguides import PAGES as SOLAR_GUIDE_PAGES
 from pages_solarhealth import PAGES as SOLAR_COUNCIL_PAGES
 import build_calculator
@@ -115,7 +116,7 @@ def sitemap(pages):
 
 
 def main():
-    pages = core_pages() + COUNCIL_PAGES + TRACKER_PAGES + NATION_PAGES + GUIDE_PAGES + SOLAR_PAGES + SOLAR_COUNCIL_PAGES + SOLAR_GUIDE_PAGES + DATA_PAGES + PRICE_PAGES
+    pages = core_pages() + COUNCIL_PAGES + TRACKER_PAGES + NATION_PAGES + TOOLS_PAGES + GUIDE_PAGES + SOLAR_PAGES + SOLAR_COUNCIL_PAGES + SOLAR_GUIDE_PAGES + DATA_PAGES + PRICE_PAGES
     seo_meta.apply(pages)
     update_dates(pages)
     for p in pages:

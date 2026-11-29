@@ -135,7 +135,7 @@ PAGES.append(guide_page(
 <h3>4. Heat networks are coming</h3>
 <p>Heat network zoning will identify areas of England where heat networks are the lowest-cost low carbon heat, and certain buildings in a zone may have to connect. Government says it will support at least 10 of the biggest English towns and cities to set up zones soon after the regulations go live.{r('hnzresp')} Council buildings are often the anchor loads. See <a href="heat-networks.html">heat networks and zoning</a>.</p>
 <h3>5. Falling grid carbon changes old answers</h3>
-<p>The UK government's electricity carbon factor for 2026 reporting is about 0.13 kg CO₂e per kWh, down from 0.177 for 2025.{r('ghg26')} Every year electric heat looks better and gas looks worse, which changes the case for older gas CHP in leisure centres and offices.</p>
+<p>The UK government's electricity carbon factor for 2026 reporting is about 0.13 kg CO₂e per kWh, down from 0.177 for 2025.{r('ghg26')} Every year electric heat looks better and gas looks worse, which changes the case for older gas CHP in leisure centres and offices. Hospitals face the same decision at larger scale, and our sister site Hospital Energy Insights covers <a href="https://hospitalenergy.co.uk/moving-away-from-chp.html" rel="noopener">moving away from CHP</a> step by step.</p>
 
 <h2 id="order">A practical order to work in</h2>
 <ol>
@@ -437,6 +437,7 @@ PAGES.append(guide_page(
 {photo('diagram-solar-demand', 'Illustrative daily profile: solar generation peaks around midday against daytime building demand', 'Illustrative profile, not measured data. Your own half-hourly data shows the real overlap.')}
 
 <h2 id="funding">Paying for it</h2>
+<p>For a two-minute first look at a single roof, our sister site UK Solar Calculator gives an estimate from a postcode and roof area, and has a plain guide to <a href="https://uksolarcalculator.co.uk/zero-upfront-cost-solar.html" rel="noopener">how zero upfront cost solar works</a>. For a council business case, use <a href="solar-calculator.html">our calculator</a> with your measured data.</p>
 <p>Great British Energy has funded solar on schools and NHS sites,{r('gbe1')} and mayoral authorities have shared £10 million for solar, batteries and EV chargers on community buildings.{r('gbemayor')} Phase II of the Swimming Pool Support Fund paid for solar on many council pools.{r('spsf2')} Without grant, solar on high-use buildings often pays back from savings, or can be funded through a power purchase agreement. See <a href="paying-for-solar.html">paying for solar</a>.</p>
 
 <h2 id="pitfalls">Common pitfalls</h2>
@@ -532,7 +533,7 @@ PAGES.append(type_page(
 <li><strong>Evening lets.</strong> Halls and sports facilities used in the evening extend opening hours. Set them as open hours in the analyser so they aren't counted as waste.</li>
 <li><strong>Early start-up.</strong> Heating and ventilation often start hours before staff arrive.</li>
 </ul>
-<p>Add term dates as dated closures in the analyser, because school holidays differ by council and aren't assumed.</p>
+<p>Add term dates as dated closures in the analyser, because school holidays differ by council and aren't assumed. Our sister site Half Hourly Insights walks through <a href="https://hhinsights.co.uk/example-school-analysis.html" rel="noopener">a primary school's year of half-hourly data</a>, term by term.</p>
 
 <h2 id="decide">Who decides</h2>
 <p>A council can act directly in schools it maintains. Academies and free schools are run by their trusts, so works need their agreement, and savings land in their budgets. Programmes that include schools work best with a clear offer to trusts.</p>
@@ -666,6 +667,7 @@ PAGES.append(type_page(
 <li><strong>Evening meetings.</strong> Council and committee meetings run into the evening. Enter them as opening hours in the analyser so they're not counted as waste, then check the whole building isn't being heated for one chamber.</li>
 <li><strong>Summer peaks.</strong> Cooling on hot afternoons can set the year's highest demand, which matters when you check headroom for a heat pump.</li>
 </ul>
+<p>Our sister site Half Hourly Insights has more on <a href="https://hhinsights.co.uk/offices-council-buildings.html" rel="noopener">what half-hourly data shows in offices and council buildings</a>.</p>
 
 <h2 id="fix">What to fix first</h2>
 <ol>

@@ -27,7 +27,7 @@
  "civic-offices.html": {
   "published": "2026-11-28",
   "modified": "2026-11-29",
-  "fingerprint": "3b48b515b958d7e6"
+  "fingerprint": "7fadf1016d0bb8b4"
  },
  "contact.html": {
   "published": "2026-11-18",
@@ -37,7 +37,7 @@
  "council-estate-decarbonisation.html": {
   "published": "2026-11-28",
   "modified": "2026-11-29",
-  "fingerprint": "cc32a5bcee07defe"
+  "fingerprint": "5a867799b09bd968"
  },
  "council-housing.html": {
   "published": "2026-11-28",
@@ -217,7 +217,7 @@
  "schools.html": {
   "published": "2026-11-28",
   "modified": "2026-11-29",
-  "fingerprint": "f71928c80275c157"
+  "fingerprint": "62c3a1ae774911eb"
  },
  "scotland-council-decarbonisation.html": {
   "published": "2026-11-28",
@@ -242,7 +242,7 @@
  "solar-on-council-buildings.html": {
   "published": "2026-11-28",
   "modified": "2026-11-29",
-  "fingerprint": "feea9a9e12d05735"
+  "fingerprint": "410d2adfc6540dc8"
  },
  "solar-payback.html": {
   "published": "2026-11-18",
@@ -278,6 +278,11 @@
   "published": "2026-11-18",
   "modified": "2026-11-28",
   "fingerprint": "4e68a6b75aa70141"
+ },
+ "tools.html": {
+  "published": "2026-11-29",
+  "modified": "2026-11-29",
+  "fingerprint": "8062950e5e6d3664"
  },
  "wales-council-decarbonisation.html": {
   "published": "2026-11-28",
