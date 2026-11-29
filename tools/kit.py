@@ -78,6 +78,7 @@ def canonical_url(file):
 NAV = [
     ('index.html', 'Home'),
     ('tools.html', 'Tools'),
+    ('funding-tracker.html', 'Funding tracker'),
     ('council-estate-decarbonisation.html', 'Decarbonisation'),
     ('energy-partnerships.html', 'Partnerships'),
     ('building-types.html', 'Building types'),
@@ -89,6 +90,7 @@ NAV = [
 NAV_PARENT = {f: 'building-types.html' for f in ['schools.html', 'leisure-centres.html', 'civic-offices.html',
               'libraries-and-community-buildings.html', 'depots-and-fleet.html', 'street-lighting.html', 'council-housing.html']}
 NAV_PARENT.update({'delivery-models.html': 'energy-partnerships.html'})
+NAV_PARENT['funding-tracker.html'] = 'funding-tracker.html'  # its own nav item, not under Decarbonisation
 NAV_PARENT.update({f: 'tools.html' for f in ['how-it-works.html', 'solar-calculator.html', 'sample-report.html', 'solar-calculator-method.html']})
 
 

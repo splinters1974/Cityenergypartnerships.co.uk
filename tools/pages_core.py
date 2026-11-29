@@ -80,6 +80,14 @@ PAGES['index.html'] = ('Council estate energy analysis and decarbonisation | Cit
   </div>
 </section>
 
+<section class="section band-mist home-funding">
+  <div class="section-inner" style="max-width:900px">
+    <h2 class="section-title">What funding is open this month?</h2>
+    <p>Grant rounds open and close fast. The funding tracker lists what's open now, what's recently closed and what's expected across England, Scotland and Wales, plus the frameworks you can buy through. Every row is sourced and re-checked monthly.</p>
+    <p style="margin-top:20px"><a href="funding-tracker.html" class="btn btn-teal">Open the funding tracker</a></p>
+  </div>
+</section>
+
 <section class="section">
   <div class="section-inner">
     <div class="head-row">
