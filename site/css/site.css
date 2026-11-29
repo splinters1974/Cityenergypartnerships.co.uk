@@ -422,6 +422,8 @@ button, input, select, textarea { font-family: inherit; }
 .prose ol { list-style: decimal; }
 .prose li { margin-bottom: 6px; padding-left: 2px; }
 .prose a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+.prose a.btn { text-decoration: none; }
+.prose a.btn-gold, .prose a.btn-teal, .prose a.btn-gold:hover, .prose a.btn-teal:hover { color: #fff; }
 .prose strong { color: var(--ink); }
 .prose .lead-in { font-weight: 700; color: var(--ink); }
 
