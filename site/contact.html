@@ -172,7 +172,12 @@ document.getElementById('enquiry').addEventListener('submit', async (e) => {
   btn.disabled = true; btn.textContent = 'Sending…'; err.hidden = true;
   try {
     const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
-    if (res.ok) { window.location.href = 'thanks.html'; return; }
+    if (res.ok) {
+      // Count the enquiry only once the form service has accepted it, then go to the thank-you page
+      var go = function () { window.location.href = 'thanks.html'; };
+      if (window.siteAnalytics) window.siteAnalytics.track('generate_lead', { form_id: 'enquiry' }, { then: go }); else go();
+      return;
+    }
     err.textContent = 'Something went wrong. Please try again, or email us instead.';
   } catch {
     err.textContent = 'We could not send your enquiry. Please check your connection and try again, or email us instead.';

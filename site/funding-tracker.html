@@ -220,7 +220,7 @@ document.querySelectorAll('form.signup-form').forEach((form) => form.addEventLis
   btn.disabled = true; err.hidden = true;
   try {
     const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
-    if (res.ok) { form.querySelectorAll('input:not([type=hidden]), button').forEach((el) => { el.disabled = true; }); done.hidden = false; return; }
+    if (res.ok) { if (window.siteAnalytics) window.siteAnalytics.track('sign_up', { form_id: 'funding_updates' }); form.querySelectorAll('input:not([type=hidden]), button').forEach((el) => { el.disabled = true; }); done.hidden = false; return; }
     err.textContent = 'Something went wrong. Please try again.';
   } catch {
     err.textContent = 'We could not sign you up. Please check your connection and try again.';
