@@ -161,7 +161,7 @@ PAGES['index.html'] = ('Council estate energy analysis and decarbonisation | Cit
     <p class="section-lead">The analyser does all its work inside your web browser. Meter files are read on your own computer and are never sent to us or anyone else. There is no personal data involved, no account and no tracking.</p>
     <div class="reasons">
       <div><h3>Nothing uploaded</h3><p>No server is involved in the analysis. Once the page has loaded, you can disconnect from the internet and carry on working.</p></div>
-      <div><h3>No account</h3><p>No sign-up, no email address needed to analyse, and no tracking cookies.</p></div>
+      <div><h3>No account</h3><p>No sign-up, no email address needed to analyse. Analytics cookies are used only to count visits, and you can turn them off.</p></div>
       <div><h3>You keep the results</h3><p>Reports, spreadsheets and project files are saved to your computer. Save a project to come back to it later.</p></div>
     </div>
   </div>
@@ -569,7 +569,15 @@ PAGES['privacy.html'] = ('Privacy | City Energy Partnerships',
 <p>{OPERATOR} is the data controller. The sign-up is handled by Netlify, which hosts this website and keeps a copy in our Netlify account. Netlify may process data outside the UK; its own privacy policy explains how. We delete your details within a month of you unsubscribing.</p>
 
 <h2 id="cookies">Cookies and tracking</h2>
-<p>This site sets no cookies and runs no advertising. If we add visit counting, it will be cookie-free (such as Cloudflare Web Analytics, which records page views, the page you came from and your general location and device type) and never used on the analyser, and we will say so here first.</p>
+<p>This site runs no advertising. The only cookies it sets are for Google Analytics, described below.</p>
+
+<h2 id="analytics">Analytics</h2>
+<p>We use Google Analytics to see how the site is used, so we know which pages and tools are useful and what to improve. We use it only for these statistics. Advertising features, Google Signals and ad personalisation are switched off, Google's data-sharing settings are off, and we don't use it to identify you, build a profile of you or make decisions about you.</p>
+<p>Google Analytics sets cookies (named <code>_ga</code> and <code>_ga_</code> followed by a code) that recognise a returning browser, kept for up to 2 years. It records the pages you view, how you arrived (for example a search engine, another website or a campaign link), roughly where you are (worked out from your IP address, which Google doesn't store) and your type of device and browser. It also records a few actions so we can see whether the tools work: that a tool was started or finished, that a file was added to the analyser, that a report was downloaded, that a contact link was used or an enquiry was sent, and that you followed a link to another site.</p>
+<p>It never receives anything you type or upload: no meter data, no file names or contents, no figures or results, and nothing from the enquiry form. Your meter files are still read only on your own computer. Google processes this data for us under its terms, and some of it may be handled outside the UK under appropriate safeguards. We keep Google Analytics data for 2 months, then only the totals remain.</p>
+<p>UK law allows cookies used only for statistics like this without asking first, as long as we explain them and make it easy to say no. To turn analytics off on this device, press the button. We'll then send nothing to Google from this browser.</p>
+<p><button type="button" class="btn btn-outline btn-sm" data-analytics-toggle hidden>Turn off analytics</button> <span data-analytics-state></span></p>
+<p>Blocking or clearing cookies in your browser, or using Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">opt-out add-on</a>, also works.</p>
 <p>Every download from the analyser (PDFs, spreadsheets, chart images and customer editions) is marked "Made with City Energy Partnerships", but that is printed in the file; it does not track you. Fonts are served from this site rather than a third party.</p>
 
 <h2 id="rights">Your rights</h2>
