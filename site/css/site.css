@@ -815,7 +815,8 @@ table.tracker td:nth-child(2) { white-space: nowrap; }
 .qa-topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 8px; }
 .qa-topics a { display: inline-block; padding: 8px 14px; border: 1px solid var(--field); border-radius: 999px; font-size: 15px; color: var(--ink); background: #fff; }
 .qa-topics a:hover { border-color: var(--blue); color: var(--blue); }
-@media (min-width: 1201px) and (max-width: 1360px) { .nav-links a { padding: 0 10px; font-size: 15px; } .nav-links a.nav-cta { padding: 0 16px; } }
+/* Ten menu items only fit the 1240px header at this tighter spacing, whatever the screen width. */
+@media (min-width: 1201px) { .nav-links { gap: 2px; } .nav-links a { padding: 0 8px; font-size: 15px; } .nav-links a.nav-cta { padding: 0 14px; } }
 
 .type-list { margin: 8px 0 28px; }
 .type-list li { margin-bottom: 8px; }
