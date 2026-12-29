@@ -93,3 +93,7 @@ by any council or government body. These are set at the top of `tools/kit.py`.
 - **Analytics:** off until this site has its own Cloudflare Web Analytics token (`ANALYTICS` in `tools/kit.py`).
 - **Google Maps key:** add the domain to the solar calculator key's allowed referrers.
 - **Images:** add council photos to `site/images/heroes/` (`tools/make_heroes.py`) and `site/images/guides/`.
+
+## IndexNow
+
+`netlify-plugins/indexnow/` runs after every successful production deploy and tells Bing and the other IndexNow search engines (not Google, which doesn't take part) which public pages are new, materially changed or removed. It reads the sitemap, skips noindex pages and pages whose canonical points elsewhere, and never re-sends unchanged pages. Failed sends retry on the next deploy. The result shows in the Netlify deploy log as "IndexNow: ...". Tests: `node --test netlify-plugins/indexnow/selftest.cjs`. The key file is `d6d99aeabd1231f5fae96d70b81e9470.txt` at the site root; don't delete it.

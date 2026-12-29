@@ -46,3 +46,11 @@
   for = "/css/*"
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
+
+# IndexNow: after each successful production deploy, tells Bing and other participating search engines about new,
+# changed and removed pages. Previews never send anything. The key file is d6d99aeabd1231f5fae96d70b81e9470.txt; don't delete it.
+[[plugins]]
+  package = "./netlify-plugins/indexnow"
+  [plugins.inputs]
+    host = "cityenergypartnerships.co.uk"
+    key = "d6d99aeabd1231f5fae96d70b81e9470"
